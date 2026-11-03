@@ -13,7 +13,7 @@
 #define MAIN_WIFI_BAND_MODE WIFI_BAND_MODE_5G_ONLY
 /* The AP channel in AP receive mode (MAIN_ARI2_RX_AP): the case boards
  * (caselink ch) have to use the same one. */
-#define MAIN_WIFI_CHANNEL 36
+#define MAIN_WIFI_CHANNEL 157
 #define MAIN_WIFI_PROTOCOL_2G WIFI_PROTOCOL_11N
 #define MAIN_WIFI_PROTOCOL_5G WIFI_PROTOCOL_11N
 

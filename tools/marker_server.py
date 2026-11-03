@@ -32,7 +32,8 @@ APNEA_HOLD = True
 CHANGES_WITHIN_S = 1800.0
 ROOMS = {1: "침실", 2: "거실", 3: "화장실"}
 BREATHING_TICKS = {1: "ticks.jsonl", 2: "ticks_room2.jsonl", 3: "ticks_room3.jsonl"}  # one Breathing judge per Main path
-BREATHING_STATE = {"BREATHING": ("호흡 있음", "#2a2"), "APNEA": ("무호흡", "#d22"), "NO_SIGNAL": ("호흡 없음", "#666")}
+BREATHING_STATE = {"BREATHING": ("호흡 있음", "#2a2"), "WEAK": ("신호 약함", "#b90"), "APNEA": ("무호흡", "#d22"),
+                   "NO_SIGNAL": ("호흡 없음", "#666")}
 ROOM_STATE = {"MOTION": "움직임", "STILL_BREATHING": "정지+호흡", "EMPTY": "비어 있음", "NO_DATA": "데이터 없음"}
 STALE_S = 40.0
 

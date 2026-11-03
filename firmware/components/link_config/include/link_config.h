@@ -26,7 +26,7 @@
 
 /* Every transmitter address is this prefix followed by the link ID, which is
  * how the main unit tells the links apart. */
-#define LINK_TX_SOURCE_MAC_PREFIX {0x1a, 0x00, 0x00, 0x00, 0x00}
+#define LINK_TX_SOURCE_MAC_PREFIX {0x1a, 0x00, 0x00, 0x00, 0x64}
 #define LINK_MAX_LINKS 3
 
 #ifndef CSI_LINK_ID

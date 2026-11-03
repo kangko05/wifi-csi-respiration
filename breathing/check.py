@@ -1,10 +1,11 @@
 """The marker-based replay check (ticket 05): the demo criteria as PASS/FAIL lines.
 
-Every `멈춤` marker must be followed by APNEA within `APNEA_DEADLINE_S`; every `재개`
+Every `멈춤` marker must be followed by APNEA within `apnea_deadline_s`; every `재개`
 marker must be followed by BREATHING; between `인형 켬` and the first `멈춤` after it,
 at least `MIN_BREATHING_FRACTION` of the ticks must be BREATHING and none APNEA, counting
 from the first tick that could have confirmed BREATHING (a window plus the confirmation
-windows after the marker). The numbers are the spec's demo criteria.
+windows after the marker). The numbers are the spec's demo criteria; the APNEA deadline follows
+the stop rule (one stop window plus the loss run: 40 s at the 30 s window).
 """
 
 from dataclasses import dataclass
@@ -20,7 +21,6 @@ from breathing.markers import (
 )
 from breathing.scoring import JudgeConfig
 
-APNEA_DEADLINE_S = 20.0
 MIN_BREATHING_FRACTION = 0.9
 
 
@@ -49,6 +49,12 @@ def baseline_interval(markers: list[Marker]) -> tuple[float, float] | None:
     return None if end is None else (start, end)
 
 
+def apnea_deadline_s(config: JudgeConfig) -> float:
+    """The latest a stop can give APNEA: one short window fully inside the stop, then a full
+    run of `stop_window_steps` steps."""
+    return config.stop_window_s + config.stop_window_steps * config.stop_step_s
+
+
 def check_ticks(
     ticks: list[Tick], markers: list[Marker], config: JudgeConfig
 ) -> list[CheckResult]:
@@ -59,7 +65,7 @@ def check_ticks(
         if marker.has_label(PAUSE):
             results.append(
                 _first_state_after(
-                    marker, ticks, State.APNEA, deadline_s=APNEA_DEADLINE_S
+                    marker, ticks, State.APNEA, deadline_s=apnea_deadline_s(config)
                 )
             )
         elif marker.has_label(RESUME):

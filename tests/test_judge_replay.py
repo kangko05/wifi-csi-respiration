@@ -1,5 +1,6 @@
 """Tickets 01-03 on the 10-16 meeting recording. Ground truth (KST): empty room 10:27-10:32,
-doll 15/min without pause 11:00-11:06, doll with about three pauses 11:16-11:20.
+doll 15/min without pause 11:00-11:06. The pauses of 11:16-11:20 are shorter than the stop
+rule's minute and unlabelled, so they are not scored here.
 
 A tick belongs to a segment when the window it judged lies inside the segment.
 """
@@ -23,7 +24,6 @@ def kst(hms: str) -> float:
 
 EMPTY = (kst("10:27:00"), kst("10:32:00"))
 DOLL = (kst("11:00:00"), kst("11:06:00"))
-PAUSES = (kst("11:16:00"), kst("11:20:00"))
 
 
 def replay(session_dir, until: float):
@@ -82,14 +82,6 @@ def test_doll_is_breathing_and_never_enters_apnea(main):
     assert fraction(segment, State.BREATHING) >= 0.9
     steps = list(zip((t.state for t in segment), (t.state for t in segment[1:])))
     assert (State.BREATHING, State.APNEA) not in steps
-
-
-def test_pauses_give_apnea_and_breathing_returns(main):
-    _, ticks = main
-    segment = inside(ticks, PAUSES)
-    first_apnea = next(i for i, t in enumerate(segment) if t.state is State.APNEA)
-
-    assert any(t.state is State.BREATHING for t in segment[first_apnea:])
 
 
 def test_case_link_barely_sees_the_doll(case):

@@ -25,13 +25,14 @@ from breathing.check import baseline_interval, check_ticks
 from breathing.display import REFRESH_S, KeyInput, LiveView, Screen, colours, render
 from breathing.judge import Judge, State
 from breathing.markers import BASELINE_END, BASELINE_START, read_markers, write_marker
-from breathing.scoring import JudgeConfig, QuietBaseline, calibration_scores
+from breathing.scoring import JudgeConfig, QuietBaseline, window_scores
 from breathing.sources import CsiRecord, live_frames, read_ari2_recording, read_frames_recording, tail_ari2_recording
 
 BASELINE_DIR = Path(__file__).resolve().parent.parent / "baselines"
 FRAMES_BASELINE = "frames.json"
 TICKS_FILE = "ticks.jsonl"
 NO_INPUT_NOTICE_S = 5.0
+SELF_CHECK_PREFIX = "baseline self-check:"  # tools/demo_ui.py finds the warning by it
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -102,9 +103,15 @@ def _replay_or_baseline(args: argparse.Namespace, config: JudgeConfig) -> int:
     clock = _clock_on(records[0].time, tz)
 
     if args.command == "baseline":
-        quiet = _baseline_from(records, args.baseline, clock, config)
+        calibration = _calibration_records(records, args.baseline, clock)
+        quiet = QuietBaseline.from_records(calibration, config)
+
+        if _refused(quiet, config):
+            return 2
+
         args.out.write_text(quiet.to_json())
         _print_baseline(quiet, args.out, tz)
+        _self_check(calibration, quiet, config, tz)
         return 0
 
     if args.baseline_file is not None:
@@ -159,7 +166,7 @@ def _baseline_live(args: argparse.Namespace, config: JudgeConfig) -> int:
     deadline = time.time() + args.minutes * 60.0
     last_notice = time.time()
     scores = []
-    return_scores = []
+    calibration: list[CsiRecord] = []  # kept for the self-check; 3 min is small
     print(f"Quiet baseline for {args.minutes:g} min; keep the room still (doll off)", file=sys.stderr)
 
     if marker_dir is not None:
@@ -179,14 +186,11 @@ def _baseline_live(args: argparse.Namespace, config: JudgeConfig) -> int:
                 last_notice = now
             elif item is not None:
                 last_notice = now
+                calibration.append(item)
                 yield item
 
     try:
-        for is_return, window in calibration_scores(until_deadline(), config):
-            if is_return:
-                return_scores.append(window)
-                continue
-
+        for window in window_scores(until_deadline(), config):
             scores.append(window)
             print(f"{_fmt(window.end)} window {len(scores)} score={window.score:.2f} "
                   f"peak={window.peak_rpm:.1f}/min fill={window.fill:.2f} motion={window.motion:.2f}%", file=sys.stderr)
@@ -200,11 +204,52 @@ def _baseline_live(args: argparse.Namespace, config: JudgeConfig) -> int:
         print("no window scored: no input, or less than a window of records", file=sys.stderr)
         return 1
 
-    quiet = QuietBaseline.from_windows(scores, config, return_scores)
+    quiet = QuietBaseline.from_windows(scores, config)
+
+    if _refused(quiet, config):
+        return 2
+
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(quiet.to_json())
     _print_baseline(quiet, out)
+    _self_check(calibration, quiet, config)
     return 0
+
+
+def _refused(quiet: QuietBaseline, config: JudgeConfig) -> bool:
+    """A calibration with a room line inside the breathing band is not written: notching it would
+    hide a breather at that rate, and the cause (11-03: wind through an open window) has to go."""
+    if not quiet.band_lines:
+        return False
+
+    low, high = config.breathing_band_rpm
+    lines = ",".join(f"{rpm:g}" for rpm in quiet.band_lines)
+    print(f"baseline refused: room line at {lines}/min inside the breathing band {low:g}-{high:g}/min "
+          f"(+-{config.notch_width_rpm:g}); remove the cause in the room (wind, fan, machine) and calibrate again",
+          file=sys.stderr)
+    return True
+
+
+def _self_check(
+    calibration: list[CsiRecord], quiet: QuietBaseline, config: JudgeConfig, tz: dt.timezone | None = None
+) -> None:
+    """Warns when the calibration recording, judged against the baseline made from it, confirms
+    BREATHING. On 11-02 and 11-03 the empty-room recording did (a 14/min room component above
+    the threshold), so the judge would see breathing in an empty room. The baseline is still
+    written: the demo must be able to go on, and the warning names what to change in the room."""
+    for tick in Judge(config, quiet).run(calibration):
+        if tick.state is not State.BREATHING:
+            continue
+
+        score = "-" if tick.score is None else f"{tick.score:.2f}"
+        peak = "-" if tick.peak_rpm is None else f"{tick.peak_rpm:.1f}"
+        print(
+            f"{SELF_CHECK_PREFIX} the calibration recording itself confirms BREATHING at {_fmt(tick.time, tz)} "
+            f"(score {score} / threshold {quiet.threshold:.2f}, peak {peak}/min); the room has a periodic "
+            "component in the breathing band. Close windows, stop fans, keep still, and calibrate again.",
+            file=sys.stderr,
+        )
+        return
 
 
 def _print_baseline(quiet: QuietBaseline, out: Path, tz: dt.timezone | None = None) -> None:
@@ -212,10 +257,17 @@ def _print_baseline(quiet: QuietBaseline, out: Path, tz: dt.timezone | None = No
         print(f"{_fmt(window.end, tz)} excluded window score={window.score:.2f} motion={window.motion:.2f}%: {window.reason}",
               file=sys.stderr)
 
-    fast = quiet.fast_return
-    fast_note = "" if fast is None else f" return-window threshold={fast.threshold:.3f} ({len(fast.scores)} windows)"
     print(f"baseline windows={len(quiet.scores)} excluded={len(quiet.excluded)} median={quiet.median:.3f} "
-          f"mad={quiet.mad:.3f} threshold={quiet.threshold:.3f}{fast_note} -> {out}", file=sys.stderr)
+          f"mad={quiet.mad:.3f} threshold={quiet.threshold:.3f} notch={_notch_text(quiet)} -> {out}", file=sys.stderr)
+
+
+def _notch_text(quiet: QuietBaseline) -> str:
+    """Room lines the baseline skips, as "21.0,22.0/min" or "none". A breathing rate here means the
+    source was on during the calibration."""
+    if not quiet.notch_rpm:
+        return "none"
+
+    return ",".join(f"{rpm:g}" for rpm in quiet.notch_rpm) + "/min"
 
 
 def _live(args: argparse.Namespace, config: JudgeConfig) -> int:
@@ -349,11 +401,46 @@ def _add_judge_options(parser: argparse.ArgumentParser) -> None:
     low, high = JudgeConfig.breathing_band_rpm
     parser.add_argument("--band", type=float, nargs=2, metavar=("LOW", "HIGH"),
                         help=f"breathing band in /min (default {low:g} {high:g}, the doll demo band; a sleeper used 8 24)")
+    parser.add_argument("--stop-steps", type=int, nargs=2, metavar=("LOST", "WINDOW"),
+                        help=f"APNEA when LOST of the last WINDOW 5 s steps have no line (default "
+                             f"{JudgeConfig.stop_lost_steps} {JudgeConfig.stop_window_steps}, about 20 s; "
+                             f"9 11 is the slow rule, about 55 s)")
+    parser.add_argument("--gate-full-window", action="store_true",
+                        help=f"read the WEAK / stop gate from the 60 s window score (floor {JudgeConfig.gate_full_line_min:g}) "
+                             "instead of the 20 s line median, so high-rate breathing is not held in WEAK (2026-11-03)")
+    parser.add_argument("--clip", choices=("all", "band", "off"), default=None,
+                        help=f"which calibration windows a baseline drops as lines (default {JudgeConfig.baseline_clip})")
+    parser.add_argument("--peak-band", choices=("off", "step", "full"), default=None,
+                        help=f"a stop step is a line only with this peak in the band: its own 20 s peak or the 60 s "
+                             f"window's (default {JudgeConfig.stop_peak_band})")
+    parser.add_argument("--full-loss", type=int, metavar="WINDOWS", default=None,
+                        help=f"also APNEA after this many 60 s windows without a line, 0 off "
+                             f"(default {JudgeConfig.stop_full_loss_windows})")
 
 
 def _judge_config(args: argparse.Namespace) -> JudgeConfig:
     config = JudgeConfig()
-    return config if args.band is None else replace(config, breathing_band_rpm=(args.band[0], args.band[1]))
+
+    if args.band is not None:
+        config = replace(config, breathing_band_rpm=(args.band[0], args.band[1]))
+
+    if getattr(args, "stop_steps", None) is not None:
+        lost, window = args.stop_steps
+        config = replace(config, stop_lost_steps=lost, stop_window_steps=window)
+
+    if getattr(args, "gate_full_window", False):
+        config = replace(config, gate_from_full_window=True)
+
+    if getattr(args, "clip", None) is not None:
+        config = replace(config, baseline_clip=args.clip)
+
+    if getattr(args, "peak_band", None) is not None:
+        config = replace(config, stop_peak_band=args.peak_band)
+
+    if getattr(args, "full_loss", None) is not None:
+        config = replace(config, stop_full_loss_windows=args.full_loss)
+
+    return config
 
 
 def _add_display_options(parser: argparse.ArgumentParser) -> None:
@@ -377,7 +464,7 @@ def _load_baseline(explicit: Path | None, default: Path) -> tuple[QuietBaseline 
 def _print_threshold(quiet: QuietBaseline | None) -> None:
     if quiet is not None:
         print(f"threshold={quiet.threshold:.3f} (median {quiet.median:.3f} + {quiet.k:g} * mad {quiet.mad:.3f}, "
-              f"{len(quiet.scores)} windows, {len(quiet.excluded)} excluded)", file=sys.stderr)
+              f"{len(quiet.scores)} windows, {len(quiet.excluded)} excluded, notch {_notch_text(quiet)})", file=sys.stderr)
 
 
 def _read(args: argparse.Namespace) -> Iterator[CsiRecord]:
@@ -409,8 +496,13 @@ def _fmt(time_s: float, tz: dt.timezone | None = None) -> str:
 
 
 def _baseline_from(records: list[CsiRecord], interval: str | None, clock, config: JudgeConfig) -> QuietBaseline:
+    return QuietBaseline.from_records(_calibration_records(records, interval, clock), config)
+
+
+def _calibration_records(records: list[CsiRecord], interval: str | None, clock) -> list[CsiRecord]:
+    """The records inside the --baseline interval."""
     if interval is None:
         raise SystemExit("--baseline HH:MM:SS-HH:MM:SS or --baseline-file is required")
 
     first, last = (clock(part) for part in interval.split("-"))
-    return QuietBaseline.from_records((r for r in records if first <= r.time < last), config)
+    return [r for r in records if first <= r.time < last]

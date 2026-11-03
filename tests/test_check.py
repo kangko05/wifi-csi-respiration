@@ -12,14 +12,14 @@ from breathing.markers import DOLL_ON, PAUSE, RESUME, Marker, read_markers, writ
 from fake_stream import write_fake_session
 
 START = 1_792_400_000.0
-PAUSES = ((120.0, 165.0), (195.0, 240.0))  # the doll breathes 120 s after the last resume
+PAUSES = ((150.0, 300.0), (360.0, 510.0))  # the doll breathes 120 s after the last resume
 
 
 @pytest.fixture(scope="module")
 def fake_session():
     with tempfile.TemporaryDirectory() as path:
         session = Path(path)
-        write_fake_session(session, baseline_s=90.0, breathe_s=360.0, pauses=PAUSES, start=START)
+        write_fake_session(session, baseline_s=90.0, breathe_s=630.0, pauses=PAUSES, start=START)
         yield session
 
 
@@ -33,7 +33,7 @@ def test_markers_round_trip_in_the_recorder_format(session_dir):
     assert marker.has_label(PAUSE) and not Marker(0.0, "멈춤이 아님").has_label(PAUSE)
 
 
-def test_check_passes_the_demo_script_with_45s_pauses(fake_session, capsys):
+def test_check_passes_the_demo_script_with_150s_pauses(fake_session, capsys):
     code = main(["check", str(fake_session)])
     lines = capsys.readouterr().out.strip().splitlines()
 

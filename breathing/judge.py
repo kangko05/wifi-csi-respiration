@@ -1,14 +1,24 @@
 """The Breathing module's judge: records in, one `Tick` per step and per state change out.
 
-Two rules decide the state. The Breathing line rule works on the spectral window score
-against the Quiet baseline threshold and confirms BREATHING after `confirm_windows`
-consecutive line windows. The Apnea rule works on the Breathing waveform in the time domain:
-once BREATHING is confirmed, `apnea_gap_s` without a breath peak means APNEA. APNEA is left
-only by the line rule, never by time: on full windows, or on `return_confirm_windows` shorter
-windows when the baseline carries a `fast_return` baseline for them.
+Presence is confirmed on 60 s windows: BREATHING after `confirm_windows` consecutive windows whose
+spectral line score is above the Quiet baseline threshold. From then on the stop rule decides, on
+short windows (`stop_window_s` every `stop_step_s`) scored with the same line statistic:
+
+- BREATHING to APNEA when `stop_lost_steps` of the last `stop_window_steps` still steps score
+  below the absolute `stop_floor`, and only if the median line of the `stop_pre_steps` still steps
+  before them reached `stop_pre_line_min`: a stop is claimed only where breathing was seen.
+- BREATHING to WEAK whenever that median (the `stop_pre_steps` still steps before the latest
+  `stop_window_steps`) is below `stop_pre_line_min`: breathing too faint to claim a stop. WEAK
+  goes back to BREATHING, or to APNEA on a loss run, once the median reaches it again.
+- APNEA to BREATHING on `stop_return_steps` consecutive still steps at or above `stop_return_line`.
+
+A step whose motion is above the baseline motion threshold is not counted and breaks every run.
+Nothing leads back to NO_SIGNAL.
 
 A live source also calls `heartbeat(now)` while nothing arrives; after `input_stale_s` the
-judge reports "no input" with the state unchanged, once per step.
+judge reports "no input" with the state unchanged, once per step. A frozen CSI stream (the same
+IQ values for `frozen_frames` records in a row) is dropped and reported the same way as
+"frozen input": without this a freeze looks like a chest that stopped moving.
 """
 
 import json
@@ -20,13 +30,14 @@ from enum import Enum
 
 import numpy as np
 
-from breathing.scoring import JudgeConfig, QuietBaseline, Window, Windower, WindowScore
+from breathing.scoring import JudgeConfig, QuietBaseline, Window, Windower, WindowScore, peak_in_band
 from breathing.sources import CsiRecord
 
 
 class State(Enum):
     NO_SIGNAL = "NO_SIGNAL"
     BREATHING = "BREATHING"
+    WEAK = "WEAK"  # someone is there, but the line is too faint to claim a stop
     APNEA = "APNEA"
 
 
@@ -34,45 +45,214 @@ class State(Enum):
 class Tick:
     time: float
     state: State
-    score: float | None
+    score: float | None  # latest 60 s window score
     threshold: float | None
     peak_rpm: float | None
-    line: bool  # Breathing line present in the window that ended at `time`
-    last_breath_time: float | None
+    line: bool  # Breathing line present in the latest 60 s window
     reason: str
     input_ok: bool  # False on a tick raised by input loss rather than by a window
 
     def to_json(self) -> str:
-        return json.dumps({
-            "time": round(self.time, 3),
-            "state": self.state.value,
-            "score": None if self.score is None else round(self.score, 3),
-            "threshold": None if self.threshold is None else round(self.threshold, 3),
-            "peak_rpm": None if self.peak_rpm is None else round(self.peak_rpm, 2),
-            "line": self.line,
-            "last_breath_time": None if self.last_breath_time is None else round(self.last_breath_time, 3),
-            "reason": self.reason,
-            "input_ok": self.input_ok,
-        })
+        return json.dumps(
+            {
+                "time": round(self.time, 3),
+                "state": self.state.value,
+                "score": None if self.score is None else round(self.score, 3),
+                "threshold": (
+                    None if self.threshold is None else round(self.threshold, 3)
+                ),
+                "peak_rpm": None if self.peak_rpm is None else round(self.peak_rpm, 2),
+                "line": self.line,
+                "reason": self.reason,
+                "input_ok": self.input_ok,
+            }
+        )
 
 
-def transition(state: State, line_confirmed: bool, gap_exceeded: bool) -> State:
-    """The whole state machine. NO_SIGNAL never reaches APNEA, and APNEA never times out."""
-    match state, line_confirmed, gap_exceeded:
-        case State.NO_SIGNAL, True, _:
-            return State.BREATHING
-        case State.BREATHING, _, True:
-            return State.APNEA
-        case State.APNEA, True, _:
-            return State.BREATHING
-        case _:
-            return state
+class StopRule:
+    """The stop rule over still short-window steps, for the presence states.
+
+    `_lines` holds the line scores of the latest still steps seen in BREATHING or WEAK, oldest
+    first: up to `stop_pre_steps` before the latest `stop_window_steps`, then those. Their median
+    before the latest `stop_window_steps` is the breathing level: below `stop_pre_line_min` the
+    state is WEAK and no loss run is claimed; at or above it a loss run is APNEA, from WEAK as
+    from BREATHING, since the level is then the gate itself. The level leaves out the latest
+    steps so that a stop in progress reads as a loss run and not as weak breathing.
+
+    `_lost` holds whether each of the latest `stop_window_steps` still steps was below
+    `stop_floor`; a motion step or an input gap empties it, as it does the APNEA return count
+    `_back`. Steps in APNEA are not kept in `_lines`; everything else stays, the claimed loss run
+    included, exactly as in the replay that chose the rule (tools/criteria_score.py
+    `run_detector`).
+    """
+
+    def __init__(self, config: JudgeConfig) -> None:
+        self._config = config
+        self._lines: deque[float] = deque(
+            maxlen=config.stop_pre_steps + config.stop_window_steps
+        )
+        self._lost: deque[bool] = deque(maxlen=config.stop_window_steps)
+        self._back = 0
+        self._full_gate: float | None = None  # latest 60 s window score, used as the level when gate_from_full_window
+
+    def clear(self) -> None:
+        """A new presence segment: nothing seen before it counts."""
+        self._lines.clear()
+        self.break_runs()
+
+    def break_runs(self) -> None:
+        self._lost.clear()
+        self._back = 0
+
+    def step(self, state: State, line: float, in_band: bool = True) -> tuple[State, str]:
+        """The state after one still step whose line score is `line`, and why. With
+        `stop_peak_band`, a step whose peak is outside the band (`in_band` False) is read as
+        line 0: a lost step, whatever its score."""
+        config = self._config
+
+        if config.stop_peak_band != "off" and not in_band:
+            line = 0.0
+
+        if state is State.APNEA:
+            return self._return_step(line)
+
+        self._lines.append(line)
+        self._lost.append(line < config.stop_floor)
+
+        lost = sum(self._lost)
+        loss_run = (
+            len(self._lost) == config.stop_window_steps
+            and lost >= config.stop_lost_steps
+        )
+        level = self._level()
+        run_text = f"{lost} of {config.stop_window_steps} steps below {config.stop_floor:g}"
+
+        if level is None:
+            return state, f"line {line:.1f}"
+
+        if level < self._gate_min():
+            weak_text = self._weak_text(level)
+
+            if loss_run:
+                return State.WEAK, f"{weak_text}: {run_text} not claimed"
+
+            return State.WEAK, weak_text
+
+        if loss_run:
+            self._lost.clear()
+            return State.APNEA, f"{run_text} after line median {level:.1f}"
+
+        return State.BREATHING, f"line {line:.1f}, median {level:.1f}"
+
+    def _return_step(self, line: float) -> tuple[State, str]:
+        config = self._config
+        self._back = self._back + 1 if line >= config.stop_return_line else 0
+        count = f"{self._back}/{config.stop_return_steps}"
+
+        if self._back < config.stop_return_steps:
+            return State.APNEA, f"line {line:.1f}, return {count}"
+
+        self._back = 0
+        return (
+            State.BREATHING,
+            f"returned {count} at line >= {config.stop_return_line:g}",
+        )
+
+    def _gate_min(self) -> float:
+        """The level the gate opens at: a 60 s score floor when the gate reads the 60 s window, the
+        20 s median floor otherwise."""
+        if self._config.gate_from_full_window:
+            return self._config.gate_full_line_min
+
+        return self._config.stop_pre_line_min
+
+    def _weak_text(self, level: float) -> str:
+        config = self._config
+
+        if config.gate_from_full_window:
+            return f"60 s score {level:.1f} < {config.gate_full_line_min:g}"
+
+        span_s = (len(self._lines) - config.stop_window_steps) * config.stop_step_s
+        return f"line median {level:.1f} < {config.stop_pre_line_min:g} over {span_s:.0f} s"
+
+    def _level(self) -> float | None:
+        """The breathing level the WEAK / stop gate compares against. By default the median line of
+        the still steps before the latest `stop_window_steps`; with `gate_from_full_window` the latest
+        60 s window score, which resolves high rates the 20 s windows cannot. None while too few steps
+        are held (or no full-window score yet)."""
+        if self._config.gate_from_full_window:
+            return self._full_gate
+
+        before = list(self._lines)[: -self._config.stop_window_steps]
+
+        if len(before) < self._config.stop_pre_min_steps:
+            return None
+
+        return float(np.median(before))
+
+
+class WaveformBuffer:
+    """Display only: the latest `window_s` of amplitudes, bin-averaged onto a `waveform_rate_hz`
+    grid, from which `window_waveform` draws the Breathing waveform."""
+
+    def __init__(self, config: JudgeConfig) -> None:
+        self._config = config
+        self._cell_s = 1.0 / config.waveform_rate_hz
+        self._cells: deque[tuple[float, np.ndarray]] = deque()
+        self._cell_index: int | None = None
+        self._cell_sum: np.ndarray | None = None
+        self._cell_count = 0
+
+    def feed(self, time: float, amplitude: np.ndarray) -> None:
+        index = math.floor(time / self._cell_s)
+
+        if self._cell_index is None:
+            self._cell_index = index
+            self._cell_sum = np.zeros_like(amplitude)
+
+        if index > self._cell_index:
+            mean = self._cell_sum / self._cell_count
+
+            # Empty cells repeat the last mean.
+            for closed in range(self._cell_index, index):
+                self._push((closed + 1) * self._cell_s, mean)
+
+            self._cell_index = index
+            self._cell_sum = np.zeros_like(amplitude)
+            self._cell_count = 0
+
+        self._cell_sum += amplitude
+        self._cell_count += 1
+
+    def window_waveform(self) -> tuple[np.ndarray, np.ndarray]:
+        """The buffered window projected and band-passed from scratch, in any state. Returns
+        (cell times, waveform)."""
+        if len(self._cells) < 2:
+            return np.zeros(0), np.zeros(0)
+
+        times = np.array([t for t, _ in self._cells])
+        cells = np.stack([c for _, c in self._cells])
+        mean, scale, sign = _fit_projection(cells)
+        filters = _band_filters(self._config)
+        waveform = np.array(
+            [_run_filters(filters, _project(c, mean, scale, sign)) for c in cells]
+        )
+
+        return times, waveform
+
+    def _push(self, cell_time: float, mean: np.ndarray) -> None:
+        self._cells.append((cell_time, mean))
+
+        while self._cells[0][0] < cell_time - self._config.window_s:
+            self._cells.popleft()
 
 
 class Biquad:
     """One 2nd-order IIR section, direct form I."""
 
-    def __init__(self, b: tuple[float, float, float], a: tuple[float, float, float]) -> None:
+    def __init__(
+        self, b: tuple[float, float, float], a: tuple[float, float, float]
+    ) -> None:
         self._b = tuple(v / a[0] for v in b)
         self._a = tuple(v / a[0] for v in a)
         self._x = [0.0, 0.0]
@@ -81,7 +261,13 @@ class Biquad:
     def process(self, x: float) -> float:
         b0, b1, b2 = self._b
         _, a1, a2 = self._a
-        y = b0 * x + b1 * self._x[0] + b2 * self._x[1] - a1 * self._y[0] - a2 * self._y[1]
+        y = (
+            b0 * x
+            + b1 * self._x[0]
+            + b2 * self._x[1]
+            - a1 * self._y[0]
+            - a2 * self._y[1]
+        )
         self._x = [x, self._x[0]]
         self._y = [y, self._y[0]]
         return y
@@ -101,123 +287,6 @@ class Biquad:
         return cls(b, (1.0 + alpha, -2.0 * c, 1.0 - alpha))
 
 
-class BreathTracker:
-    """The Breathing waveform and the breath peaks on it.
-
-    Amplitudes are bin-averaged onto a `waveform_rate_hz` grid. From the start of a BREATHING
-    segment each subcarrier is z-scored with that segment's opening window and its sign is
-    aligned to the window's first principal component, so the subcarrier mean adds the
-    breathing motion coherently; the mean is band-passed causally. A breath is a positive
-    local maximum at least `peak_ratio` of the segment's median peak height and at least one
-    shortest breath after the previous one.
-    """
-
-    def __init__(self, config: JudgeConfig) -> None:
-        self._config = config
-        self._cell_s = 1.0 / config.waveform_rate_hz
-        self._cells: deque[tuple[float, np.ndarray]] = deque()
-        self._cell_index: int | None = None
-        self._cell_sum: np.ndarray | None = None
-        self._cell_count = 0
-        self._mean: np.ndarray | None = None
-        self._scale: np.ndarray | None = None
-        self._sign: np.ndarray | None = None
-        self._filters: list[Biquad] = []
-        self._previous = (0.0, 0.0)  # the two latest waveform samples
-        self._previous_time: float | None = None
-        self._heights: list[float] = []
-        self.last_breath_time: float | None = None
-
-    def feed(self, time: float, amplitude: np.ndarray) -> None:
-        index = math.floor(time / self._cell_s)
-
-        if self._cell_index is None:
-            self._cell_index = index
-            self._cell_sum = np.zeros_like(amplitude)
-
-        if index > self._cell_index:
-            mean = self._cell_sum / self._cell_count
-
-            for closed in range(self._cell_index, index):  # empty cells repeat the last mean
-                self._push((closed + 1) * self._cell_s, mean)
-
-            self._cell_index = index
-            self._cell_sum = np.zeros_like(amplitude)
-            self._cell_count = 0
-
-        self._cell_sum += amplitude
-        self._cell_count += 1
-
-    def start_segment(self, time: float, since: float | None = None) -> None:
-        """Learn the subcarrier weights and the peak reference from the buffered window (from
-        `since` on, when given) and continue the filter from the end of that window."""
-        config = self._config
-        times, cells = self._window()
-
-        if since is not None:
-            keep = times >= since
-            times, cells = times[keep], cells[keep]
-        self._mean, self._scale, self._sign = _fit_projection(cells)
-        self._filters = _band_filters(config)
-        waveform = np.array([self._filter(self._project(c)) for c in cells])
-
-        settled = times >= times[0] + 2.0 / config.waveform_band_hz[0]  # two periods of the low edge
-        peaks = _pick_peaks(times, waveform, settled, config.min_breath_interval_s)
-        self._heights = [float(waveform[i]) for i in peaks]
-        self.last_breath_time = float(times[max(peaks)]) if peaks else time
-        self._previous = (float(waveform[-2]), float(waveform[-1])) if len(waveform) >= 2 else (0.0, 0.0)
-        self._previous_time = float(times[-1])
-
-    def window_waveform(self) -> tuple[np.ndarray, np.ndarray]:
-        """Display only: the buffered window projected and band-passed from scratch, in any
-        state. Returns (cell times, waveform)."""
-        if len(self._cells) < 2:
-            return np.zeros(0), np.zeros(0)
-
-        times, cells = self._window()
-        mean, scale, sign = _fit_projection(cells)
-        filters = _band_filters(self._config)
-        return times, np.array([_run_filters(filters, _project(c, mean, scale, sign)) for c in cells])
-
-    def _window(self) -> tuple[np.ndarray, np.ndarray]:
-        return np.array([t for t, _ in self._cells]), np.stack([c for _, c in self._cells])
-
-    @property
-    def learned(self) -> bool:
-        return self._sign is not None
-
-    @property
-    def breath_threshold(self) -> float:
-        return self._config.peak_ratio * float(np.median(self._heights)) if self._heights else 0.0
-
-    def _push(self, cell_time: float, mean: np.ndarray) -> None:
-        self._cells.append((cell_time, mean))
-
-        while self._cells[0][0] < cell_time - self._config.window_s:
-            self._cells.popleft()
-
-        if self._sign is None:
-            return
-
-        y = self._filter(self._project(mean))
-        older, latest = self._previous
-        latest_time = self._previous_time
-
-        if latest > older and latest >= y and latest > 0.0 and latest >= self.breath_threshold \
-                and latest_time - self.last_breath_time >= self._config.min_breath_interval_s:
-            self.last_breath_time = latest_time
-            self._heights.append(latest)
-
-        self._previous = (latest, y)
-        self._previous_time = cell_time
-
-    def _project(self, mean: np.ndarray) -> float:
-        return _project(mean, self._mean, self._scale, self._sign)
-
-    def _filter(self, x: float) -> float:
-        return _run_filters(self._filters, x)
-
-
 def _fit_projection(cells: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Per-subcarrier mean and scale of a window, and the sign that aligns each subcarrier
     with the window's first principal component."""
@@ -228,14 +297,21 @@ def _fit_projection(cells: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarr
     return mean, scale, np.where(principal < 0.0, -1.0, 1.0)
 
 
-def _project(cell: np.ndarray, mean: np.ndarray, scale: np.ndarray, sign: np.ndarray) -> float:
+def _project(
+    cell: np.ndarray, mean: np.ndarray, scale: np.ndarray, sign: np.ndarray
+) -> float:
     return float(((cell - mean) / scale) @ sign) / len(cell)
 
 
 def _band_filters(config: JudgeConfig) -> list[Biquad]:
-    return [Biquad.butterworth(kind, cutoff, config.waveform_rate_hz)
-            for kind, cutoff in (("highpass", config.waveform_band_hz[0]), ("lowpass", config.waveform_band_hz[1]))
-            for _ in range(config.waveform_sections)]
+    return [
+        Biquad.butterworth(kind, cutoff, config.waveform_rate_hz)
+        for kind, cutoff in (
+            ("highpass", config.waveform_band_hz[0]),
+            ("lowpass", config.waveform_band_hz[1]),
+        )
+        for _ in range(config.waveform_sections)
+    ]
 
 
 def _run_filters(filters: list[Biquad], x: float) -> float:
@@ -245,19 +321,6 @@ def _run_filters(filters: list[Biquad], x: float) -> float:
     return x
 
 
-def _pick_peaks(times: np.ndarray, waveform: np.ndarray, allowed: np.ndarray, min_interval_s: float) -> list[int]:
-    """Positive local maxima, tallest first, each at least `min_interval_s` from the others."""
-    local = np.flatnonzero((waveform[1:-1] > waveform[:-2]) & (waveform[1:-1] >= waveform[2:])) + 1
-    local = [i for i in local if allowed[i] and waveform[i] > 0.0]
-    picked: list[int] = []
-
-    for i in sorted(local, key=lambda i: -waveform[i]):
-        if all(abs(times[i] - times[j]) >= min_interval_s for j in picked):
-            picked.append(i)
-
-    return picked
-
-
 class Judge:
     """One judge per input stream. `baseline=None` keeps NO_SIGNAL with reason "no baseline"."""
 
@@ -265,63 +328,73 @@ class Judge:
         self.config = config
         self.baseline = baseline
         self.state = State.NO_SIGNAL
-        self._windower = Windower(config)
-        self._tracker = BreathTracker(config)
-        self._streak = 0
-        self._no_line_streak = 0  # consecutive scored windows without a line while BREATHING
-        self._apnea_since: float | None = None  # the last breath before the gap that gave APNEA
+        self._windower = Windower(config, self._notch_rpm)
+        self._stop_windower = Windower(config.stop_config, self._notch_rpm)
+        self._stop_rule = StopRule(config)
+        self._waveform = WaveformBuffer(config)
+        self._streak = 0  # consecutive 60 s line windows while NO_SIGNAL
+        self._full_lost = 0  # consecutive 60 s windows without a line while BREATHING or WEAK
+        self._presence_seen: float | None = None  # end of the last 60 s window with a line or motion while present
         self._last_score: WindowScore | None = None
         self._last_line = False
-        self._last_input: float | None = None  # time of the latest record, or of the first heartbeat before any
-        self._relearn = False  # BREATHING resumed after an input gap: no gap counting until the tracker relearns
+        self._last_input: float | None = (
+            None  # time of the latest record, or of the first heartbeat before any
+        )
+        self._input_since: float | None = (
+            None  # first record of the current stretch of continuous input
+        )
         self._last_tick_time = -math.inf
-        self._return_windower = Windower(config.return_config)
-        self._return_streak = 0
-        self._last_window_motion = False
+        self._last_h: bytes | None = (
+            None  # CSI of the latest record, to spot a frozen stream
+        )
+        self._frozen_run = 0  # consecutive records whose CSI equalled the one before
 
     def feed(self, record: CsiRecord) -> Tick | None:
-        amplitude = np.abs(record.h).astype(np.float64)
-        tick = self._feed_full(record, amplitude)
-        returned = self._feed_return(record.time, amplitude)
-        return returned or tick
+        if self._frozen(record):
+            return self._stale_tick(record.time)
 
-    def _feed_full(self, record: CsiRecord, amplitude: np.ndarray) -> Tick | None:
-        if self._last_input is not None and record.time - self._last_input >= self.config.input_stale_s:
+        if self._last_input is None or self._input_since is None:
+            self._input_since = record.time
+        elif record.time - self._last_input >= self.config.input_stale_s:
             self._resume_after_gap(record.time)
 
         self._last_input = record.time
-        self._tracker.feed(record.time, amplitude)
+        amplitude = np.abs(record.h).astype(np.float64)
+        self._waveform.feed(record.time, amplitude)
 
-        if self.state is State.BREATHING and not self._relearn:
-            gap = record.time - self._tracker.last_breath_time
-
-            if transition(self.state, False, gap >= self.config.apnea_gap_s) is State.APNEA:
-                self.state = State.APNEA
-                self._apnea_since = self._tracker.last_breath_time
-                self._streak = 0
-                return self._tick(record.time, f"gap {gap:.1f}s")
+        # The stop step first: a 60 s window on the same record that confirms BREATHING
+        # must not be judged by a stop rule that has not started yet.
+        stop_window = self._stop_windower.feed(record.time, amplitude)
+        stop_tick = None if stop_window is None else self._judge_stop_step(stop_window)
 
         window = self._windower.feed(record.time, amplitude)
+        full_tick = None if window is None else self._judge_window(window)
 
-        if window is None:
-            return None
-
-        return self._judge_window(window)
+        return full_tick or stop_tick
 
     def _resume_after_gap(self, time: float) -> None:
-        """Input loss never changes the state (spec), so a breath gap is only counted over
-        continuous input: the tracker restarts at the first record after the loss and, in
-        BREATHING, the gap is measured from that record."""
-        self._tracker = BreathTracker(self.config)
-        self._windower = Windower(self.config)
-        self._return_windower = Windower(self.config.return_config)
-        self._return_streak = 0
+        """Input loss never changes the state (spec). Windows before and after the loss are not
+        consecutive, so every run restarts and no window reaching into the loss is judged."""
+        self._windower = Windower(self.config, self._notch_rpm)
+        self._stop_windower = Windower(self.config.stop_config, self._notch_rpm)
+        self._stop_rule.break_runs()
         self._streak = 0
-        self._no_line_streak = 0  # windows before and after the loss are not consecutive
+        self._full_lost = 0
+        self._input_since = time
 
-        if self.state is State.BREATHING:
-            self._tracker.last_breath_time = time
-            self._relearn = True
+    def _frozen(self, record: CsiRecord) -> bool:
+        """True once the CSI has repeated for `frozen_frames` records; such records carry no
+        measurement and are not fed, so the stream looks like input loss until it thaws.
+        """
+        h = record.h.tobytes()
+
+        if h == self._last_h:
+            self._frozen_run += 1
+        else:
+            self._last_h = h
+            self._frozen_run = 0
+
+        return self._frozen_run >= self.config.frozen_frames
 
     def heartbeat(self, now: float) -> Tick | None:
         """A live source's pulse while no record arrives. Reports "no input" once per step
@@ -329,10 +402,14 @@ class Judge:
         if self._last_input is None:
             self._last_input = now
 
+        return self._stale_tick(now)
+
+    def _stale_tick(self, now: float) -> Tick | None:
         if self.input_ok(now) or now - self._last_tick_time < self.config.step_s:
             return None
 
-        return self._tick(now, "no input", input_ok=False)
+        frozen = self._frozen_run >= self.config.frozen_frames
+        return self._tick(now, "frozen input" if frozen else "no input", input_ok=False)
 
     def input_age(self, now: float) -> float:
         """Seconds since the latest record (infinite before the first)."""
@@ -343,7 +420,7 @@ class Judge:
 
     def window_waveform(self) -> tuple[np.ndarray, np.ndarray]:
         """Display only: (times, Breathing waveform) of the buffered window."""
-        return self._tracker.window_waveform()
+        return self._waveform.window_waveform()
 
     def run(self, records: Iterable[CsiRecord]) -> Iterator[Tick]:
         for record in records:
@@ -352,136 +429,167 @@ class Judge:
             if tick is not None:
                 yield tick
 
-    def _feed_return(self, time: float, amplitude: np.ndarray) -> Tick | None:
-        """APNEA back to BREATHING on short windows that hold the Breathing line and start after the
-        last breath before the gap, scored against the baseline's `fast_return`."""
-        quiet = None if self.baseline is None else self.baseline.fast_return
+    def _motion_threshold(self) -> float:
+        return self.baseline.motion_threshold(self.config)
 
-        if quiet is None or quiet.window_s != self.config.return_window_s:
-            return None
+    @property
+    def _notch_rpm(self) -> tuple[float, ...]:
+        """Room lines of the baseline, skipped by every window this judge scores."""
+        return () if self.baseline is None else self.baseline.notch_rpm
 
-        window = self._return_windower.feed(time, amplitude)
-
-        if window is None:
-            return None
-
-        if self.state is not State.APNEA:
-            self._return_streak = 0
-            return None
-
-        config = self.config.return_config
+    def _judge_stop_step(self, window: Window) -> Tick | None:
+        """One short-window step of the stop rule; None outside the presence states, for an
+        unscored window, and for a window that starts before the input resumed."""
         score = window.score
-        low, high = config.breathing_band_rpm
-        # No return right after a motion window (a body moving stirs the breathing band too), and none before the
-        # tracker has a breath reference (input loss during APNEA resets it).
-        line = (score is not None and not self._last_window_motion and self._tracker.learned
-                and score.motion <= quiet.motion_threshold(config) and score.score > quiet.threshold
-                and low <= score.peak_rpm <= high and window.end - config.window_s >= self._apnea_since)
-        self._return_streak = self._return_streak + 1 if line else 0
-        confirm = config.return_confirm_windows
 
-        if self._return_streak < confirm:
+        if self.state is State.NO_SIGNAL:
             return None
 
-        self.state = transition(State.APNEA, True, False)
-        self._relearn = False
-        self._streak = 0
-        self._return_streak = 0
-        # Relearn only from the span the return windows checked: the rest of the buffer holds the pause (10-21
-        # 11:13, no breath reference) or the motion before it (10-16 11:00, reference 3x too high).
-        self._tracker.start_segment(window.end, since=window.end - config.window_s - (confirm - 1) * config.step_s)
-        return self._tick(window.end, f"returned {confirm}/{confirm} on {config.window_s:.0f} s windows")
+        # An unfilled window is a hole in the still steps, as an input gap is.
+        if score is None or window.end - self.config.stop_window_s < self._input_since:
+            self._stop_rule.break_runs()
+            return None
 
-    def _judge_window(self, window: Window) -> Tick:
+        if score.motion > self._motion_threshold():
+            self._stop_rule.break_runs()
+            return self._tick(
+                window.end,
+                f"motion {score.motion:.2f} > {self._motion_threshold():.2f}",
+            )
+
+        if self.config.gate_from_full_window:
+            self._stop_rule._full_gate = None if self._last_score is None else self._last_score.score
+
+        self.state, reason = self._stop_rule.step(self.state, score.score, self._step_in_band(score))
+        return self._tick(window.end, reason)
+
+    def _step_in_band(self, score: WindowScore) -> bool:
+        """The band test of one stop step, per `stop_peak_band`: the step's own 20 s peak, or the
+        latest 60 s window's peak (True before any 60 s window has scored)."""
+        if self.config.stop_peak_band == "step":
+            return peak_in_band(score.peak_rpm, self.config, self.config.stop_window_s)
+
+        if self.config.stop_peak_band == "full":
+            return self._last_score is None or peak_in_band(self._last_score.peak_rpm, self.config, self.config.window_s)
+
+        return True
+
+    def _judge_window(self, window: Window) -> Tick | None:
+        """One 60 s window: the display score always, the NO_SIGNAL to BREATHING confirmation
+        only while NO_SIGNAL (the stop rule ticks in every other state)."""
         confirm = self.config.confirm_windows
         low, high = self.config.breathing_band_rpm
         score = window.score
 
-        self._last_window_motion = (score is not None and self.baseline is not None
-                                    and score.motion > self.baseline.motion_threshold(self.config))
-
-        if self._last_window_motion:
-            self._streak = 0
-            self._last_score = score
-            self._last_line = False
-
-            if self.state is State.BREATHING and not self._relearn:
-                self._tracker.last_breath_time = window.end
-
-            return self._tick(window.end, f"motion {score.motion:.2f} > {self.baseline.motion_threshold(self.config):.2f}")
-
-        line = (self.baseline is not None and score is not None
-                and score.score > self.baseline.threshold and low <= score.peak_rpm <= high)
-        # In APNEA a window that still holds the breathing before the gap is no evidence of a return.
-        fresh = self.state is not State.APNEA or window.end - self.config.window_s >= self._apnea_since
-        self._streak = self._streak + 1 if line and fresh else 0
+        motion = (
+            score is not None
+            and self.baseline is not None
+            and score.motion > self._motion_threshold()
+        )
+        line = (
+            not motion
+            and self.baseline is not None
+            and score is not None
+            and score.score > self.baseline.threshold
+            and low <= score.peak_rpm <= high
+        )
         self._last_score = score
         self._last_line = line
-        before = self.state
 
-        if before is State.BREATHING and score is not None:
-            self._no_line_streak = 0 if line else self._no_line_streak + 1
-        else:
-            self._no_line_streak = 0
+        if self.state is not State.NO_SIGNAL:
+            exit_tick = self._judge_exit(window, line, motion)
 
-        lost = before is State.BREATHING and self._no_line_streak >= self.config.line_lost_windows
-        self.state = transition(before, self._streak >= confirm, lost)
+            if exit_tick is not None:
+                return exit_tick
 
-        if lost:
-            # The spec's apnea: a Breathing line that was there and is gone. The peak-gap rule is the
-            # fast path; this is the slow path for a segment whose waveform peaks decayed into noise.
-            self._apnea_since = window.end - self.config.window_s
+        if self.state in (State.BREATHING, State.WEAK):
+            return self._judge_full_loss(window, line, motion)
+
+        self._full_lost = 0
+
+        if self.state is not State.NO_SIGNAL:
+            return None
+
+        if motion:
             self._streak = 0
-            self._no_line_streak = 0
-            return self._tick(window.end, f"line lost {self.config.line_lost_windows} windows")
+            return self._tick(
+                window.end,
+                f"motion {score.motion:.2f} > {self._motion_threshold():.2f}",
+            )
 
-        if self.state is State.BREATHING and before is not State.BREATHING:
-            self._relearn = False
-            self._tracker.start_segment(window.end)
+        self._streak = self._streak + 1 if line else 0
+
+        if self._streak >= confirm:
+            self.state = State.BREATHING
+            self._streak = 0
+            self._presence_seen = window.end
+            self._stop_rule.clear()
             return self._tick(window.end, f"confirmed {confirm}/{confirm}")
-
-        if self.state is State.BREATHING and self._relearn:
-            if score is None:  # a partial window right after the resume decides nothing
-                return self._tick(window.end, window.note)
-
-            self._relearn = False
-
-            if line:
-                self._tracker.start_segment(window.end)
-                return self._tick(window.end, "relearned after input gap")
-
-            # Breathing was confirmed, the input came back and whole windows show no line: the
-            # breathing is lost, so this is APNEA, counted from the resume. It takes as many windows
-            # as confirming BREATHING does: one was enough on 10-19 night 03:45, when a sleeper's
-            # marginal line (peak out of band for one window) became a shown APNEA after a stall.
-            if self._no_line_streak < confirm:
-                self._relearn = True
-                return self._tick(window.end, f"no line after input gap {self._no_line_streak}/{confirm}")
-
-            self.state = State.APNEA
-            self._apnea_since = self._tracker.last_breath_time
-            self._streak = 0
-            return self._tick(window.end, "no line after input gap")
 
         if self.baseline is None:
             reason = "no baseline"
         elif score is None:
             reason = window.note
-        elif before is State.BREATHING:
-            reason = "line" if line else "no line"
-        elif line and not fresh:
-            reason = "line from before the gap"
         else:
             reason = f"line {self._streak}/{confirm}" if line else "no line"
 
         return self._tick(window.end, reason)
 
+    def _judge_exit(self, window: Window, line: bool, motion: bool) -> Tick | None:
+        """Back to NO_SIGNAL after `no_line_exit_s` of 60 s windows with neither a line nor motion:
+        nobody is there any more. Every run of the stop rule ends with it."""
+        limit = self.config.no_line_exit_s
+
+        if limit <= 0 or window.score is None:
+            return None
+
+        if line or motion or self._presence_seen is None:
+            self._presence_seen = window.end
+            return None
+
+        if window.end - self._presence_seen < limit:
+            return None
+
+        self.state = State.NO_SIGNAL
+        self._streak = 0
+        self._full_lost = 0
+        self._presence_seen = None
+        self._stop_rule.clear()
+        return self._tick(window.end, f"no line or motion for {limit:.0f} s")
+
+    def _judge_full_loss(self, window: Window, line: bool, motion: bool) -> Tick | None:
+        """The second APNEA path on 60 s windows (`stop_full_loss_windows`): consecutive windows
+        without a line while BREATHING or WEAK. A motion window or an unscored window breaks the
+        run, as it breaks the 20 s runs."""
+        limit = self.config.stop_full_loss_windows
+
+        if limit <= 0:
+            return None
+
+        if line or motion or window.score is None:
+            self._full_lost = 0
+            return None
+
+        self._full_lost += 1
+
+        if self._full_lost < limit:
+            return None
+
+        self._full_lost = 0
+        self.state = State.APNEA
+        self._stop_rule.break_runs()
+        return self._tick(window.end, f"60 s line lost {limit} windows")
+
     def _tick(self, time: float, reason: str, input_ok: bool = True) -> Tick:
         score = self._last_score
         self._last_tick_time = time
-        return Tick(time=time, state=self.state,
-                    score=None if score is None else score.score,
-                    threshold=None if self.baseline is None else self.baseline.threshold,
-                    peak_rpm=None if score is None else score.peak_rpm,
-                    line=self._last_line, last_breath_time=self._tracker.last_breath_time, reason=reason,
-                    input_ok=input_ok)
+        return Tick(
+            time=time,
+            state=self.state,
+            score=None if score is None else score.score,
+            threshold=None if self.baseline is None else self.baseline.threshold,
+            peak_rpm=None if score is None else score.peak_rpm,
+            line=self._last_line,
+            reason=reason,
+            input_ok=input_ok,
+        )

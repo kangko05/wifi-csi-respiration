@@ -1,12 +1,13 @@
 """Demo page: three buttons (calibrate, start, stop) and the Breathing state, in a browser.
 
-usage: demo_ui.py [NAME] [--node 1] [--minutes 3] [--start-delay 0] [--udp-port 3334]
+usage: demo_ui.py [NAME] [--room 1] [--node 1] [--minutes 3] [--start-delay 0] [--udp-port 3334]
                   [--serial SERIAL] [--fake] [--port 8080] [--baselines-dir baselines]
 
-  calibrate  Opens a recording and runs `breathing baseline-live` on it for --minutes (room 1,
+  calibrate  Opens a recording and runs `breathing baseline-live` on it for --minutes (--room,
              --node) after --start-delay seconds (time to leave); the page counts down. Keep the
-             room empty and the doll off. The baseline
-             goes to baselines/1_<node>.json and the recording closes when it is done.
+             room empty and the doll off. The baseline goes to baselines/<room>_<node>.json and
+             the recording closes when it is done. --room is the ARI2 room byte the case RX
+             sends (its ROOM_ID; the csi-respiration rx firmware of 11-02 sends 100).
   start      Opens a new recording and runs `breathing live` on it with that baseline; the page
              shows the judge's latest state.
   stop       Ends whatever runs: the judge and its recording, or a calibration early (the
@@ -39,6 +40,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from breathing import QuietBaseline  # noqa: E402
+from breathing.cli import SELF_CHECK_PREFIX  # noqa: E402
 from demo import BAND, PYTHON, ROOT, _copy_lines, _kill, _spawn  # noqa: E402
 from marker_server import BREATHING_STATE, lan_address  # noqa: E402
 
@@ -73,6 +76,9 @@ class Run:
     recorder: subprocess.Popen
     worker: subprocess.Popen | None  # None while a calibration waits out the start delay
     deadline: float | None  # calibration end, None for a judge run
+    # The marker page on this session, started with the judge run. On 11-03 a marker server left on
+    # the previous session put the "인형 켬" marker in the wrong folder twice, so the run owns it.
+    marker: subprocess.Popen | None = None
 
 
 @dataclass
@@ -81,19 +87,21 @@ class Demo:
     threads and the thread that waits for a calibration all touch them."""
 
     name: str
+    room: int
     node: int
     minutes: float
     start_delay_s: float  # time to leave the room before the baseline starts
     baselines_dir: Path
     recorder_spec: RecorderSpec
     lock: threading.Lock
+    marker_port: int = 8090
     phase: Phase = Phase.IDLE
     run: Run | None = None
     message: str = ""
 
     @property
     def baseline_file(self) -> Path:
-        return self.baselines_dir / f"1_{self.node}.json"
+        return self.baselines_dir / f"{self.room}_{self.node}.json"
 
     # ------------------------------------------------------------- buttons
 
@@ -131,7 +139,7 @@ class Demo:
 
         args = [
             "-m", "breathing", "baseline-live", str(run.session),
-            "--room", "1", "--node", str(self.node),
+            "--room", str(self.room), "--node", str(self.node),
             "--minutes", str(self.minutes),
             "--out", str(self.baseline_file),
         ] + BAND
@@ -154,7 +162,11 @@ class Demo:
             self.run = None
             self.phase = Phase.IDLE
 
-            if code == 0:
+            warning = self_check_warning(run.session / "calibrate.log")
+
+            if code == 0 and warning is not None:
+                self.message = f"기준선 완료, 경고: {warning}"
+            elif code == 0:
                 self.message = "기준선 완료"
             else:
                 self.message = f"기준선 실패 (exit {code}): {run.session / 'calibrate.log'}"
@@ -167,6 +179,11 @@ class Demo:
             if not self.baseline_file.exists():
                 return f"기준선이 없습니다 ({self.baseline_file.name}): calibrate 먼저"
 
+            stale = stale_baseline_reason(self.baseline_file)
+
+            if stale is not None:
+                return f"기준선을 다시 측정하세요 ({self.baseline_file.name}): {stale}"
+
             try:
                 recorder, session = start_recorder(self.name, self.recorder_spec)
             except RecorderError as error:
@@ -175,13 +192,15 @@ class Demo:
 
             args = [
                 "-m", "breathing", "live", str(session),
-                "--room", "1", "--node", str(self.node),
+                "--room", str(self.room), "--node", str(self.node),
                 "--baseline-file", str(self.baseline_file),
             ] + BAND
             worker = _spawn(PYTHON + args, session / "live_screen.txt")
-            self.run = Run(session, recorder, worker, None)
+            marker_args = [str(ROOT / "tools" / "marker_server.py"), str(session), "--port", str(self.marker_port), "--no-apnea-hold"]
+            marker = _spawn(PYTHON + marker_args, session / "marker_server.log")
+            self.run = Run(session, recorder, worker, None, marker)
             self.phase = Phase.RUNNING
-            self.message = f"녹화·판정 중: {session.name}"
+            self.message = f"녹화·판정 중: {session.name} (마커 페이지 :{self.marker_port})"
 
         return self.message
 
@@ -212,6 +231,10 @@ class Demo:
             _kill(self.run.worker.pid)
             self.run.worker.wait()
 
+        if self.run.marker is not None and self.run.marker.poll() is None:
+            _kill(self.run.marker.pid)
+            self.run.marker.wait()
+
         stop_recorder(self.run.recorder)
         self.run = None
         self.phase = Phase.IDLE
@@ -234,6 +257,7 @@ class Demo:
             return {
                 "now": now,
                 "name": self.name,
+                "room": self.room,
                 "node": self.node,
                 "phase": self.phase.value,
                 "message": self.message,
@@ -274,17 +298,26 @@ class RecorderError(Exception):
     pass
 
 
+def recorder_command(name: str, spec: RecorderSpec, fake_session: Path | None = None) -> list[str]:
+    """The recorder script and its arguments for `spec` (repository-relative, after PYTHON)."""
+    if spec.fake:
+        return ["tools/fake_stream.py", str(fake_session), "--realtime", "--node", str(spec.node)]
+
+    if spec.serial_number is not None:
+        return ["tools/record_main.py", spec.serial_number, name]
+
+    return ["tools/record_udp.py", name, "--port", str(spec.udp_port)]
+
+
 def start_recorder(name: str, spec: RecorderSpec) -> tuple[subprocess.Popen, Path]:
     """Opens a recording and returns the recorder with the session folder it writes."""
+    session = None
+
     if spec.fake:
         session = RECORDINGS_DIR / f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_{name}"
         session.mkdir(parents=True)
-        args = ["tools/fake_stream.py", str(session), "--realtime", "--node", str(spec.node)]
-    elif spec.serial_number is None:
-        args = ["tools/record_udp.py", name, "--port", str(spec.udp_port)]
-    else:
-        args = ["tools/record_main.py", spec.serial_number, name]
 
+    args = recorder_command(name, spec, session)
     recorder = subprocess.Popen(
         PYTHON + args,
         cwd=ROOT,
@@ -347,6 +380,30 @@ def last_tick(session: Path) -> dict | None:
         return None
 
 
+def self_check_warning(log: Path) -> str | None:
+    """The baseline self-check warning `baseline-live` printed into its log, or None. The baseline
+    is written either way; the page must still say that the empty room itself looked like a
+    breather, since the judge would then see breathing in an empty room."""
+    if not log.exists():
+        return None
+
+    for line in log.read_text(encoding="utf-8", errors="replace").splitlines():
+        if line.startswith(SELF_CHECK_PREFIX):
+            return line
+
+    return None
+
+
+def stale_baseline_reason(path: Path) -> str | None:
+    """Why a saved baseline must be measured again, or None when the judge can use it."""
+    try:
+        QuietBaseline.from_json(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, KeyError) as error:
+        return f"읽을 수 없음 ({error})"
+
+    return None
+
+
 def breathing_view(session: Path, now: float) -> dict:
     """The one line the page shows, from the judge's latest tick."""
     tick = last_tick(session)
@@ -359,10 +416,17 @@ def breathing_view(session: Path, now: float) -> dict:
     reason = tick.get("reason") or ""
     progress = re.fullmatch(r"line (\d+/\d+)", reason)
 
+    held = ""
+
     if not tick.get("input_ok", True):
-        label, colour = "입력 끊김", "#333"
+        label, colour = ("CSI 멈춤" if reason.startswith("frozen") else "입력 끊김"), "#333"
     elif age > TICK_STALE_S:
         label, colour = f"{label} (판정 멈춤)", "#333"
+    elif reason.startswith("motion"):
+        # A motion window never changes the judge's state; the page says what is going on and keeps
+        # the held state in the detail line.
+        held = f"{label} 유지 · "
+        label, colour = "움직임", "#c80"
     elif tick["state"] == "NO_SIGNAL" and reason.startswith("warming"):
         label = "준비 중"
     elif tick["state"] == "NO_SIGNAL" and progress:
@@ -377,7 +441,11 @@ def breathing_view(session: Path, now: float) -> dict:
     threshold = tick.get("threshold")
     score_text = "-" if score is None else f"{score:.1f}"
     threshold_text = "-" if threshold is None else f"{threshold:.1f}"
-    detail = f"호흡수 {rate} · 점수 {score_text} / 문턱 {threshold_text} · {age:.0f}초 전"
+    detail = f"{held}호흡수 {rate} · 점수 {score_text} / 문턱 {threshold_text} · {age:.0f}초 전"
+
+    # WEAK says why no stop can be claimed: the judge's reason holds the line median it read.
+    if tick["state"] == "WEAK" and held == "":
+        detail = f"{reason} · {detail}"
 
     return {"label": label, "colour": colour, "detail": detail}
 
@@ -511,6 +579,7 @@ def make_handler(demo: Demo):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("name", nargs="?", default="demo", help="session name (default demo)")
+    parser.add_argument("--room", type=int, default=1, help="ARI2 room of the stream (default 1; 11-02 rx firmware: 100)")
     parser.add_argument("--node", type=int, default=1, help="1 case link (default), 2 Main path")
     parser.add_argument("--minutes", type=float, default=3.0, help="calibration length (default 3)")
     parser.add_argument("--start-delay", type=float, default=0.0,
@@ -519,11 +588,13 @@ def main() -> int:
     parser.add_argument("--serial", help="record the main ESP's UART (USB serial number) instead of UDP")
     parser.add_argument("--fake", action="store_true", help="synthetic stream instead of boards (rehearsal)")
     parser.add_argument("--port", type=int, default=8080)
+    parser.add_argument("--marker-port", type=int, default=8090, help="marker page of the running session (default 8090)")
     parser.add_argument("--baselines-dir", type=Path, default=ROOT / "baselines")
     args = parser.parse_args()
 
     spec = RecorderSpec(args.udp_port, args.serial, args.fake, args.node)
-    demo = Demo(args.name, args.node, args.minutes, args.start_delay, args.baselines_dir, spec, threading.Lock())
+    demo = Demo(args.name, args.room, args.node, args.minutes, args.start_delay, args.baselines_dir, spec,
+                threading.Lock(), marker_port=args.marker_port)
     server = ThreadingHTTPServer(("0.0.0.0", args.port), make_handler(demo))
     print(f"demo page on http://{lan_address()}:{args.port}/", flush=True)
 

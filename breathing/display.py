@@ -1,7 +1,7 @@
 """The terminal display of the live commands and its marker keyboard.
 
 The screen is redrawn once per `REFRESH_S`: the state word as a banner (green BREATHING,
-red APNEA, dim NO_SIGNAL when the terminal has colour), the current score against the
+yellow WEAK, red APNEA, dim NO_SIGNAL when the terminal has colour), the current score against the
 threshold, the input state, the Breathing waveform of the last window as a strip, and the
 marker line. No breaths-per-minute number appears unless `debug` is on.
 """
@@ -42,6 +42,8 @@ FONT = {
     "T": ("#####", "  #  ", "  #  ", "  #  ", "  #  "),
     "H": ("#   #", "#   #", "#####", "#   #", "#   #"),
     "P": ("#### ", "#   #", "#### ", "#    ", "#    "),
+    "W": ("#   #", "#   #", "# # #", "## ##", "#   #"),
+    "K": ("#   #", "#  # ", "###  ", "#  # ", "#   #"),
 }
 
 
@@ -108,7 +110,7 @@ def colours() -> dict:
         return {}
 
     colorama.just_fix_windows_console()
-    return {State.BREATHING: colorama.Fore.GREEN, State.APNEA: colorama.Fore.RED,
+    return {State.BREATHING: colorama.Fore.GREEN, State.WEAK: colorama.Fore.YELLOW, State.APNEA: colorama.Fore.RED,
             State.NO_SIGNAL: colorama.Style.DIM, "reset": colorama.Style.RESET_ALL}
 
 
@@ -144,8 +146,7 @@ def render(view: LiveView, colour: dict) -> str:
 
     if view.debug and tick is not None:
         peak = "-" if tick.peak_rpm is None else f"{tick.peak_rpm:.1f}/min"
-        breath = "-" if tick.last_breath_time is None else f"{tick.time - tick.last_breath_time:.0f} s before the tick"
-        lines.append(f"[debug] spectral peak {peak}    last breath {breath}    line {tick.line}")
+        lines.append(f"[debug] spectral peak {peak}    line {tick.line}")
 
     return "\n".join(lines) + "\n"
 
