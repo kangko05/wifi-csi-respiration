@@ -20,13 +20,13 @@ UDP 출력이 설정된 csi-main 보드의 네트워크에 컴퓨터를 연결�
 python respiration/live2.py
 ```
 
-USB로 연결한 ARI2 보드는 해당 시리얼 포트를 직접 지정한다. Linux에서는 실제 장치 경로를, Windows에서는 COM 포트 이름을 사용한다. 기본 속도는 921600 baud다.
+USB로 연결한 esp32 보드는 해당 시리얼 포트를 직접 지정한다. Linux에서는 실제 장치 경로를, Windows에서는 COM 포트 이름을 사용한다. 기본 속도는 921600 baud다.
 
 ```sh
 python respiration/live2.py --serial /dev/ttyUSB0
 ```
 
-기본 링크는 `r1n2`, `r2n2`다. 한 링크만 사용하면 `--streams r1n2`를 추가한다. 원시 패킷은 디스크에 쓰지 않는다. 판정 결과를 저장할 때만 `--out result.tsv`를 지정한다. 종료는 Ctrl+C다.
+기본 원시 패킷은 디스크에 쓰지 않는다. 판정 결과를 저장할 때는 `--out result.tsv`를 지정한다. 종료는 Ctrl+C다.
 
 ## 기존 녹화 재생 (선택)
 
