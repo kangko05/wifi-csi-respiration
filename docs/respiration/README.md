@@ -1,15 +1,39 @@
-# 회의실 인형 호흡 판정기
+# WiFi CSI 호흡 판정기
 
-복사 기준은 respiration 실험 저장소의 커밋 `2b1e9ba`이다. 현재 저장소 루트에서 다음과 같이 실행한다. 판정에는 Python 3.11 이상과 NumPy, SciPy가 필요하다.
+사용자가 수집한 ARI2 CSI를 읽고, 60초 창을 5초마다 갱신해 호흡 상태를 출력한다. 기본 모델은 코드와 함께 제공한다. 빈방 보정이나 별도 모델 학습은 필요하지 않다.
+
+## 설치
+
+저장소 루트에서 Python 3.11 이상으로 실행한다.
 
 ```sh
-cd respiration
-python live2.py /path/to/ari2-recording --meeting-model model.meeting.json --out /tmp/meeting.tsv
-python -m unittest discover -s tests
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-판정기는 ARI2 녹화에서 링크별 60초 창을 5초마다 갱신한다. 시리얼 녹화 파일과 압축 녹화 파일을 읽고, 두 링크의 주기 후보를 진폭·위상·CIR 특징으로 판정한다. 녹화가 진행 중일 때는 `--follow`를 추가한다. 회의실 모델을 쓰려면 `--meeting-model`을 지정한다.
+## 자신의 녹화로 실행
 
-[회의실 결과와 채점 조건](HOURLY_CHECK.md) · [날짜별 모델 평가](MEETING_CHECK.md) · [측정 자료 위치](DATA.md)
+아래의 `./my-recording`을 본인의 녹화 폴더로 바꾼다. ARI2 gzip 형식은 `chunk_*.ari.gz` 파일을, csirec 시리얼 녹화는 같은 폴더의 `index.tsv`와 `stream_*.bin` 파일을 읽는다. 입력은 해당 형식을 쓰는 CSI 녹화기에서 준비한다.
 
-실행용 모델과 평가 스크립트를 포함한다. 날짜별 성능을 재현하려면 측정 원본 또는 후보 캐시, 참값 표가 필요하다. 과거 실험 스크립트 일부는 당시 작업 환경의 경로를 사용한다.
+```sh
+python respiration/live2.py ./my-recording --out result.tsv
+```
+
+기본 스트림은 `r1n2`와 `r2n2`다. 다른 구성이라면 실제 패킷의 room과 node 번호에 맞춰 지정한다. 예를 들어 room 1, node 2 한 링크만 쓰려면 다음과 같이 실행한다.
+
+```sh
+python respiration/live2.py ./my-recording --streams r1n2 --out result.tsv
+```
+
+녹화기가 쓰고 있는 폴더를 계속 따라가려면 `--follow`를 추가한다. 종료하려면 Ctrl+C를 누른다.
+
+## 출력과 확인
+
+터미널에 판정이 표시된다. `--out`을 주면 TSV의 `state`에 호흡·무호흡·움직임·판정불가·모름이 기록된다. `why`는 판정 사유, `link`는 선택한 링크, `rate_per_min`은 호흡 판정 시 추정한 분당 호흡수다. 첫 창이 채워지는 동안에는 확정 판정이 제한된다.
+
+기본 모델은 회의실 인형에서 평가한 실험용 모델이다. 사람의 무호흡을 진단하는 용도로 검증되지 않았다. 입력 처리와 판정 테스트는 자체 생성한 값으로 실행할 수 있다.
+
+```sh
+(cd respiration && python -m unittest discover -s tests)
+```

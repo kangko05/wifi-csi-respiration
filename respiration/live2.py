@@ -1,21 +1,11 @@
-"""링크 여럿을 함께 읽어, 링크마다 judge2로 판정하고 Fuser로 합쳐 갱신마다 한 줄씩 찍는다.
-
-    python live2.py ~/rec/20261116_150622_demo                         # 쉬지 않고 끝까지 (r1n2, r2n2)
-    python live2.py ~/rec/20261116_150622_demo --speed 1 --out t.tsv   # 녹화 속도로 재생
-    python live2.py ~/rec/지금_녹화_중 --follow                          # 쓰는 중인 폴더 따라가기
-
-live.py와 같은 일을 링크 여럿에 한다. 갱신은 첫 패킷의 host 시각 + 5초·k 경계마다 한 번이고, 모든 링크가 같은 경계를 쓴다.
-링크 하나의 흐름:  패킷 → 창(60초) → pipeline.run → features.extract(후보와 특징) → judge2.Judge(점수, 상태)
-그 다음 judge2.Fuser가 링크들의 상태를 하나로 합친다. 무게표는 링크마다 model.<링크>.json이다.
-
-갱신 주기는 5초로 고정이다. 무게표의 선이 '갱신 몇 번을 이어 보는가'로 잡혀 있어서 주기를 바꾸면 선을 다시 잡아야 한다.
-"""
+"""사용자의 ARI2 녹화를 읽고 5초마다 링크별 호흡 상태와 결합 판정을 출력한다."""
 
 import argparse
 import datetime as dt
 import sys
 import time
 from collections import deque
+from pathlib import Path
 
 import numpy as np
 
@@ -152,7 +142,10 @@ def main(argv=None):
     p.add_argument("--speed", type=float, default=None, help="재생 배속. 없으면 쉬지 않고 읽는다")
     p.add_argument("--follow", action="store_true", help="녹화 중인 폴더를 따라간다")
     p.add_argument("--out", default=None, help="갱신마다 탭 구분 한 줄을 쓸 파일")
-    p.add_argument("--meeting-model", metavar="JSON", help="진폭·CIR·위상 후보 특징으로 학습한 회의실 모델")
+    models = p.add_mutually_exclusive_group()
+    models.add_argument("--meeting-model", metavar="JSON", default=Path(__file__).with_name("model.meeting.json"),
+                        help="회의실 모델 JSON 경로 (기본값: 동봉 모델)")
+    models.add_argument("--link-models", action="store_true", help="링크별 모델 사용 (r1n2, r2n2)")
     a = p.parse_args(argv)
 
     out = open(a.out, "w", encoding="utf-8") if a.out else None
@@ -178,7 +171,7 @@ def main(argv=None):
         proc.append(proc_ms)
 
     try:
-        run({n: stream.read(a.session_dir, n, a.speed, a.follow) for n in a.streams}, on_tick, follow=a.follow, meeting_model=a.meeting_model)
+        run({n: stream.read(a.session_dir, n, a.speed, a.follow) for n in a.streams}, on_tick, follow=a.follow, meeting_model=None if a.link_models else a.meeting_model)
     except KeyboardInterrupt:
         print("중단", file=sys.stderr)
     finally:

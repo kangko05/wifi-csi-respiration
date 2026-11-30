@@ -1,7 +1,7 @@
 """녹화 폴더를 재생하거나 녹화 중인 폴더를 따라가며 갱신마다 pipeline.run → Judge.feed를 돌리고 한 줄씩 찍는다.
 
-    python live.py ~/rec/20261116_150622_demo --stream r1n2                  # 쉬지 않고 끝까지
-    python live.py ~/rec/20261116_150622_demo --speed 1 --out ticks.tsv      # 녹화 속도로 재생
+    python live.py ./my-recording --stream r1n2                  # 쉬지 않고 끝까지
+    python live.py ./my-recording --speed 1 --out ticks.tsv      # 녹화 속도로 재생
     python live.py ~/rec/지금_녹화_중 --follow                                # 쓰는 중인 폴더 따라가기
 
 갱신은 첫 패킷의 host 시각 + update_s·k 경계마다 한 번, 경계 앞에 도착한 패킷까지 넣은 창으로 한다.
