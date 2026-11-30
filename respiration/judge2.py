@@ -15,6 +15,7 @@
 5. 움직이는 창(move ≥ move_max 또는 disturb ≥ disturb_max)은 움직임으로 표시하고 다시 추적한다.
 6. 무호흡은 호흡이 다시 잡힐 때까지 이어지고, 기본 유지 시간이 지나면 모름으로 간다. 유효한 창에서 후보가 계속 진입선 아래일 때만 설정한 추가 시간까지 유지한다.
 """
+import collections
 import dataclasses
 import json
 from pathlib import Path
@@ -24,7 +25,7 @@ import numpy as np
 import features
 
 CAND = features.CAND
-RATE, TAIL, C_MAX, C_END = (CAND.index(n) for n in ("rate", "tail", "c_max", "c_end"))
+RATE, SO, TAIL, C_MAX, C_END = (CAND.index(n) for n in ("rate", "so", "tail", "c_max", "c_end"))
 DISTURB, MOVE = features.QUALITY.index("disturb"), features.QUALITY.index("move")
 
 
@@ -84,6 +85,18 @@ class Config:
     apnea_timeout_s: float = 300.0
     stop_extension_s: float = 0.0  # 창을 계속 측정하며 호흡 후보가 진입선을 넘지 않을 때의 추가 시간
     recent_entry_line: float | None = None  # 설정하면 현재 창도 호흡을 지지해야 진입한다
+    # 아래 셋은 decide에 seen_line(그 흐름의 지난 창에서 낸 잡음 솟음의 선)을 줄 때만 쓴다.
+    # 잡은 숨의 솟음이 그 선 위였던 갱신이 최근 seen_ticks번 가운데 이 몫 이상일 때만 '무호흡'을 낸다. 아니면 판정불가(신호 나쁨)
+    seen_share: float | None = None
+    seen_ticks: int = 12
+    clear_exit: bool = False  # 확인한 무호흡에서는 솟음이 그 선 위인 후보로만 호흡에 다시 들어간다
+    clear_enter: bool = False  # 어느 상태에서든 솟음이 그 선 위인 후보로만 호흡에 들어간다
+    # 확인한 무호흡에서 선 아래 후보로 호흡에 들어갔다가 선 위로 올라서지 못한 채 꺼지면 무호흡으로 돌아간다
+    back_stop: bool = False
+    hold_stop: bool = False  # 확인한 무호흡은 유효한 창에서 호흡 후보가 서지 않는 동안 시간 제한 없이 유지한다
+    # 확인한 무호흡 도중의 움직임·못 쓰는 창이 window_s 안에 끝나면, 그 뒤 resume_s 동안 호흡 후보가 서지 않을 때 무호흡으로 돌아간다
+    resume_stop: bool = False
+    resume_s: float = 30.0
 
 
 @dataclasses.dataclass
@@ -104,12 +117,21 @@ class Judge:
         self.lost = 0
         self.ref = None  # (호흡수, c_max): 마지막으로 숨이 이어지던 갱신의 값
         self.probe = False  # True면 상태를 바꾸지 않고 점수만 낸다(선을 잡을 때 쓴다)
+        self.seen = collections.deque(maxlen=config.seen_ticks)  # 호흡 중 갱신마다: 잡은 숨이 잡음 선 위였는가
+        self.prior_stop = False  # 확인한 무호흡에서 선 아래 후보로 들어온 호흡인가
+        self.broke = None  # 확인한 무호흡이 움직임·못 쓰는 창으로 끊긴 시각
+        self.back = None  # 그 뒤 쓸 수 있는 창이 다시 온 시각
 
     def feed(self, window, result, time_s):
         f = features.extract(window, result)
         return self.decide(f.quality, f.cands, time_s, bool(result.skipped))
 
-    def decide(self, quality, cands, time_s, skipped=False, *, candidate_scores=None, end_visible=None):
+    @property
+    def clear(self):
+        """지금 잡고 있는 숨이 이번 갱신에 잡음 선 위였는가."""
+        return self.state == "호흡" and bool(self.seen) and self.seen[-1]
+
+    def decide(self, quality, cands, time_s, skipped=False, *, candidate_scores=None, end_visible=None, seen_line=None):
         c = self.config
         if self.since is None:
             self.since = time_s
@@ -119,6 +141,10 @@ class Judge:
         )
         if skipped or not quality_ok or moving or len(cands) == 0:
             self.past.clear()
+            if c.resume_stop and (self.state == "무호흡" or self.state == "호흡" and self.prior_stop):
+                self.broke = time_s
+            self.prior_stop = False
+            self.back = None
             self.rate, self.ref, self.lost = None, None, 0
             state = "판정불가" if moving or self.state != "모름" else "모름"
             return self._enter(time_s, state, "움직임" if moving else "창을 쓸 수 없음")
@@ -150,14 +176,33 @@ class Judge:
                 # 창 끝의 겹침이 멈추기 전 겹침(ref)의 tail_min배는 돼야 한다
                 old = np.abs(rate - self.ref[0]) <= 2 * c.near_rpm
                 live &= ~old | (cands[:, C_END] >= c.tail_min * self.ref[1])
+            if seen_line is not None and (c.clear_enter or c.clear_exit and self.state == "무호흡"):
+                live &= cands[:, SO] >= seen_line
             live = np.flatnonzero(live)
             if len(live):
                 pick = int(live[np.argmax(held[live])])
                 self.rate, self.lost = float(rate[pick]), 0
+                self.seen.clear()
+                self.broke = None
+                if seen_line is not None:
+                    self.seen.append(bool(cands[pick, SO] >= seen_line[pick]))
+                    self.prior_stop = c.back_stop and self.state == "무호흡" and not self.seen[-1]
                 return self._enter(time_s, "호흡", "호흡 후보가 이어짐", held[best])
+            if self.broke is not None:
+                if self.back is None:
+                    self.back = time_s
+                    if time_s - self.broke > c.window_s:
+                        self.broke = None
+                if self.broke is not None and time_s - self.back >= c.resume_s:
+                    self.broke = None
+                    return self._enter(time_s, "무호흡", "움직임 전 확인한 멈춤이 이어짐", held[best])
+                if self.broke is not None:
+                    return self._out(time_s, self.state, "움직임 뒤 복귀 중", held[best])
             timeout = c.apnea_timeout_s
             if self.state == "무호흡" and held[best] < 0:
                 timeout += c.stop_extension_s
+            if self.state == "무호흡" and c.hold_stop and seen_line is not None:
+                timeout = np.inf
             if self.state in ("무호흡", "판정불가") and time_s - self.since >= timeout:
                 self.rate = None
                 return self._enter(time_s, "모름", f"{self.state}가 오래 이어짐", held[best])
@@ -186,6 +231,9 @@ class Judge:
                 tracked, alive = int(other[np.argmax(s[other])]), True
             elif c.switch and held[best] >= 0 and tail[best] >= c.tail_min and abs(rate[best] - self.rate) > c.near_rpm:
                 tracked, alive = best, True
+        if seen_line is not None:
+            at = tracked if tracked is not None else None
+            self.seen.append(bool(at is not None and cands[at, SO] >= seen_line[at]))
         if alive:
             self.lost = 0
             self.rate = float(rate[tracked])
@@ -195,7 +243,14 @@ class Judge:
         self.lost += 1
         if self.lost < need:
             return self._out(time_s, "호흡", "끊김을 세는 중", held[best])
+        weak = seen_line is not None and c.seen_share is not None and np.mean(self.seen) < c.seen_share
+        if self.prior_stop and weak:
+            self.prior_stop = False
+            return self._enter(time_s, "무호흡", "약한 후보가 꺼져 확인한 멈춤으로 돌아감", held[best])
+        self.prior_stop = False
         if tracked is not None and level != "흐림":
+            if weak:
+                return self._enter(time_s, "판정불가", "약하게 따라가던 호흡이 꺼짐", held[best])
             return self._enter(time_s, "무호흡", f"{level} 숨이 창 끝에서 끊김", held[best])
         return self._enter(time_s, "판정불가", "신호가 약해짐", held[best])
 
@@ -238,8 +293,12 @@ class Fuser:
         self.window_s = window_s
         self.apnea_since = {}
 
-    def feed(self, time_s, links):
-        """links = {링크 이름: (상태, 이유)}. (상태, 그 상태를 낸 링크)를 돌려준다."""
+    def feed(self, time_s, links, clear=None):
+        """links = {링크 이름: (상태, 이유)}. (상태, 그 상태를 낸 링크)를 돌려준다.
+
+        clear = {링크 이름: 잡은 숨이 잡음 선 위인가}를 주면, 선 위인 호흡만 다른 링크의 확인한 무호흡을 이긴다.
+        선 아래인 호흡은 무호흡이 오래됐어도 이기지 못한다.
+        """
         for name in self.apnea_since.keys() - links.keys():
             del self.apnea_since[name]
         for name, (state, why) in links.items():
@@ -249,10 +308,13 @@ class Fuser:
                 self.apnea_since.setdefault(name, time_s)
         strong = [n for n, (s, w) in links.items() if s == "호흡" and w in STRONG]
         weak = [n for n, (s, w) in links.items() if s == "호흡" and w not in STRONG]
+        if clear is not None and self.apnea_since:
+            weak += [n for n in strong if not clear[n]]
+            strong = [n for n in strong if clear[n]]
         if strong:
             return "호흡", strong[0]
         fresh = [n for n, t in self.apnea_since.items() if time_s - t < self.window_s]
-        if fresh or (self.apnea_since and not weak):
+        if fresh or (self.apnea_since and (not weak or clear is not None)):
             return "무호흡", (fresh or list(self.apnea_since))[0]
         if weak:
             return "호흡", weak[0]

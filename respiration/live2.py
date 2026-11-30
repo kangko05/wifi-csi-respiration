@@ -106,9 +106,9 @@ def windows(sources, *, follow=False):
             return
 
 
-def run(sources, on_tick=None, *, follow=False, meeting_model=None):
+def run(sources, on_tick=None, *, follow=False, meeting_model=None, fixes=""):
     """공통 5초 경계에서 각 링크를 판정하고 합친다."""
-    return decide_windows(sources, windows(sources, follow=follow), on_tick, meeting_model)
+    return decide_windows(sources, windows(sources, follow=follow), on_tick, meeting_model, fixes)
 
 
 def device_windows(names, blocks):
@@ -122,10 +122,10 @@ def device_windows(names, blocks):
         yield edge_ns / 1e9, {name: link.update(edge_ns) for name, link in links.items()}
 
 
-def decide_windows(sources, updates, on_tick, meeting_model):
+def decide_windows(sources, updates, on_tick, meeting_model, fixes=""):
     if meeting_model is not None:
         import meeting_judge
-        system = meeting_judge.System(meeting_judge.Model.load(meeting_model), sources)
+        system = meeting_judge.System(meeting_judge.Model.load(meeting_model), sources, meeting_judge.Fixes.parse(fixes))
     else:
         judges = {}
         for name in sources:
@@ -150,6 +150,12 @@ def decide_windows(sources, updates, on_tick, meeting_model):
             on_tick(time_s, state, by, ticks, (time.perf_counter() - began) * 1e3)
 
 
+def meeting_judge_fixes():
+    import meeting_judge
+
+    return meeting_judge.ADOPTED
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("session_dir", nargs="?", help="기존 녹화를 재생할 때만 지정")
@@ -165,6 +171,7 @@ def main(argv=None):
     models.add_argument("--meeting-model", metavar="JSON", default=Path(__file__).with_name("model.meeting.json"),
                         help="회의실 모델 JSON 경로 (기본값: 동봉 모델)")
     models.add_argument("--link-models", action="store_true", help="링크별 모델 사용 (r1n2, r2n2)")
+    p.add_argument("--fix", default=meeting_judge_fixes(), help="켤 판정 고침의 쉼표 목록. 빈 문자열이면 고치기 전 판정")
     a = p.parse_args(argv)
 
     if a.session_dir and a.serial:
@@ -198,14 +205,14 @@ def main(argv=None):
         model = None if a.link_models else a.meeting_model
         if a.session_dir:
             sources = {n: stream.read(a.session_dir, n, a.speed, a.follow) for n in a.streams}
-            run(sources, on_tick, follow=a.follow, meeting_model=model)
+            run(sources, on_tick, follow=a.follow, meeting_model=model, fixes=a.fix)
         else:
             import device
             from contextlib import closing
 
             with device.receiver(a.bind, a.port, a.serial, a.baud) as receive:
                 with closing(device.blocks(receive, UPDATE_S)) as blocks:
-                    decide_windows(a.streams, device_windows(a.streams, blocks), on_tick, model)
+                    decide_windows(a.streams, device_windows(a.streams, blocks), on_tick, model, a.fix)
     except KeyboardInterrupt:
         print("중단", file=sys.stderr)
     finally:
