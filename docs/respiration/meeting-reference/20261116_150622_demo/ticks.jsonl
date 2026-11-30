@@ -1,0 +1,1118 @@
+{"time": 1794809190.0, "state": "NO_SIGNAL", "score": null, "threshold": 2.084, "peak_rpm": null, "line": false, "reason": "warming", "input_ok": true}
+{"time": 1794809200.0, "state": "NO_SIGNAL", "score": null, "threshold": 2.084, "peak_rpm": null, "line": false, "reason": "warming", "input_ok": true}
+{"time": 1794809210.0, "state": "NO_SIGNAL", "score": null, "threshold": 2.084, "peak_rpm": null, "line": false, "reason": "warming", "input_ok": true}
+{"time": 1794809220.0, "state": "NO_SIGNAL", "score": null, "threshold": 2.084, "peak_rpm": null, "line": false, "reason": "warming", "input_ok": true}
+{"time": 1794809230.0, "state": "NO_SIGNAL", "score": 8.614, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "motion 8.11 > 2.57", "input_ok": true}
+{"time": 1794809240.0, "state": "NO_SIGNAL", "score": 7.398, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "motion 6.84 > 2.57", "input_ok": true}
+{"time": 1794809250.0, "state": "NO_SIGNAL", "score": 10.757, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "motion 5.97 > 2.57", "input_ok": true}
+{"time": 1794809260.0, "state": "NO_SIGNAL", "score": 9.142, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "motion 5.28 > 2.57", "input_ok": true}
+{"time": 1794809270.0, "state": "NO_SIGNAL", "score": 4.873, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "motion 3.95 > 2.57", "input_ok": true}
+{"time": 1794809280.0, "state": "NO_SIGNAL", "score": 2.453, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "motion 4.16 > 2.57", "input_ok": true}
+{"time": 1794809290.0, "state": "NO_SIGNAL", "score": 2.809, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "motion 6.18 > 2.57", "input_ok": true}
+{"time": 1794809300.0, "state": "NO_SIGNAL", "score": 2.94, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "motion 7.09 > 2.57", "input_ok": true}
+{"time": 1794809310.0, "state": "NO_SIGNAL", "score": 3.395, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "motion 5.76 > 2.57", "input_ok": true}
+{"time": 1794809320.0, "state": "NO_SIGNAL", "score": 3.677, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "motion 4.12 > 2.57", "input_ok": true}
+{"time": 1794809330.0, "state": "NO_SIGNAL", "score": 2.744, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "motion 4.63 > 2.57", "input_ok": true}
+{"time": 1794809340.0, "state": "NO_SIGNAL", "score": 6.547, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "motion 7.17 > 2.57", "input_ok": true}
+{"time": 1794809350.0, "state": "NO_SIGNAL", "score": 7.078, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "motion 8.22 > 2.57", "input_ok": true}
+{"time": 1794809360.0, "state": "NO_SIGNAL", "score": 8.013, "threshold": 2.084, "peak_rpm": 10.0, "line": false, "reason": "motion 6.24 > 2.57", "input_ok": true}
+{"time": 1794809370.0, "state": "NO_SIGNAL", "score": 5.133, "threshold": 2.084, "peak_rpm": 14.0, "line": false, "reason": "motion 4.70 > 2.57", "input_ok": true}
+{"time": 1794809380.0, "state": "NO_SIGNAL", "score": 2.483, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "motion 5.52 > 2.57", "input_ok": true}
+{"time": 1794809390.0, "state": "NO_SIGNAL", "score": 3.095, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "motion 4.51 > 2.57", "input_ok": true}
+{"time": 1794809400.0, "state": "NO_SIGNAL", "score": 5.531, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794809410.0, "state": "NO_SIGNAL", "score": 14.445, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 1/2", "input_ok": true}
+{"time": 1794809420.0, "state": "BREATHING", "score": 16.763, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "confirmed 2/2", "input_ok": true}
+{"time": 1794809425.0, "state": "BREATHING", "score": 16.763, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.8", "input_ok": true}
+{"time": 1794809430.0, "state": "BREATHING", "score": 16.763, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 6.6", "input_ok": true}
+{"time": 1794809435.0, "state": "BREATHING", "score": 19.083, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 7.9", "input_ok": true}
+{"time": 1794809440.0, "state": "BREATHING", "score": 19.083, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.4", "input_ok": true}
+{"time": 1794809445.0, "state": "BREATHING", "score": 18.654, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.4", "input_ok": true}
+{"time": 1794809450.0, "state": "BREATHING", "score": 18.654, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.4", "input_ok": true}
+{"time": 1794809455.0, "state": "BREATHING", "score": 20.384, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.1", "input_ok": true}
+{"time": 1794809460.0, "state": "BREATHING", "score": 20.384, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.4", "input_ok": true}
+{"time": 1794809465.0, "state": "BREATHING", "score": 23.992, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 8.8", "input_ok": true}
+{"time": 1794809470.0, "state": "BREATHING", "score": 23.992, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 8.7", "input_ok": true}
+{"time": 1794809475.0, "state": "BREATHING", "score": 24.556, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 7.7", "input_ok": true}
+{"time": 1794809480.0, "state": "BREATHING", "score": 24.556, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "motion 2.87 > 2.57", "input_ok": true}
+{"time": 1794809485.0, "state": "BREATHING", "score": 18.807, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "motion 2.86 > 2.57", "input_ok": true}
+{"time": 1794809490.0, "state": "BREATHING", "score": 18.807, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 7.6", "input_ok": true}
+{"time": 1794809495.0, "state": "BREATHING", "score": 8.17, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 8.5", "input_ok": true}
+{"time": 1794809500.0, "state": "BREATHING", "score": 8.17, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.2, median 9.1", "input_ok": true}
+{"time": 1794809505.0, "state": "BREATHING", "score": 8.539, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 12.3, median 8.8", "input_ok": true}
+{"time": 1794809510.0, "state": "BREATHING", "score": 8.539, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 13.5, median 9.1", "input_ok": true}
+{"time": 1794809515.0, "state": "BREATHING", "score": 15.855, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 12.8, median 9.4", "input_ok": true}
+{"time": 1794809520.0, "state": "BREATHING", "score": 15.855, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 11.4, median 9.4", "input_ok": true}
+{"time": 1794809525.0, "state": "BREATHING", "score": 21.573, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 11.1, median 9.4", "input_ok": true}
+{"time": 1794809530.0, "state": "BREATHING", "score": 21.573, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 11.4, median 9.6", "input_ok": true}
+{"time": 1794809535.0, "state": "BREATHING", "score": 23.481, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 11.3, median 9.8", "input_ok": true}
+{"time": 1794809540.0, "state": "BREATHING", "score": 23.481, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 10.0, median 9.9", "input_ok": true}
+{"time": 1794809545.0, "state": "BREATHING", "score": 21.897, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 8.2, median 10.1", "input_ok": true}
+{"time": 1794809550.0, "state": "BREATHING", "score": 21.897, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 5.2, median 10.0", "input_ok": true}
+{"time": 1794809555.0, "state": "BREATHING", "score": 16.843, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "motion 2.96 > 2.57", "input_ok": true}
+{"time": 1794809560.0, "state": "BREATHING", "score": 16.843, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "motion 3.47 > 2.57", "input_ok": true}
+{"time": 1794809565.0, "state": "BREATHING", "score": 9.836, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "motion 3.57 > 2.57", "input_ok": true}
+{"time": 1794809570.0, "state": "BREATHING", "score": 9.836, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "motion 3.55 > 2.57", "input_ok": true}
+{"time": 1794809575.0, "state": "BREATHING", "score": 5.052, "threshold": 2.084, "peak_rpm": 18.0, "line": false, "reason": "motion 3.55 > 2.57", "input_ok": true}
+{"time": 1794809580.0, "state": "BREATHING", "score": 5.052, "threshold": 2.084, "peak_rpm": 18.0, "line": false, "reason": "motion 3.56 > 2.57", "input_ok": true}
+{"time": 1794809585.0, "state": "BREATHING", "score": 3.503, "threshold": 2.084, "peak_rpm": 18.0, "line": false, "reason": "motion 3.41 > 2.57", "input_ok": true}
+{"time": 1794809590.0, "state": "BREATHING", "score": 3.503, "threshold": 2.084, "peak_rpm": 18.0, "line": false, "reason": "motion 3.28 > 2.57", "input_ok": true}
+{"time": 1794809595.0, "state": "BREATHING", "score": 2.881, "threshold": 2.084, "peak_rpm": 18.0, "line": false, "reason": "motion 3.30 > 2.57", "input_ok": true}
+{"time": 1794809600.0, "state": "BREATHING", "score": 2.881, "threshold": 2.084, "peak_rpm": 18.0, "line": false, "reason": "motion 3.15 > 2.57", "input_ok": true}
+{"time": 1794809605.0, "state": "BREATHING", "score": 3.095, "threshold": 2.084, "peak_rpm": 18.0, "line": false, "reason": "motion 2.82 > 2.57", "input_ok": true}
+{"time": 1794809610.0, "state": "BREATHING", "score": 3.095, "threshold": 2.084, "peak_rpm": 18.0, "line": false, "reason": "line 5.7, median 10.0", "input_ok": true}
+{"time": 1794809615.0, "state": "BREATHING", "score": 4.401, "threshold": 2.084, "peak_rpm": 18.0, "line": false, "reason": "line 5.3, median 9.9", "input_ok": true}
+{"time": 1794809620.0, "state": "BREATHING", "score": 4.401, "threshold": 2.084, "peak_rpm": 18.0, "line": false, "reason": "line 7.5, median 9.7", "input_ok": true}
+{"time": 1794809625.0, "state": "BREATHING", "score": 7.023, "threshold": 2.084, "peak_rpm": 18.0, "line": false, "reason": "line 9.5, median 9.7", "input_ok": true}
+{"time": 1794809630.0, "state": "BREATHING", "score": 7.023, "threshold": 2.084, "peak_rpm": 18.0, "line": false, "reason": "line 12.3, median 9.7", "input_ok": true}
+{"time": 1794809635.0, "state": "BREATHING", "score": 11.464, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 12.0, median 9.8", "input_ok": true}
+{"time": 1794809640.0, "state": "BREATHING", "score": 11.464, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 11.1, median 9.8", "input_ok": true}
+{"time": 1794809645.0, "state": "BREATHING", "score": 17.33, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 9.5, median 9.8", "input_ok": true}
+{"time": 1794809650.0, "state": "BREATHING", "score": 17.33, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 8.8, median 9.8", "input_ok": true}
+{"time": 1794809655.0, "state": "BREATHING", "score": 19.565, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 8.9, median 9.8", "input_ok": true}
+{"time": 1794809660.0, "state": "BREATHING", "score": 19.565, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 9.3, median 9.8", "input_ok": true}
+{"time": 1794809665.0, "state": "BREATHING", "score": 20.215, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 11.2, median 9.8", "input_ok": true}
+{"time": 1794809670.0, "state": "BREATHING", "score": 20.215, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 13.2, median 9.8", "input_ok": true}
+{"time": 1794809675.0, "state": "BREATHING", "score": 19.481, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 11.9, median 10.5", "input_ok": true}
+{"time": 1794809680.0, "state": "BREATHING", "score": 19.481, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 11.9, median 11.1", "input_ok": true}
+{"time": 1794809685.0, "state": "BREATHING", "score": 20.678, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 11.6, median 11.1", "input_ok": true}
+{"time": 1794809690.0, "state": "BREATHING", "score": 20.678, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 10.3, median 11.1", "input_ok": true}
+{"time": 1794809695.0, "state": "BREATHING", "score": 23.07, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 8.3, median 11.1", "input_ok": true}
+{"time": 1794809700.0, "state": "BREATHING", "score": 23.07, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 9.6, median 10.7", "input_ok": true}
+{"time": 1794809705.0, "state": "BREATHING", "score": 21.933, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 11.3, median 10.2", "input_ok": true}
+{"time": 1794809710.0, "state": "BREATHING", "score": 21.933, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 9.0, median 9.8", "input_ok": true}
+{"time": 1794809715.0, "state": "BREATHING", "score": 18.989, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 6.6, median 9.8", "input_ok": true}
+{"time": 1794809720.0, "state": "BREATHING", "score": 18.989, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 7.4, median 9.6", "input_ok": true}
+{"time": 1794809725.0, "state": "BREATHING", "score": 16.642, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 9.2, median 9.5", "input_ok": true}
+{"time": 1794809730.0, "state": "BREATHING", "score": 16.642, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 10.1, median 9.5", "input_ok": true}
+{"time": 1794809735.0, "state": "BREATHING", "score": 15.31, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 8.9, median 9.5", "input_ok": true}
+{"time": 1794809740.0, "state": "BREATHING", "score": 15.31, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 7.4, median 9.6", "input_ok": true}
+{"time": 1794809745.0, "state": "BREATHING", "score": 16.653, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 6.7, median 9.6", "input_ok": true}
+{"time": 1794809750.0, "state": "BREATHING", "score": 16.653, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 7.0, median 9.6", "input_ok": true}
+{"time": 1794809755.0, "state": "BREATHING", "score": 16.171, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 5.8, median 9.6", "input_ok": true}
+{"time": 1794809760.0, "state": "BREATHING", "score": 16.171, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 4.4, median 9.4", "input_ok": true}
+{"time": 1794809765.0, "state": "BREATHING", "score": 12.803, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 3.7, median 9.3", "input_ok": true}
+{"time": 1794809770.0, "state": "BREATHING", "score": 12.803, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 4.3, median 9.1", "input_ok": true}
+{"time": 1794809775.0, "state": "BREATHING", "score": 9.832, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 4.6, median 8.9", "input_ok": true}
+{"time": 1794809780.0, "state": "BREATHING", "score": 9.832, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 4.5, median 8.9", "input_ok": true}
+{"time": 1794809785.0, "state": "BREATHING", "score": 8.597, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 3.6, median 8.9", "input_ok": true}
+{"time": 1794809790.0, "state": "BREATHING", "score": 8.597, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 3.8, median 8.6", "input_ok": true}
+{"time": 1794809795.0, "state": "BREATHING", "score": 7.782, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 5.5, median 7.9", "input_ok": true}
+{"time": 1794809800.0, "state": "BREATHING", "score": 7.782, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 7.2, median 7.4", "input_ok": true}
+{"time": 1794809805.0, "state": "BREATHING", "score": 7.404, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 7.4, median 7.2", "input_ok": true}
+{"time": 1794809810.0, "state": "BREATHING", "score": 7.404, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 7.0, median 7.1", "input_ok": true}
+{"time": 1794809815.0, "state": "BREATHING", "score": 9.437, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 5.6, median 7.1", "input_ok": true}
+{"time": 1794809820.0, "state": "BREATHING", "score": 9.437, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 6.3, median 7.0", "input_ok": true}
+{"time": 1794809825.0, "state": "BREATHING", "score": 12.673, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 7.9, median 6.8", "input_ok": true}
+{"time": 1794809830.0, "state": "BREATHING", "score": 12.673, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 7.2, median 6.6", "input_ok": true}
+{"time": 1794809835.0, "state": "BREATHING", "score": 13.053, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 8.6, median 6.6", "input_ok": true}
+{"time": 1794809840.0, "state": "BREATHING", "score": 13.053, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 10.1, median 6.6", "input_ok": true}
+{"time": 1794809845.0, "state": "BREATHING", "score": 12.716, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 8.9, median 6.8", "input_ok": true}
+{"time": 1794809850.0, "state": "BREATHING", "score": 12.716, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 7.6, median 6.8", "input_ok": true}
+{"time": 1794809855.0, "state": "BREATHING", "score": 12.911, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 5.9, median 6.8", "input_ok": true}
+{"time": 1794809860.0, "state": "BREATHING", "score": 12.911, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 6.5, median 6.8", "input_ok": true}
+{"time": 1794809865.0, "state": "BREATHING", "score": 11.295, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 6.7, median 6.5", "input_ok": true}
+{"time": 1794809870.0, "state": "BREATHING", "score": 11.295, "threshold": 2.084, "peak_rpm": 18.0, "line": true, "reason": "line 5.9, median 6.4", "input_ok": true}
+{"time": 1794809875.0, "state": "BREATHING", "score": 6.172, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 5.8, median 6.4", "input_ok": true}
+{"time": 1794809880.0, "state": "BREATHING", "score": 6.172, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 4.2, median 6.1", "input_ok": true}
+{"time": 1794809885.0, "state": "BREATHING", "score": 9.956, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 3.8, median 6.1", "input_ok": true}
+{"time": 1794809890.0, "state": "BREATHING", "score": 9.956, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 4.1, median 6.1", "input_ok": true}
+{"time": 1794809895.0, "state": "BREATHING", "score": 8.035, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 5.1, median 6.1", "input_ok": true}
+{"time": 1794809900.0, "state": "BREATHING", "score": 8.035, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 5.8, median 6.1", "input_ok": true}
+{"time": 1794809905.0, "state": "BREATHING", "score": 7.169, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 5.2, median 6.1", "input_ok": true}
+{"time": 1794809910.0, "state": "BREATHING", "score": 7.169, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 6.0, median 6.1", "input_ok": true}
+{"time": 1794809915.0, "state": "BREATHING", "score": 8.843, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.8, median 6.1", "input_ok": true}
+{"time": 1794809920.0, "state": "BREATHING", "score": 8.843, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.0, median 6.2", "input_ok": true}
+{"time": 1794809925.0, "state": "BREATHING", "score": 9.099, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 5.0, median 6.4", "input_ok": true}
+{"time": 1794809930.0, "state": "BREATHING", "score": 9.099, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 5.5, median 6.4", "input_ok": true}
+{"time": 1794809935.0, "state": "BREATHING", "score": 11.302, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.3, median 6.2", "input_ok": true}
+{"time": 1794809940.0, "state": "BREATHING", "score": 11.302, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.2, median 6.0", "input_ok": true}
+{"time": 1794809945.0, "state": "BREATHING", "score": 13.388, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.3, median 6.2", "input_ok": true}
+{"time": 1794809950.0, "state": "BREATHING", "score": 13.388, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.6, median 6.3", "input_ok": true}
+{"time": 1794809955.0, "state": "BREATHING", "score": 14.85, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.2, median 6.3", "input_ok": true}
+{"time": 1794809960.0, "state": "BREATHING", "score": 14.85, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.3, median 6.3", "input_ok": true}
+{"time": 1794809965.0, "state": "BREATHING", "score": 17.703, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.1, median 6.3", "input_ok": true}
+{"time": 1794809970.0, "state": "BREATHING", "score": 17.703, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.3, median 6.3", "input_ok": true}
+{"time": 1794809975.0, "state": "BREATHING", "score": 18.89, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.1, median 6.3", "input_ok": true}
+{"time": 1794809980.0, "state": "BREATHING", "score": 18.89, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.6, median 6.3", "input_ok": true}
+{"time": 1794809985.0, "state": "BREATHING", "score": 20.87, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.7, median 6.6", "input_ok": true}
+{"time": 1794809990.0, "state": "BREATHING", "score": 20.87, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.8, median 6.9", "input_ok": true}
+{"time": 1794809995.0, "state": "BREATHING", "score": 22.156, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.6, median 7.4", "input_ok": true}
+{"time": 1794810000.0, "state": "BREATHING", "score": 22.156, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 6.5, median 8.1", "input_ok": true}
+{"time": 1794810005.0, "state": "BREATHING", "score": 21.922, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 4.5, median 8.8", "input_ok": true}
+{"time": 1794810010.0, "state": "BREATHING", "score": 21.922, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 5.6, median 8.8", "input_ok": true}
+{"time": 1794810015.0, "state": "BREATHING", "score": 13.627, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.8, median 8.8", "input_ok": true}
+{"time": 1794810020.0, "state": "BREATHING", "score": 13.627, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.5, median 8.8", "input_ok": true}
+{"time": 1794810025.0, "state": "BREATHING", "score": 9.629, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.8, median 9.0", "input_ok": true}
+{"time": 1794810030.0, "state": "BREATHING", "score": 9.629, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.5, median 9.3", "input_ok": true}
+{"time": 1794810035.0, "state": "BREATHING", "score": 12.006, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.0, median 9.7", "input_ok": true}
+{"time": 1794810040.0, "state": "BREATHING", "score": 12.006, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.2, median 9.7", "input_ok": true}
+{"time": 1794810045.0, "state": "BREATHING", "score": 17.279, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.2, median 10.1", "input_ok": true}
+{"time": 1794810050.0, "state": "BREATHING", "score": 17.279, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.0, median 10.4", "input_ok": true}
+{"time": 1794810055.0, "state": "BREATHING", "score": 20.23, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.1, median 10.6", "input_ok": true}
+{"time": 1794810060.0, "state": "BREATHING", "score": 20.23, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.7, median 10.9", "input_ok": true}
+{"time": 1794810065.0, "state": "BREATHING", "score": 23.939, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.5, median 11.1", "input_ok": true}
+{"time": 1794810070.0, "state": "BREATHING", "score": 23.939, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.1, median 10.9", "input_ok": true}
+{"time": 1794810075.0, "state": "BREATHING", "score": 23.251, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.7, median 10.6", "input_ok": true}
+{"time": 1794810080.0, "state": "BREATHING", "score": 23.251, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.4, median 10.5", "input_ok": true}
+{"time": 1794810085.0, "state": "BREATHING", "score": 20.251, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.2, median 10.5", "input_ok": true}
+{"time": 1794810090.0, "state": "BREATHING", "score": 20.251, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.1, median 10.4", "input_ok": true}
+{"time": 1794810095.0, "state": "BREATHING", "score": 18.63, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.7, median 10.0", "input_ok": true}
+{"time": 1794810100.0, "state": "BREATHING", "score": 18.63, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.5, median 9.8", "input_ok": true}
+{"time": 1794810105.0, "state": "BREATHING", "score": 18.913, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.2, median 9.7", "input_ok": true}
+{"time": 1794810110.0, "state": "BREATHING", "score": 18.913, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.6, median 9.7", "input_ok": true}
+{"time": 1794810115.0, "state": "BREATHING", "score": 18.494, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.5, median 9.6", "input_ok": true}
+{"time": 1794810120.0, "state": "BREATHING", "score": 18.494, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.9, median 9.5", "input_ok": true}
+{"time": 1794810125.0, "state": "BREATHING", "score": 17.102, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.6, median 9.5", "input_ok": true}
+{"time": 1794810130.0, "state": "BREATHING", "score": 17.102, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.7, median 9.5", "input_ok": true}
+{"time": 1794810135.0, "state": "BREATHING", "score": 15.367, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.5, median 9.5", "input_ok": true}
+{"time": 1794810140.0, "state": "BREATHING", "score": 15.367, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.8, median 9.5", "input_ok": true}
+{"time": 1794810145.0, "state": "BREATHING", "score": 16.677, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.4, median 9.6", "input_ok": true}
+{"time": 1794810150.0, "state": "BREATHING", "score": 16.677, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.6, median 9.7", "input_ok": true}
+{"time": 1794810155.0, "state": "BREATHING", "score": 19.517, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.0, median 9.7", "input_ok": true}
+{"time": 1794810160.0, "state": "BREATHING", "score": 19.517, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.8, median 9.7", "input_ok": true}
+{"time": 1794810165.0, "state": "BREATHING", "score": 21.556, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.8, median 9.7", "input_ok": true}
+{"time": 1794810170.0, "state": "BREATHING", "score": 21.556, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.3, median 9.7", "input_ok": true}
+{"time": 1794810175.0, "state": "BREATHING", "score": 19.542, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.3, median 9.6", "input_ok": true}
+{"time": 1794810180.0, "state": "BREATHING", "score": 19.542, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.0, median 9.4", "input_ok": true}
+{"time": 1794810185.0, "state": "BREATHING", "score": 16.962, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.6, median 9.3", "input_ok": true}
+{"time": 1794810190.0, "state": "BREATHING", "score": 16.962, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.8, median 9.2", "input_ok": true}
+{"time": 1794810195.0, "state": "BREATHING", "score": 15.522, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.1, median 9.2", "input_ok": true}
+{"time": 1794810200.0, "state": "BREATHING", "score": 15.522, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.3, median 9.2", "input_ok": true}
+{"time": 1794810205.0, "state": "BREATHING", "score": 17.683, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.3, median 9.2", "input_ok": true}
+{"time": 1794810210.0, "state": "BREATHING", "score": 17.683, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.7, median 9.2", "input_ok": true}
+{"time": 1794810215.0, "state": "BREATHING", "score": 19.101, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.4, median 9.2", "input_ok": true}
+{"time": 1794810220.0, "state": "BREATHING", "score": 19.101, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.6, median 9.3", "input_ok": true}
+{"time": 1794810225.0, "state": "BREATHING", "score": 21.416, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.3, median 9.3", "input_ok": true}
+{"time": 1794810230.0, "state": "BREATHING", "score": 21.416, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.4, median 9.3", "input_ok": true}
+{"time": 1794810235.0, "state": "BREATHING", "score": 23.225, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.3, median 9.5", "input_ok": true}
+{"time": 1794810240.0, "state": "BREATHING", "score": 23.225, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.1, median 9.8", "input_ok": true}
+{"time": 1794810245.0, "state": "BREATHING", "score": 23.9, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.7, median 10.0", "input_ok": true}
+{"time": 1794810250.0, "state": "BREATHING", "score": 23.9, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.1, median 10.2", "input_ok": true}
+{"time": 1794810255.0, "state": "BREATHING", "score": 24.484, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.7, median 10.4", "input_ok": true}
+{"time": 1794810260.0, "state": "BREATHING", "score": 24.484, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.0, median 10.2", "input_ok": true}
+{"time": 1794810265.0, "state": "BREATHING", "score": 21.966, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.0, median 10.1", "input_ok": true}
+{"time": 1794810270.0, "state": "BREATHING", "score": 21.966, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.8, median 10.0", "input_ok": true}
+{"time": 1794810275.0, "state": "BREATHING", "score": 20.44, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.0, median 10.0", "input_ok": true}
+{"time": 1794810280.0, "state": "BREATHING", "score": 20.44, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.9, median 10.0", "input_ok": true}
+{"time": 1794810285.0, "state": "BREATHING", "score": 21.861, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.1, median 10.0", "input_ok": true}
+{"time": 1794810290.0, "state": "BREATHING", "score": 21.861, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.8, median 10.1", "input_ok": true}
+{"time": 1794810295.0, "state": "BREATHING", "score": 23.398, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.1, median 10.2", "input_ok": true}
+{"time": 1794810300.0, "state": "BREATHING", "score": 23.398, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.0, median 10.7", "input_ok": true}
+{"time": 1794810305.0, "state": "BREATHING", "score": 28.348, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.1, median 11.2", "input_ok": true}
+{"time": 1794810310.0, "state": "BREATHING", "score": 28.348, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.9, median 11.5", "input_ok": true}
+{"time": 1794810315.0, "state": "BREATHING", "score": 27.903, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.8, median 11.8", "input_ok": true}
+{"time": 1794810320.0, "state": "BREATHING", "score": 27.903, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.4, median 11.9", "input_ok": true}
+{"time": 1794810325.0, "state": "BREATHING", "score": 25.013, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.7, median 11.9", "input_ok": true}
+{"time": 1794810330.0, "state": "BREATHING", "score": 25.013, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.2, median 11.9", "input_ok": true}
+{"time": 1794810335.0, "state": "BREATHING", "score": 23.873, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.8, median 11.9", "input_ok": true}
+{"time": 1794810340.0, "state": "BREATHING", "score": 23.873, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.3, median 11.9", "input_ok": true}
+{"time": 1794810345.0, "state": "BREATHING", "score": 22.326, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.4, median 11.9", "input_ok": true}
+{"time": 1794810350.0, "state": "BREATHING", "score": 22.326, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.1, median 11.8", "input_ok": true}
+{"time": 1794810355.0, "state": "BREATHING", "score": 17.904, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.4, median 11.5", "input_ok": true}
+{"time": 1794810360.0, "state": "BREATHING", "score": 17.904, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.9, median 11.2", "input_ok": true}
+{"time": 1794810365.0, "state": "BREATHING", "score": 15.689, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.1, median 10.9", "input_ok": true}
+{"time": 1794810370.0, "state": "BREATHING", "score": 15.689, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.8, median 10.8", "input_ok": true}
+{"time": 1794810375.0, "state": "BREATHING", "score": 15.073, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.1, median 10.8", "input_ok": true}
+{"time": 1794810380.0, "state": "BREATHING", "score": 15.073, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.4, median 10.8", "input_ok": true}
+{"time": 1794810385.0, "state": "BREATHING", "score": 17.003, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.7, median 10.8", "input_ok": true}
+{"time": 1794810390.0, "state": "BREATHING", "score": 17.003, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.5, median 10.8", "input_ok": true}
+{"time": 1794810395.0, "state": "BREATHING", "score": 19.181, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.5, median 10.8", "input_ok": true}
+{"time": 1794810400.0, "state": "BREATHING", "score": 19.181, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.1, median 10.9", "input_ok": true}
+{"time": 1794810405.0, "state": "BREATHING", "score": 22.233, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.6, median 11.0", "input_ok": true}
+{"time": 1794810410.0, "state": "BREATHING", "score": 22.233, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.3, median 11.0", "input_ok": true}
+{"time": 1794810415.0, "state": "BREATHING", "score": 24.926, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.2, median 11.0", "input_ok": true}
+{"time": 1794810420.0, "state": "BREATHING", "score": 24.926, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.2, median 11.0", "input_ok": true}
+{"time": 1794810425.0, "state": "BREATHING", "score": 23.468, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.2, median 11.0", "input_ok": true}
+{"time": 1794810430.0, "state": "BREATHING", "score": 23.468, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.6, median 11.0", "input_ok": true}
+{"time": 1794810435.0, "state": "BREATHING", "score": 21.865, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.3, median 11.0", "input_ok": true}
+{"time": 1794810440.0, "state": "BREATHING", "score": 21.865, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.9, median 10.8", "input_ok": true}
+{"time": 1794810445.0, "state": "BREATHING", "score": 19.938, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.8, median 10.8", "input_ok": true}
+{"time": 1794810450.0, "state": "BREATHING", "score": 19.938, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.2, median 10.8", "input_ok": true}
+{"time": 1794810455.0, "state": "BREATHING", "score": 17.828, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.3, median 10.6", "input_ok": true}
+{"time": 1794810460.0, "state": "BREATHING", "score": 17.828, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.9, median 10.6", "input_ok": true}
+{"time": 1794810465.0, "state": "BREATHING", "score": 16.239, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.2, median 10.2", "input_ok": true}
+{"time": 1794810470.0, "state": "BREATHING", "score": 16.239, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 6.7, median 10.2", "input_ok": true}
+{"time": 1794810475.0, "state": "BREATHING", "score": 13.719, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 5.7, median 10.2", "input_ok": true}
+{"time": 1794810480.0, "state": "BREATHING", "score": 13.719, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 5.3, median 10.2", "input_ok": true}
+{"time": 1794810485.0, "state": "BREATHING", "score": 12.391, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 6.1, median 10.2", "input_ok": true}
+{"time": 1794810490.0, "state": "BREATHING", "score": 12.391, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 6.3, median 10.0", "input_ok": true}
+{"time": 1794810495.0, "state": "BREATHING", "score": 12.124, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 5.5, median 9.3", "input_ok": true}
+{"time": 1794810500.0, "state": "BREATHING", "score": 12.124, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 4.3, median 9.0", "input_ok": true}
+{"time": 1794810505.0, "state": "BREATHING", "score": 10.515, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 4.5, median 8.6", "input_ok": true}
+{"time": 1794810510.0, "state": "BREATHING", "score": 10.515, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 5.3, median 8.1", "input_ok": true}
+{"time": 1794810515.0, "state": "BREATHING", "score": 9.697, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 4.7, median 7.9", "input_ok": true}
+{"time": 1794810520.0, "state": "BREATHING", "score": 9.697, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 4.9, median 7.6", "input_ok": true}
+{"time": 1794810525.0, "state": "BREATHING", "score": 8.632, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 5.2, median 7.2", "input_ok": true}
+{"time": 1794810530.0, "state": "BREATHING", "score": 8.632, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.2, median 7.2", "input_ok": true}
+{"time": 1794810535.0, "state": "BREATHING", "score": 9.652, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.7, median 6.9", "input_ok": true}
+{"time": 1794810540.0, "state": "BREATHING", "score": 9.652, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.6, median 6.9", "input_ok": true}
+{"time": 1794810545.0, "state": "BREATHING", "score": 11.026, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.6, median 6.9", "input_ok": true}
+{"time": 1794810550.0, "state": "BREATHING", "score": 11.026, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.2, median 6.9", "input_ok": true}
+{"time": 1794810555.0, "state": "BREATHING", "score": 14.661, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.7, median 6.9", "input_ok": true}
+{"time": 1794810560.0, "state": "BREATHING", "score": 14.661, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.0, median 6.9", "input_ok": true}
+{"time": 1794810565.0, "state": "BREATHING", "score": 16.324, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 6.3, median 6.9", "input_ok": true}
+{"time": 1794810570.0, "state": "BREATHING", "score": 16.324, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 6.4, median 6.8", "input_ok": true}
+{"time": 1794810575.0, "state": "BREATHING", "score": 14.644, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 6.8, median 6.5", "input_ok": true}
+{"time": 1794810580.0, "state": "BREATHING", "score": 14.644, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 6.6, median 6.4", "input_ok": true}
+{"time": 1794810585.0, "state": "BREATHING", "score": 10.907, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.6, median 6.4", "input_ok": true}
+{"time": 1794810590.0, "state": "BREATHING", "score": 10.907, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.0, median 6.4", "input_ok": true}
+{"time": 1794810595.0, "state": "BREATHING", "score": 12.57, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 4.9, median 6.4", "input_ok": true}
+{"time": 1794810600.0, "state": "BREATHING", "score": 12.57, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 4.3, median 6.4", "input_ok": true}
+{"time": 1794810605.0, "state": "BREATHING", "score": 11.314, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 3.7, median 6.4", "input_ok": true}
+{"time": 1794810610.0, "state": "BREATHING", "score": 11.314, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 4.1, median 6.4", "input_ok": true}
+{"time": 1794810615.0, "state": "BREATHING", "score": 7.654, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 6.4, median 6.4", "input_ok": true}
+{"time": 1794810620.0, "state": "BREATHING", "score": 7.654, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 6.3, median 6.4", "input_ok": true}
+{"time": 1794810625.0, "state": "BREATHING", "score": 6.281, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 2.4, median 6.4", "input_ok": true}
+{"time": 1794810630.0, "state": "BREATHING", "score": 6.281, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.7, median 6.4", "input_ok": true}
+{"time": 1794810635.0, "state": "BREATHING", "score": 6.15, "threshold": 2.084, "peak_rpm": 21.0, "line": false, "reason": "line 2.1, median 6.4", "input_ok": true}
+{"time": 1794810640.0, "state": "BREATHING", "score": 6.15, "threshold": 2.084, "peak_rpm": 21.0, "line": false, "reason": "line 2.2, median 6.4", "input_ok": true}
+{"time": 1794810645.0, "state": "BREATHING", "score": 3.452, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.3, median 6.4", "input_ok": true}
+{"time": 1794810650.0, "state": "APNEA", "score": 3.452, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "2 of 2 steps below 2 after line median 6.4", "input_ok": true}
+{"time": 1794810655.0, "state": "APNEA", "score": 1.754, "threshold": 2.084, "peak_rpm": 24.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794810660.0, "state": "APNEA", "score": 1.754, "threshold": 2.084, "peak_rpm": 24.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794810665.0, "state": "APNEA", "score": 1.726, "threshold": 2.084, "peak_rpm": 23.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794810670.0, "state": "APNEA", "score": 1.726, "threshold": 2.084, "peak_rpm": 23.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794810675.0, "state": "APNEA", "score": 1.573, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 2.0, return 0/2", "input_ok": true}
+{"time": 1794810680.0, "state": "APNEA", "score": 1.573, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.7, return 0/2", "input_ok": true}
+{"time": 1794810685.0, "state": "APNEA", "score": 1.722, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794810690.0, "state": "APNEA", "score": 1.722, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794810695.0, "state": "APNEA", "score": 1.969, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 2.7, return 0/2", "input_ok": true}
+{"time": 1794810700.0, "state": "APNEA", "score": 1.969, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 2.4, return 0/2", "input_ok": true}
+{"time": 1794810705.0, "state": "APNEA", "score": 1.858, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794810710.0, "state": "APNEA", "score": 1.858, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.7, return 0/2", "input_ok": true}
+{"time": 1794810715.0, "state": "APNEA", "score": 2.146, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794810720.0, "state": "APNEA", "score": 2.146, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.8, return 0/2", "input_ok": true}
+{"time": 1794810725.0, "state": "APNEA", "score": 1.845, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794810730.0, "state": "APNEA", "score": 1.845, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794810735.0, "state": "APNEA", "score": 1.78, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 2.0, return 0/2", "input_ok": true}
+{"time": 1794810740.0, "state": "APNEA", "score": 1.78, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 2.2, return 0/2", "input_ok": true}
+{"time": 1794810745.0, "state": "APNEA", "score": 1.724, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794810750.0, "state": "APNEA", "score": 1.724, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794810755.0, "state": "APNEA", "score": 2.081, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794810760.0, "state": "APNEA", "score": 2.081, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794810765.0, "state": "APNEA", "score": 1.505, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.0, return 0/2", "input_ok": true}
+{"time": 1794810770.0, "state": "APNEA", "score": 1.505, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794810775.0, "state": "APNEA", "score": 1.142, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794810780.0, "state": "APNEA", "score": 1.142, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794810785.0, "state": "APNEA", "score": 1.218, "threshold": 2.084, "peak_rpm": 25.0, "line": false, "reason": "line 1.0, return 0/2", "input_ok": true}
+{"time": 1794810790.0, "state": "APNEA", "score": 1.218, "threshold": 2.084, "peak_rpm": 25.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794810795.0, "state": "APNEA", "score": 1.074, "threshold": 2.084, "peak_rpm": 25.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794810800.0, "state": "APNEA", "score": 1.074, "threshold": 2.084, "peak_rpm": 25.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794810805.0, "state": "APNEA", "score": 1.187, "threshold": 2.084, "peak_rpm": 28.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794810810.0, "state": "APNEA", "score": 1.187, "threshold": 2.084, "peak_rpm": 28.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794810815.0, "state": "APNEA", "score": 1.394, "threshold": 2.084, "peak_rpm": 29.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794810820.0, "state": "APNEA", "score": 1.394, "threshold": 2.084, "peak_rpm": 29.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794810825.0, "state": "APNEA", "score": 1.479, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794810830.0, "state": "APNEA", "score": 1.479, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794810835.0, "state": "APNEA", "score": 1.384, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794810840.0, "state": "APNEA", "score": 1.384, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794810845.0, "state": "APNEA", "score": 1.227, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794810850.0, "state": "APNEA", "score": 1.227, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794810855.0, "state": "APNEA", "score": 1.353, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794810860.0, "state": "APNEA", "score": 1.353, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794810865.0, "state": "APNEA", "score": 1.412, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794810870.0, "state": "APNEA", "score": 1.412, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794810875.0, "state": "APNEA", "score": 1.419, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794810880.0, "state": "APNEA", "score": 1.419, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794810885.0, "state": "APNEA", "score": 1.385, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794810890.0, "state": "APNEA", "score": 1.385, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794810895.0, "state": "APNEA", "score": 1.253, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794810900.0, "state": "APNEA", "score": 1.253, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 2.1, return 0/2", "input_ok": true}
+{"time": 1794810905.0, "state": "APNEA", "score": 1.565, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 2.0, return 0/2", "input_ok": true}
+{"time": 1794810910.0, "state": "APNEA", "score": 1.565, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794810915.0, "state": "APNEA", "score": 1.947, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794810920.0, "state": "APNEA", "score": 1.947, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794810925.0, "state": "APNEA", "score": 1.932, "threshold": 2.084, "peak_rpm": 10.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794810930.0, "state": "APNEA", "score": 1.932, "threshold": 2.084, "peak_rpm": 10.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794810935.0, "state": "APNEA", "score": 1.642, "threshold": 2.084, "peak_rpm": 10.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794810940.0, "state": "NO_SIGNAL", "score": 1.37, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line or motion for 300 s", "input_ok": true}
+{"time": 1794810950.0, "state": "NO_SIGNAL", "score": 1.399, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794810960.0, "state": "NO_SIGNAL", "score": 1.571, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794810970.0, "state": "NO_SIGNAL", "score": 1.524, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794810980.0, "state": "NO_SIGNAL", "score": 1.378, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794810990.0, "state": "NO_SIGNAL", "score": 1.492, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811000.0, "state": "NO_SIGNAL", "score": 1.37, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811010.0, "state": "NO_SIGNAL", "score": 1.279, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811020.0, "state": "NO_SIGNAL", "score": 1.303, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811030.0, "state": "NO_SIGNAL", "score": 1.358, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811040.0, "state": "NO_SIGNAL", "score": 1.342, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811050.0, "state": "NO_SIGNAL", "score": 1.504, "threshold": 2.084, "peak_rpm": 19.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811060.0, "state": "NO_SIGNAL", "score": 1.309, "threshold": 2.084, "peak_rpm": 24.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811070.0, "state": "NO_SIGNAL", "score": 1.424, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811080.0, "state": "NO_SIGNAL", "score": 1.66, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811090.0, "state": "NO_SIGNAL", "score": 1.726, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811100.0, "state": "NO_SIGNAL", "score": 1.692, "threshold": 2.084, "peak_rpm": 11.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811110.0, "state": "NO_SIGNAL", "score": 1.857, "threshold": 2.084, "peak_rpm": 11.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811120.0, "state": "NO_SIGNAL", "score": 1.916, "threshold": 2.084, "peak_rpm": 11.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811130.0, "state": "NO_SIGNAL", "score": 1.583, "threshold": 2.084, "peak_rpm": 11.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811140.0, "state": "NO_SIGNAL", "score": 1.925, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811150.0, "state": "NO_SIGNAL", "score": 2.194, "threshold": 2.084, "peak_rpm": 10.0, "line": true, "reason": "line 1/2", "input_ok": true}
+{"time": 1794811160.0, "state": "BREATHING", "score": 2.089, "threshold": 2.084, "peak_rpm": 11.0, "line": true, "reason": "confirmed 2/2", "input_ok": true}
+{"time": 1794811165.0, "state": "BREATHING", "score": 2.089, "threshold": 2.084, "peak_rpm": 11.0, "line": true, "reason": "line 1.1", "input_ok": true}
+{"time": 1794811170.0, "state": "BREATHING", "score": 2.089, "threshold": 2.084, "peak_rpm": 11.0, "line": true, "reason": "line 1.0", "input_ok": true}
+{"time": 1794811175.0, "state": "BREATHING", "score": 1.548, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.0", "input_ok": true}
+{"time": 1794811180.0, "state": "BREATHING", "score": 1.548, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.3", "input_ok": true}
+{"time": 1794811185.0, "state": "BREATHING", "score": 1.454, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 2.0", "input_ok": true}
+{"time": 1794811190.0, "state": "BREATHING", "score": 1.454, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 2.2", "input_ok": true}
+{"time": 1794811195.0, "state": "BREATHING", "score": 1.684, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 2.1", "input_ok": true}
+{"time": 1794811200.0, "state": "BREATHING", "score": 1.684, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.5", "input_ok": true}
+{"time": 1794811205.0, "state": "BREATHING", "score": 1.814, "threshold": 2.084, "peak_rpm": 10.0, "line": false, "reason": "line 1.2", "input_ok": true}
+{"time": 1794811210.0, "state": "BREATHING", "score": 1.814, "threshold": 2.084, "peak_rpm": 10.0, "line": false, "reason": "line 1.4", "input_ok": true}
+{"time": 1794811215.0, "state": "BREATHING", "score": 1.715, "threshold": 2.084, "peak_rpm": 10.0, "line": false, "reason": "line 1.2", "input_ok": true}
+{"time": 1794811220.0, "state": "BREATHING", "score": 1.715, "threshold": 2.084, "peak_rpm": 10.0, "line": false, "reason": "line 1.1", "input_ok": true}
+{"time": 1794811225.0, "state": "BREATHING", "score": 1.308, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.3", "input_ok": true}
+{"time": 1794811230.0, "state": "APNEA", "score": 1.308, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "2 of 2 steps below 2 after line median 1.3", "input_ok": true}
+{"time": 1794811235.0, "state": "APNEA", "score": 1.201, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794811240.0, "state": "APNEA", "score": 1.201, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794811245.0, "state": "APNEA", "score": 1.557, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794811250.0, "state": "APNEA", "score": 1.557, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794811255.0, "state": "APNEA", "score": 1.426, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794811260.0, "state": "APNEA", "score": 1.426, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794811265.0, "state": "APNEA", "score": 1.326, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794811270.0, "state": "APNEA", "score": 1.326, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794811275.0, "state": "APNEA", "score": 1.339, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794811280.0, "state": "APNEA", "score": 1.339, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.8, return 0/2", "input_ok": true}
+{"time": 1794811285.0, "state": "APNEA", "score": 1.383, "threshold": 2.084, "peak_rpm": 23.0, "line": false, "reason": "line 1.9, return 0/2", "input_ok": true}
+{"time": 1794811290.0, "state": "APNEA", "score": 1.383, "threshold": 2.084, "peak_rpm": 23.0, "line": false, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794811295.0, "state": "APNEA", "score": 1.658, "threshold": 2.084, "peak_rpm": 12.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794811300.0, "state": "APNEA", "score": 1.658, "threshold": 2.084, "peak_rpm": 12.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794811305.0, "state": "APNEA", "score": 1.716, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794811310.0, "state": "APNEA", "score": 1.716, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.7, return 0/2", "input_ok": true}
+{"time": 1794811315.0, "state": "APNEA", "score": 1.41, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.7, return 0/2", "input_ok": true}
+{"time": 1794811320.0, "state": "APNEA", "score": 1.41, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.9, return 0/2", "input_ok": true}
+{"time": 1794811325.0, "state": "APNEA", "score": 1.253, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "line 3.0, return 1/2", "input_ok": true}
+{"time": 1794811330.0, "state": "APNEA", "score": 1.253, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "line 2.8, return 0/2", "input_ok": true}
+{"time": 1794811335.0, "state": "APNEA", "score": 1.743, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "line 2.4, return 0/2", "input_ok": true}
+{"time": 1794811340.0, "state": "APNEA", "score": 1.743, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "line 1.9, return 0/2", "input_ok": true}
+{"time": 1794811345.0, "state": "APNEA", "score": 2.724, "threshold": 2.084, "peak_rpm": 10.0, "line": true, "reason": "line 1.7, return 0/2", "input_ok": true}
+{"time": 1794811350.0, "state": "APNEA", "score": 2.724, "threshold": 2.084, "peak_rpm": 10.0, "line": true, "reason": "line 1.9, return 0/2", "input_ok": true}
+{"time": 1794811355.0, "state": "APNEA", "score": 2.709, "threshold": 2.084, "peak_rpm": 10.0, "line": true, "reason": "line 2.1, return 0/2", "input_ok": true}
+{"time": 1794811360.0, "state": "APNEA", "score": 2.709, "threshold": 2.084, "peak_rpm": 10.0, "line": true, "reason": "line 1.9, return 0/2", "input_ok": true}
+{"time": 1794811365.0, "state": "APNEA", "score": 1.891, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.9, return 0/2", "input_ok": true}
+{"time": 1794811370.0, "state": "APNEA", "score": 1.891, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794811375.0, "state": "APNEA", "score": 1.896, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794811380.0, "state": "APNEA", "score": 1.896, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794811385.0, "state": "APNEA", "score": 1.814, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794811390.0, "state": "APNEA", "score": 1.814, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.0, return 0/2", "input_ok": true}
+{"time": 1794811395.0, "state": "APNEA", "score": 1.45, "threshold": 2.084, "peak_rpm": 10.0, "line": false, "reason": "line 1.0, return 0/2", "input_ok": true}
+{"time": 1794811400.0, "state": "APNEA", "score": 1.45, "threshold": 2.084, "peak_rpm": 10.0, "line": false, "reason": "line 1.0, return 0/2", "input_ok": true}
+{"time": 1794811405.0, "state": "APNEA", "score": 1.189, "threshold": 2.084, "peak_rpm": 23.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794811410.0, "state": "APNEA", "score": 1.189, "threshold": 2.084, "peak_rpm": 23.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794811415.0, "state": "APNEA", "score": 1.082, "threshold": 2.084, "peak_rpm": 23.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794811420.0, "state": "APNEA", "score": 1.082, "threshold": 2.084, "peak_rpm": 23.0, "line": false, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794811425.0, "state": "APNEA", "score": 1.313, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794811430.0, "state": "APNEA", "score": 1.313, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794811435.0, "state": "APNEA", "score": 1.634, "threshold": 2.084, "peak_rpm": 12.0, "line": false, "reason": "line 1.8, return 0/2", "input_ok": true}
+{"time": 1794811440.0, "state": "APNEA", "score": 1.634, "threshold": 2.084, "peak_rpm": 12.0, "line": false, "reason": "line 1.9, return 0/2", "input_ok": true}
+{"time": 1794811445.0, "state": "APNEA", "score": 1.531, "threshold": 2.084, "peak_rpm": 12.0, "line": false, "reason": "line 2.5, return 0/2", "input_ok": true}
+{"time": 1794811450.0, "state": "APNEA", "score": 1.531, "threshold": 2.084, "peak_rpm": 12.0, "line": false, "reason": "line 2.3, return 0/2", "input_ok": true}
+{"time": 1794811455.0, "state": "APNEA", "score": 1.911, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794811460.0, "state": "APNEA", "score": 1.911, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794811465.0, "state": "APNEA", "score": 2.167, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794811470.0, "state": "APNEA", "score": 2.167, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794811475.0, "state": "APNEA", "score": 1.846, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.7, return 0/2", "input_ok": true}
+{"time": 1794811480.0, "state": "APNEA", "score": 1.846, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794811485.0, "state": "APNEA", "score": 1.536, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794811490.0, "state": "APNEA", "score": 1.536, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794811495.0, "state": "APNEA", "score": 1.57, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794811500.0, "state": "APNEA", "score": 1.57, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794811505.0, "state": "APNEA", "score": 1.518, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794811510.0, "state": "APNEA", "score": 1.518, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794811515.0, "state": "APNEA", "score": 1.299, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794811520.0, "state": "APNEA", "score": 1.299, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794811525.0, "state": "APNEA", "score": 1.209, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794811530.0, "state": "APNEA", "score": 1.209, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794811535.0, "state": "APNEA", "score": 1.262, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794811540.0, "state": "APNEA", "score": 1.262, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794811545.0, "state": "APNEA", "score": 1.275, "threshold": 2.084, "peak_rpm": 30.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794811550.0, "state": "APNEA", "score": 1.275, "threshold": 2.084, "peak_rpm": 30.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794811555.0, "state": "APNEA", "score": 1.448, "threshold": 2.084, "peak_rpm": 28.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794811560.0, "state": "APNEA", "score": 1.448, "threshold": 2.084, "peak_rpm": 28.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794811565.0, "state": "APNEA", "score": 1.597, "threshold": 2.084, "peak_rpm": 28.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794811570.0, "state": "APNEA", "score": 1.597, "threshold": 2.084, "peak_rpm": 28.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794811575.0, "state": "APNEA", "score": 1.41, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.0, return 0/2", "input_ok": true}
+{"time": 1794811580.0, "state": "APNEA", "score": 1.41, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794811585.0, "state": "APNEA", "score": 1.233, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794811590.0, "state": "APNEA", "score": 1.233, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794811595.0, "state": "APNEA", "score": 1.333, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794811600.0, "state": "APNEA", "score": 1.333, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794811605.0, "state": "APNEA", "score": 1.663, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794811610.0, "state": "APNEA", "score": 1.663, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794811615.0, "state": "APNEA", "score": 1.742, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794811620.0, "state": "APNEA", "score": 1.742, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794811625.0, "state": "APNEA", "score": 1.515, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794811630.0, "state": "APNEA", "score": 1.515, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794811635.0, "state": "APNEA", "score": 1.325, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794811640.0, "state": "APNEA", "score": 1.325, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794811645.0, "state": "APNEA", "score": 1.202, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794811650.0, "state": "NO_SIGNAL", "score": 1.269, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line or motion for 300 s", "input_ok": true}
+{"time": 1794811660.0, "state": "NO_SIGNAL", "score": 1.309, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811670.0, "state": "NO_SIGNAL", "score": 1.552, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811680.0, "state": "NO_SIGNAL", "score": 1.92, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811690.0, "state": "NO_SIGNAL", "score": 1.649, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811700.0, "state": "NO_SIGNAL", "score": 1.36, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811710.0, "state": "NO_SIGNAL", "score": 1.399, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811720.0, "state": "NO_SIGNAL", "score": 1.814, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811730.0, "state": "NO_SIGNAL", "score": 1.674, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811740.0, "state": "NO_SIGNAL", "score": 1.36, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811750.0, "state": "NO_SIGNAL", "score": 1.33, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811760.0, "state": "NO_SIGNAL", "score": 1.653, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811770.0, "state": "NO_SIGNAL", "score": 1.604, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811780.0, "state": "NO_SIGNAL", "score": 1.411, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811790.0, "state": "NO_SIGNAL", "score": 1.863, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811800.0, "state": "NO_SIGNAL", "score": 1.808, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811810.0, "state": "NO_SIGNAL", "score": 1.559, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811820.0, "state": "NO_SIGNAL", "score": 1.366, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811830.0, "state": "NO_SIGNAL", "score": 1.192, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811840.0, "state": "NO_SIGNAL", "score": 1.406, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811850.0, "state": "NO_SIGNAL", "score": 1.412, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811860.0, "state": "NO_SIGNAL", "score": 1.738, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811870.0, "state": "NO_SIGNAL", "score": 1.508, "threshold": 2.084, "peak_rpm": 13.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811880.0, "state": "NO_SIGNAL", "score": 1.473, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811890.0, "state": "NO_SIGNAL", "score": 1.66, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811900.0, "state": "NO_SIGNAL", "score": 1.147, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811910.0, "state": "NO_SIGNAL", "score": 1.13, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811920.0, "state": "NO_SIGNAL", "score": 1.443, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811930.0, "state": "NO_SIGNAL", "score": 1.832, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811940.0, "state": "NO_SIGNAL", "score": 1.668, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811950.0, "state": "NO_SIGNAL", "score": 1.579, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811960.0, "state": "NO_SIGNAL", "score": 1.508, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811970.0, "state": "NO_SIGNAL", "score": 1.349, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811980.0, "state": "NO_SIGNAL", "score": 1.297, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794811990.0, "state": "NO_SIGNAL", "score": 1.621, "threshold": 2.084, "peak_rpm": 14.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812000.0, "state": "NO_SIGNAL", "score": 1.416, "threshold": 2.084, "peak_rpm": 13.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812010.0, "state": "NO_SIGNAL", "score": 1.374, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812020.0, "state": "NO_SIGNAL", "score": 1.35, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812030.0, "state": "NO_SIGNAL", "score": 1.554, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812040.0, "state": "NO_SIGNAL", "score": 1.514, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812050.0, "state": "NO_SIGNAL", "score": 1.223, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812060.0, "state": "NO_SIGNAL", "score": 1.325, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812070.0, "state": "NO_SIGNAL", "score": 1.668, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812080.0, "state": "NO_SIGNAL", "score": 1.967, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812090.0, "state": "NO_SIGNAL", "score": 2.004, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812100.0, "state": "NO_SIGNAL", "score": 1.54, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812110.0, "state": "NO_SIGNAL", "score": 1.355, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812120.0, "state": "NO_SIGNAL", "score": 1.27, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812130.0, "state": "NO_SIGNAL", "score": 1.22, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812140.0, "state": "NO_SIGNAL", "score": 1.208, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812150.0, "state": "NO_SIGNAL", "score": 1.624, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812160.0, "state": "NO_SIGNAL", "score": 2.522, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812170.0, "state": "NO_SIGNAL", "score": 2.238, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812180.0, "state": "NO_SIGNAL", "score": 1.933, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812190.0, "state": "NO_SIGNAL", "score": 1.936, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812200.0, "state": "NO_SIGNAL", "score": 1.65, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812210.0, "state": "NO_SIGNAL", "score": 1.511, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812220.0, "state": "NO_SIGNAL", "score": 1.62, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812230.0, "state": "NO_SIGNAL", "score": 1.45, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812240.0, "state": "NO_SIGNAL", "score": 1.478, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812250.0, "state": "NO_SIGNAL", "score": 1.722, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812260.0, "state": "NO_SIGNAL", "score": 1.523, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812270.0, "state": "NO_SIGNAL", "score": 1.499, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812280.0, "state": "NO_SIGNAL", "score": 1.381, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812290.0, "state": "NO_SIGNAL", "score": 1.533, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812300.0, "state": "NO_SIGNAL", "score": 1.906, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812310.0, "state": "NO_SIGNAL", "score": 1.784, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812320.0, "state": "NO_SIGNAL", "score": 1.738, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812330.0, "state": "NO_SIGNAL", "score": 1.669, "threshold": 2.084, "peak_rpm": 17.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812340.0, "state": "NO_SIGNAL", "score": 1.595, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812350.0, "state": "NO_SIGNAL", "score": 1.314, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812360.0, "state": "NO_SIGNAL", "score": 1.192, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812370.0, "state": "NO_SIGNAL", "score": 1.624, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812380.0, "state": "NO_SIGNAL", "score": 2.394, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812390.0, "state": "NO_SIGNAL", "score": 3.432, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812400.0, "state": "NO_SIGNAL", "score": 2.703, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812410.0, "state": "NO_SIGNAL", "score": 1.653, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812420.0, "state": "NO_SIGNAL", "score": 1.964, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "no line", "input_ok": true}
+{"time": 1794812430.0, "state": "NO_SIGNAL", "score": 5.593, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1/2", "input_ok": true}
+{"time": 1794812440.0, "state": "BREATHING", "score": 10.062, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "confirmed 2/2", "input_ok": true}
+{"time": 1794812445.0, "state": "BREATHING", "score": 10.062, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.0", "input_ok": true}
+{"time": 1794812450.0, "state": "BREATHING", "score": 10.062, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 6.3", "input_ok": true}
+{"time": 1794812455.0, "state": "BREATHING", "score": 12.08, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 5.8", "input_ok": true}
+{"time": 1794812460.0, "state": "BREATHING", "score": 12.08, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.0", "input_ok": true}
+{"time": 1794812465.0, "state": "BREATHING", "score": 12.905, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.9", "input_ok": true}
+{"time": 1794812470.0, "state": "BREATHING", "score": 12.905, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.1", "input_ok": true}
+{"time": 1794812475.0, "state": "BREATHING", "score": 13.073, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 5.4", "input_ok": true}
+{"time": 1794812480.0, "state": "BREATHING", "score": 13.073, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 3.0", "input_ok": true}
+{"time": 1794812485.0, "state": "BREATHING", "score": 11.017, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 2.7", "input_ok": true}
+{"time": 1794812490.0, "state": "BREATHING", "score": 11.017, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 2.4", "input_ok": true}
+{"time": 1794812495.0, "state": "BREATHING", "score": 7.059, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 2.8", "input_ok": true}
+{"time": 1794812500.0, "state": "BREATHING", "score": 7.059, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 2.5", "input_ok": true}
+{"time": 1794812505.0, "state": "BREATHING", "score": 3.031, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 4.0", "input_ok": true}
+{"time": 1794812510.0, "state": "BREATHING", "score": 3.031, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 4.7, median 5.6", "input_ok": true}
+{"time": 1794812515.0, "state": "BREATHING", "score": 3.778, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 3.6, median 5.4", "input_ok": true}
+{"time": 1794812520.0, "state": "BREATHING", "score": 3.778, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 2.3, median 5.1", "input_ok": true}
+{"time": 1794812525.0, "state": "BREATHING", "score": 3.789, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 1.7, median 4.7", "input_ok": true}
+{"time": 1794812530.0, "state": "APNEA", "score": 3.789, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "2 of 2 steps below 2 after line median 4.4", "input_ok": true}
+{"time": 1794812535.0, "state": "APNEA", "score": 3.337, "threshold": 2.084, "peak_rpm": 10.0, "line": true, "reason": "line 3.8, return 1/2", "input_ok": true}
+{"time": 1794812540.0, "state": "BREATHING", "score": 3.337, "threshold": 2.084, "peak_rpm": 10.0, "line": true, "reason": "returned 2/2 at line >= 3", "input_ok": true}
+{"time": 1794812545.0, "state": "BREATHING", "score": 2.488, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 11.5, median 4.0", "input_ok": true}
+{"time": 1794812550.0, "state": "BREATHING", "score": 2.488, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 12.3, median 3.8", "input_ok": true}
+{"time": 1794812555.0, "state": "BREATHING", "score": 5.613, "threshold": 2.084, "peak_rpm": 21.0, "line": false, "reason": "line 12.4, median 4.0", "input_ok": true}
+{"time": 1794812560.0, "state": "BREATHING", "score": 5.613, "threshold": 2.084, "peak_rpm": 21.0, "line": false, "reason": "line 15.1, median 4.4", "input_ok": true}
+{"time": 1794812565.0, "state": "BREATHING", "score": 16.095, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 16.6, median 4.7", "input_ok": true}
+{"time": 1794812570.0, "state": "BREATHING", "score": 16.095, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 15.4, median 5.1", "input_ok": true}
+{"time": 1794812575.0, "state": "BREATHING", "score": 26.844, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.5, median 5.4", "input_ok": true}
+{"time": 1794812580.0, "state": "BREATHING", "score": 26.844, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.1, median 5.6", "input_ok": true}
+{"time": 1794812585.0, "state": "BREATHING", "score": 30.764, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.3, median 5.6", "input_ok": true}
+{"time": 1794812590.0, "state": "BREATHING", "score": 30.764, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.0, median 5.6", "input_ok": true}
+{"time": 1794812595.0, "state": "BREATHING", "score": 23.471, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 4.8, median 6.2", "input_ok": true}
+{"time": 1794812600.0, "state": "BREATHING", "score": 23.471, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.7, median 7.2", "input_ok": true}
+{"time": 1794812605.0, "state": "BREATHING", "score": 16.138, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 2.4, median 5.1", "input_ok": true}
+{"time": 1794812610.0, "state": "BREATHING", "score": 16.138, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 3.2, median 4.8", "input_ok": true}
+{"time": 1794812615.0, "state": "BREATHING", "score": 6.45, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 5.0, median 4.4", "input_ok": true}
+{"time": 1794812620.0, "state": "BREATHING", "score": 6.45, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 5.6, median 4.4", "input_ok": true}
+{"time": 1794812625.0, "state": "BREATHING", "score": 2.397, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 4.7, median 4.8", "input_ok": true}
+{"time": 1794812630.0, "state": "BREATHING", "score": 2.397, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 3.4, median 4.9", "input_ok": true}
+{"time": 1794812635.0, "state": "BREATHING", "score": 4.631, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "line 2.1, median 4.9", "input_ok": true}
+{"time": 1794812640.0, "state": "BREATHING", "score": 4.631, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "line 2.3, median 4.9", "input_ok": true}
+{"time": 1794812645.0, "state": "BREATHING", "score": 4.956, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "line 2.9, median 4.9", "input_ok": true}
+{"time": 1794812650.0, "state": "BREATHING", "score": 4.956, "threshold": 2.084, "peak_rpm": 9.0, "line": false, "reason": "line 2.9, median 4.9", "input_ok": true}
+{"time": 1794812655.0, "state": "BREATHING", "score": 4.271, "threshold": 2.084, "peak_rpm": 10.0, "line": true, "reason": "line 4.2, median 4.9", "input_ok": true}
+{"time": 1794812660.0, "state": "BREATHING", "score": 4.271, "threshold": 2.084, "peak_rpm": 10.0, "line": true, "reason": "line 6.7, median 4.9", "input_ok": true}
+{"time": 1794812665.0, "state": "BREATHING", "score": 2.566, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 8.1, median 4.9", "input_ok": true}
+{"time": 1794812670.0, "state": "BREATHING", "score": 2.566, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 7.6, median 5.3", "input_ok": true}
+{"time": 1794812675.0, "state": "BREATHING", "score": 5.478, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.2, median 5.3", "input_ok": true}
+{"time": 1794812680.0, "state": "BREATHING", "score": 5.478, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.2, median 5.3", "input_ok": true}
+{"time": 1794812685.0, "state": "BREATHING", "score": 10.618, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.4, median 5.3", "input_ok": true}
+{"time": 1794812690.0, "state": "BREATHING", "score": 10.618, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.5, median 5.3", "input_ok": true}
+{"time": 1794812695.0, "state": "BREATHING", "score": 14.451, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.6, median 5.3", "input_ok": true}
+{"time": 1794812700.0, "state": "BREATHING", "score": 14.451, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.9, median 5.3", "input_ok": true}
+{"time": 1794812705.0, "state": "BREATHING", "score": 15.609, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.0, median 5.3", "input_ok": true}
+{"time": 1794812710.0, "state": "BREATHING", "score": 15.609, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.1, median 5.3", "input_ok": true}
+{"time": 1794812715.0, "state": "BREATHING", "score": 15.798, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 4.0, median 5.3", "input_ok": true}
+{"time": 1794812720.0, "state": "BREATHING", "score": 15.798, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.6, median 5.3", "input_ok": true}
+{"time": 1794812725.0, "state": "APNEA", "score": 13.753, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "2 of 2 steps below 2 after line median 5.3", "input_ok": true}
+{"time": 1794812730.0, "state": "APNEA", "score": 13.753, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.7, return 0/2", "input_ok": true}
+{"time": 1794812735.0, "state": "APNEA", "score": 6.882, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794812740.0, "state": "APNEA", "score": 6.882, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794812745.0, "state": "APNEA", "score": 2.359, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794812750.0, "state": "APNEA", "score": 2.359, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794812755.0, "state": "APNEA", "score": 1.539, "threshold": 2.084, "peak_rpm": 15.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794812760.0, "state": "APNEA", "score": 1.539, "threshold": 2.084, "peak_rpm": 15.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794812765.0, "state": "APNEA", "score": 1.235, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794812770.0, "state": "APNEA", "score": 1.235, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794812775.0, "state": "APNEA", "score": 1.114, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 2.9, return 0/2", "input_ok": true}
+{"time": 1794812780.0, "state": "APNEA", "score": 1.114, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 7.6, return 1/2", "input_ok": true}
+{"time": 1794812785.0, "state": "BREATHING", "score": 1.986, "threshold": 2.084, "peak_rpm": 20.0, "line": false, "reason": "returned 2/2 at line >= 3", "input_ok": true}
+{"time": 1794812790.0, "state": "BREATHING", "score": 1.986, "threshold": 2.084, "peak_rpm": 20.0, "line": false, "reason": "line 14.4, median 5.3", "input_ok": true}
+{"time": 1794812795.0, "state": "BREATHING", "score": 6.669, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.5, median 5.3", "input_ok": true}
+{"time": 1794812800.0, "state": "BREATHING", "score": 6.669, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.9, median 6.2", "input_ok": true}
+{"time": 1794812805.0, "state": "BREATHING", "score": 16.912, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.2, median 7.0", "input_ok": true}
+{"time": 1794812810.0, "state": "BREATHING", "score": 16.912, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.5, median 7.4", "input_ok": true}
+{"time": 1794812815.0, "state": "BREATHING", "score": 26.328, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.4, median 7.5", "input_ok": true}
+{"time": 1794812820.0, "state": "BREATHING", "score": 26.328, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.2, median 7.6", "input_ok": true}
+{"time": 1794812825.0, "state": "BREATHING", "score": 27.566, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.6, median 7.8", "input_ok": true}
+{"time": 1794812830.0, "state": "BREATHING", "score": 27.566, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.5, median 8.1", "input_ok": true}
+{"time": 1794812835.0, "state": "BREATHING", "score": 24.739, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 4.4, median 8.3", "input_ok": true}
+{"time": 1794812840.0, "state": "BREATHING", "score": 24.739, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.7, median 8.4", "input_ok": true}
+{"time": 1794812845.0, "state": "APNEA", "score": 17.194, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "2 of 2 steps below 2 after line median 8.4", "input_ok": true}
+{"time": 1794812850.0, "state": "APNEA", "score": 17.194, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794812855.0, "state": "APNEA", "score": 7.113, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.7, return 0/2", "input_ok": true}
+{"time": 1794812860.0, "state": "APNEA", "score": 7.113, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794812865.0, "state": "APNEA", "score": 2.081, "threshold": 2.084, "peak_rpm": 20.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794812870.0, "state": "APNEA", "score": 2.081, "threshold": 2.084, "peak_rpm": 20.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794812875.0, "state": "APNEA", "score": 1.363, "threshold": 2.084, "peak_rpm": 29.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794812880.0, "state": "APNEA", "score": 1.363, "threshold": 2.084, "peak_rpm": 29.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794812885.0, "state": "APNEA", "score": 1.273, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.0, return 0/2", "input_ok": true}
+{"time": 1794812890.0, "state": "APNEA", "score": 1.273, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794812895.0, "state": "APNEA", "score": 1.258, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 3.0, return 1/2", "input_ok": true}
+{"time": 1794812900.0, "state": "BREATHING", "score": 1.258, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "returned 2/2 at line >= 3", "input_ok": true}
+{"time": 1794812905.0, "state": "BREATHING", "score": 1.641, "threshold": 2.084, "peak_rpm": 20.0, "line": false, "reason": "line 8.9, median 8.4", "input_ok": true}
+{"time": 1794812910.0, "state": "BREATHING", "score": 1.641, "threshold": 2.084, "peak_rpm": 20.0, "line": false, "reason": "line 9.1, median 8.4", "input_ok": true}
+{"time": 1794812915.0, "state": "BREATHING", "score": 5.804, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.7, median 8.7", "input_ok": true}
+{"time": 1794812920.0, "state": "BREATHING", "score": 5.804, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.8, median 9.0", "input_ok": true}
+{"time": 1794812925.0, "state": "BREATHING", "score": 12.017, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.3, median 9.1", "input_ok": true}
+{"time": 1794812930.0, "state": "BREATHING", "score": 12.017, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.7, median 9.4", "input_ok": true}
+{"time": 1794812935.0, "state": "BREATHING", "score": 17.599, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.3, median 9.7", "input_ok": true}
+{"time": 1794812940.0, "state": "BREATHING", "score": 17.599, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.5, median 9.9", "input_ok": true}
+{"time": 1794812945.0, "state": "BREATHING", "score": 20.517, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.1, median 10.6", "input_ok": true}
+{"time": 1794812950.0, "state": "BREATHING", "score": 20.517, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.7, median 10.6", "input_ok": true}
+{"time": 1794812955.0, "state": "BREATHING", "score": 24.509, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 4.3, median 11.9", "input_ok": true}
+{"time": 1794812960.0, "state": "BREATHING", "score": 24.509, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.9, median 11.9", "input_ok": true}
+{"time": 1794812965.0, "state": "APNEA", "score": 17.461, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "2 of 2 steps below 2 after line median 11.9", "input_ok": true}
+{"time": 1794812970.0, "state": "APNEA", "score": 17.461, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794812975.0, "state": "APNEA", "score": 7.536, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794812980.0, "state": "APNEA", "score": 7.536, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794812985.0, "state": "APNEA", "score": 2.191, "threshold": 2.084, "peak_rpm": 21.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794812990.0, "state": "APNEA", "score": 2.191, "threshold": 2.084, "peak_rpm": 21.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794812995.0, "state": "APNEA", "score": 1.299, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794813000.0, "state": "APNEA", "score": 1.299, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794813005.0, "state": "APNEA", "score": 1.126, "threshold": 2.084, "peak_rpm": 37.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794813010.0, "state": "APNEA", "score": 1.126, "threshold": 2.084, "peak_rpm": 37.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794813015.0, "state": "APNEA", "score": 1.118, "threshold": 2.084, "peak_rpm": 42.0, "line": false, "reason": "line 2.6, return 0/2", "input_ok": true}
+{"time": 1794813020.0, "state": "APNEA", "score": 1.118, "threshold": 2.084, "peak_rpm": 42.0, "line": false, "reason": "line 6.3, return 1/2", "input_ok": true}
+{"time": 1794813025.0, "state": "BREATHING", "score": 1.303, "threshold": 2.084, "peak_rpm": 21.0, "line": false, "reason": "returned 2/2 at line >= 3", "input_ok": true}
+{"time": 1794813030.0, "state": "BREATHING", "score": 1.303, "threshold": 2.084, "peak_rpm": 21.0, "line": false, "reason": "line 12.2, median 11.9", "input_ok": true}
+{"time": 1794813035.0, "state": "BREATHING", "score": 4.702, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.7, median 10.6", "input_ok": true}
+{"time": 1794813040.0, "state": "BREATHING", "score": 4.702, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.8, median 10.6", "input_ok": true}
+{"time": 1794813045.0, "state": "BREATHING", "score": 14.174, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.6, median 10.6", "input_ok": true}
+{"time": 1794813050.0, "state": "BREATHING", "score": 14.174, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.9, median 10.6", "input_ok": true}
+{"time": 1794813055.0, "state": "BREATHING", "score": 22.923, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.0, median 10.6", "input_ok": true}
+{"time": 1794813060.0, "state": "BREATHING", "score": 22.923, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.2, median 10.6", "input_ok": true}
+{"time": 1794813065.0, "state": "BREATHING", "score": 24.568, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.4, median 10.6", "input_ok": true}
+{"time": 1794813070.0, "state": "BREATHING", "score": 24.568, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.4, median 10.6", "input_ok": true}
+{"time": 1794813075.0, "state": "BREATHING", "score": 24.574, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 4.4, median 11.5", "input_ok": true}
+{"time": 1794813080.0, "state": "BREATHING", "score": 24.574, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.7, median 11.5", "input_ok": true}
+{"time": 1794813085.0, "state": "APNEA", "score": 17.71, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "2 of 2 steps below 2 after line median 11.5", "input_ok": true}
+{"time": 1794813090.0, "state": "APNEA", "score": 17.71, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794813095.0, "state": "APNEA", "score": 7.886, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794813100.0, "state": "APNEA", "score": 7.886, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794813105.0, "state": "APNEA", "score": 2.841, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794813110.0, "state": "APNEA", "score": 2.841, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794813115.0, "state": "APNEA", "score": 1.453, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794813120.0, "state": "APNEA", "score": 1.453, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794813125.0, "state": "APNEA", "score": 1.364, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794813130.0, "state": "APNEA", "score": 1.364, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794813135.0, "state": "APNEA", "score": 1.341, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 2.5, return 0/2", "input_ok": true}
+{"time": 1794813140.0, "state": "APNEA", "score": 1.341, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 5.9, return 1/2", "input_ok": true}
+{"time": 1794813145.0, "state": "BREATHING", "score": 1.82, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "returned 2/2 at line >= 3", "input_ok": true}
+{"time": 1794813150.0, "state": "BREATHING", "score": 1.82, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 12.8, median 11.5", "input_ok": true}
+{"time": 1794813155.0, "state": "BREATHING", "score": 5.402, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 10.3, median 11.5", "input_ok": true}
+{"time": 1794813160.0, "state": "BREATHING", "score": 5.402, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 9.9, median 11.9", "input_ok": true}
+{"time": 1794813165.0, "state": "BREATHING", "score": 12.986, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.8, median 11.9", "input_ok": true}
+{"time": 1794813170.0, "state": "BREATHING", "score": 12.986, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.6, median 11.9", "input_ok": true}
+{"time": 1794813175.0, "state": "BREATHING", "score": 19.73, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.3, median 11.9", "input_ok": true}
+{"time": 1794813180.0, "state": "BREATHING", "score": 19.73, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.1, median 11.9", "input_ok": true}
+{"time": 1794813185.0, "state": "BREATHING", "score": 22.34, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.3, median 11.9", "input_ok": true}
+{"time": 1794813190.0, "state": "BREATHING", "score": 22.34, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.8, median 11.9", "input_ok": true}
+{"time": 1794813195.0, "state": "BREATHING", "score": 26.032, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 5.3, median 11.9", "input_ok": true}
+{"time": 1794813200.0, "state": "BREATHING", "score": 26.032, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.7, median 11.9", "input_ok": true}
+{"time": 1794813205.0, "state": "APNEA", "score": 18.471, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "2 of 2 steps below 2 after line median 11.9", "input_ok": true}
+{"time": 1794813210.0, "state": "APNEA", "score": 18.471, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.0, return 0/2", "input_ok": true}
+{"time": 1794813215.0, "state": "APNEA", "score": 8.304, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794813220.0, "state": "APNEA", "score": 8.304, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794813225.0, "state": "APNEA", "score": 2.274, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794813230.0, "state": "APNEA", "score": 2.274, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794813235.0, "state": "APNEA", "score": 1.106, "threshold": 2.084, "peak_rpm": 46.0, "line": false, "reason": "line 1.7, return 0/2", "input_ok": true}
+{"time": 1794813240.0, "state": "APNEA", "score": 1.106, "threshold": 2.084, "peak_rpm": 46.0, "line": false, "reason": "line 1.8, return 0/2", "input_ok": true}
+{"time": 1794813245.0, "state": "APNEA", "score": 1.267, "threshold": 2.084, "peak_rpm": 40.0, "line": false, "reason": "line 1.8, return 0/2", "input_ok": true}
+{"time": 1794813250.0, "state": "APNEA", "score": 1.267, "threshold": 2.084, "peak_rpm": 40.0, "line": false, "reason": "line 1.7, return 0/2", "input_ok": true}
+{"time": 1794813255.0, "state": "APNEA", "score": 1.672, "threshold": 2.084, "peak_rpm": 14.0, "line": false, "reason": "line 2.6, return 0/2", "input_ok": true}
+{"time": 1794813260.0, "state": "APNEA", "score": 1.672, "threshold": 2.084, "peak_rpm": 14.0, "line": false, "reason": "line 5.9, return 1/2", "input_ok": true}
+{"time": 1794813265.0, "state": "BREATHING", "score": 1.776, "threshold": 2.084, "peak_rpm": 16.0, "line": false, "reason": "returned 2/2 at line >= 3", "input_ok": true}
+{"time": 1794813270.0, "state": "BREATHING", "score": 1.776, "threshold": 2.084, "peak_rpm": 16.0, "line": false, "reason": "line 8.7, median 11.9", "input_ok": true}
+{"time": 1794813275.0, "state": "BREATHING", "score": 4.739, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.6, median 11.9", "input_ok": true}
+{"time": 1794813280.0, "state": "BREATHING", "score": 4.739, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.7, median 11.3", "input_ok": true}
+{"time": 1794813285.0, "state": "BREATHING", "score": 10.902, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.9, median 10.6", "input_ok": true}
+{"time": 1794813290.0, "state": "BREATHING", "score": 10.902, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.4, median 10.6", "input_ok": true}
+{"time": 1794813295.0, "state": "BREATHING", "score": 17.619, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.7, median 10.6", "input_ok": true}
+{"time": 1794813300.0, "state": "BREATHING", "score": 17.619, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.0, median 10.6", "input_ok": true}
+{"time": 1794813305.0, "state": "BREATHING", "score": 23.372, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.7, median 10.6", "input_ok": true}
+{"time": 1794813310.0, "state": "BREATHING", "score": 23.372, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.3, median 10.6", "input_ok": true}
+{"time": 1794813315.0, "state": "BREATHING", "score": 27.031, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 4.6, median 10.6", "input_ok": true}
+{"time": 1794813320.0, "state": "BREATHING", "score": 27.031, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.8, median 10.5", "input_ok": true}
+{"time": 1794813325.0, "state": "APNEA", "score": 18.827, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "2 of 2 steps below 2 after line median 10.5", "input_ok": true}
+{"time": 1794813330.0, "state": "APNEA", "score": 18.827, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794813335.0, "state": "APNEA", "score": 7.938, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794813340.0, "state": "APNEA", "score": 7.938, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.0, return 0/2", "input_ok": true}
+{"time": 1794813345.0, "state": "APNEA", "score": 2.241, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794813350.0, "state": "APNEA", "score": 2.241, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794813355.0, "state": "APNEA", "score": 1.079, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794813360.0, "state": "APNEA", "score": 1.079, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794813365.0, "state": "APNEA", "score": 1.319, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794813370.0, "state": "APNEA", "score": 1.319, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794813375.0, "state": "APNEA", "score": 1.336, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 2.3, return 0/2", "input_ok": true}
+{"time": 1794813380.0, "state": "APNEA", "score": 1.336, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 5.4, return 1/2", "input_ok": true}
+{"time": 1794813385.0, "state": "BREATHING", "score": 1.73, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "returned 2/2 at line >= 3", "input_ok": true}
+{"time": 1794813390.0, "state": "BREATHING", "score": 1.73, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 9.5, median 10.5", "input_ok": true}
+{"time": 1794813395.0, "state": "BREATHING", "score": 5.141, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.9, median 10.5", "input_ok": true}
+{"time": 1794813400.0, "state": "BREATHING", "score": 5.141, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.5, median 10.3", "input_ok": true}
+{"time": 1794813405.0, "state": "BREATHING", "score": 11.535, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.2, median 10.1", "input_ok": true}
+{"time": 1794813410.0, "state": "BREATHING", "score": 11.535, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.5, median 10.1", "input_ok": true}
+{"time": 1794813415.0, "state": "BREATHING", "score": 17.252, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.4, median 10.0", "input_ok": true}
+{"time": 1794813420.0, "state": "BREATHING", "score": 17.252, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 17.3, median 10.0", "input_ok": true}
+{"time": 1794813425.0, "state": "BREATHING", "score": 21.408, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 15.6, median 10.0", "input_ok": true}
+{"time": 1794813430.0, "state": "BREATHING", "score": 21.408, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.7, median 10.0", "input_ok": true}
+{"time": 1794813435.0, "state": "BREATHING", "score": 24.576, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 4.2, median 10.0", "input_ok": true}
+{"time": 1794813440.0, "state": "BREATHING", "score": 24.576, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 2.0, median 10.0", "input_ok": true}
+{"time": 1794813445.0, "state": "APNEA", "score": 18.885, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "2 of 2 steps below 2 after line median 10.0", "input_ok": true}
+{"time": 1794813450.0, "state": "APNEA", "score": 18.885, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794813455.0, "state": "APNEA", "score": 8.021, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794813460.0, "state": "APNEA", "score": 8.021, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794813465.0, "state": "APNEA", "score": 2.512, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794813470.0, "state": "APNEA", "score": 2.512, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794813475.0, "state": "APNEA", "score": 1.377, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794813480.0, "state": "APNEA", "score": 1.377, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.7, return 0/2", "input_ok": true}
+{"time": 1794813485.0, "state": "APNEA", "score": 1.383, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 1.8, return 0/2", "input_ok": true}
+{"time": 1794813490.0, "state": "APNEA", "score": 1.383, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794813495.0, "state": "APNEA", "score": 1.502, "threshold": 2.084, "peak_rpm": 11.0, "line": false, "reason": "line 3.0, return 0/2", "input_ok": true}
+{"time": 1794813500.0, "state": "APNEA", "score": 1.502, "threshold": 2.084, "peak_rpm": 11.0, "line": false, "reason": "line 7.5, return 1/2", "input_ok": true}
+{"time": 1794813505.0, "state": "BREATHING", "score": 1.924, "threshold": 2.084, "peak_rpm": 10.0, "line": false, "reason": "returned 2/2 at line >= 3", "input_ok": true}
+{"time": 1794813510.0, "state": "BREATHING", "score": 1.924, "threshold": 2.084, "peak_rpm": 10.0, "line": false, "reason": "line 14.4, median 10.0", "input_ok": true}
+{"time": 1794813515.0, "state": "BREATHING", "score": 6.185, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.0, median 10.0", "input_ok": true}
+{"time": 1794813520.0, "state": "BREATHING", "score": 6.185, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.5, median 10.2", "input_ok": true}
+{"time": 1794813525.0, "state": "BREATHING", "score": 16.749, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.8, median 10.5", "input_ok": true}
+{"time": 1794813530.0, "state": "BREATHING", "score": 16.749, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.3, median 10.9", "input_ok": true}
+{"time": 1794813535.0, "state": "BREATHING", "score": 24.215, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.1, median 10.5", "input_ok": true}
+{"time": 1794813540.0, "state": "BREATHING", "score": 24.215, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.9, median 10.3", "input_ok": true}
+{"time": 1794813545.0, "state": "BREATHING", "score": 23.154, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.6, median 10.3", "input_ok": true}
+{"time": 1794813550.0, "state": "BREATHING", "score": 23.154, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.9, median 10.3", "input_ok": true}
+{"time": 1794813555.0, "state": "BREATHING", "score": 22.039, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 4.7, median 10.3", "input_ok": true}
+{"time": 1794813560.0, "state": "BREATHING", "score": 22.039, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.8, median 10.2", "input_ok": true}
+{"time": 1794813565.0, "state": "APNEA", "score": 15.711, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "2 of 2 steps below 2 after line median 10.2", "input_ok": true}
+{"time": 1794813570.0, "state": "APNEA", "score": 15.711, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.0, return 0/2", "input_ok": true}
+{"time": 1794813575.0, "state": "APNEA", "score": 7.298, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.0, return 0/2", "input_ok": true}
+{"time": 1794813580.0, "state": "APNEA", "score": 7.298, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794813585.0, "state": "APNEA", "score": 2.168, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794813590.0, "state": "APNEA", "score": 2.168, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794813595.0, "state": "APNEA", "score": 1.159, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794813600.0, "state": "APNEA", "score": 1.159, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794813605.0, "state": "APNEA", "score": 1.259, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794813610.0, "state": "APNEA", "score": 1.259, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794813615.0, "state": "APNEA", "score": 1.268, "threshold": 2.084, "peak_rpm": 45.0, "line": false, "reason": "line 2.9, return 0/2", "input_ok": true}
+{"time": 1794813620.0, "state": "APNEA", "score": 1.268, "threshold": 2.084, "peak_rpm": 45.0, "line": false, "reason": "line 6.9, return 1/2", "input_ok": true}
+{"time": 1794813625.0, "state": "BREATHING", "score": 1.996, "threshold": 2.084, "peak_rpm": 18.0, "line": false, "reason": "returned 2/2 at line >= 3", "input_ok": true}
+{"time": 1794813630.0, "state": "BREATHING", "score": 1.996, "threshold": 2.084, "peak_rpm": 18.0, "line": false, "reason": "line 14.7, median 10.2", "input_ok": true}
+{"time": 1794813635.0, "state": "BREATHING", "score": 6.2, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 13.8, median 10.2", "input_ok": true}
+{"time": 1794813640.0, "state": "BREATHING", "score": 6.2, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 12.5, median 10.6", "input_ok": true}
+{"time": 1794813645.0, "state": "BREATHING", "score": 14.676, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 10.4, median 10.9", "input_ok": true}
+{"time": 1794813650.0, "state": "BREATHING", "score": 14.676, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 11.5, median 11.3", "input_ok": true}
+{"time": 1794813655.0, "state": "BREATHING", "score": 21.698, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.9, median 11.3", "input_ok": true}
+{"time": 1794813660.0, "state": "BREATHING", "score": 21.698, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.3, median 11.3", "input_ok": true}
+{"time": 1794813665.0, "state": "BREATHING", "score": 21.238, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.0, median 11.3", "input_ok": true}
+{"time": 1794813670.0, "state": "BREATHING", "score": 21.238, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.2, median 11.2", "input_ok": true}
+{"time": 1794813675.0, "state": "BREATHING", "score": 20.363, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 4.7, median 11.0", "input_ok": true}
+{"time": 1794813680.0, "state": "BREATHING", "score": 20.363, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 2.1, median 11.0", "input_ok": true}
+{"time": 1794813685.0, "state": "BREATHING", "score": 14.838, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.4, median 11.0", "input_ok": true}
+{"time": 1794813690.0, "state": "APNEA", "score": 14.838, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "2 of 2 steps below 2 after line median 11.0", "input_ok": true}
+{"time": 1794813695.0, "state": "APNEA", "score": 8.217, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794813700.0, "state": "APNEA", "score": 8.217, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794813705.0, "state": "APNEA", "score": 3.083, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794813710.0, "state": "APNEA", "score": 3.083, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794813715.0, "state": "APNEA", "score": 1.45, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794813720.0, "state": "APNEA", "score": 1.45, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794813725.0, "state": "APNEA", "score": 1.251, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794813730.0, "state": "APNEA", "score": 1.251, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794813735.0, "state": "APNEA", "score": 1.171, "threshold": 2.084, "peak_rpm": 33.0, "line": false, "reason": "line 2.7, return 0/2", "input_ok": true}
+{"time": 1794813740.0, "state": "APNEA", "score": 1.171, "threshold": 2.084, "peak_rpm": 33.0, "line": false, "reason": "line 5.4, return 1/2", "input_ok": true}
+{"time": 1794813745.0, "state": "BREATHING", "score": 1.652, "threshold": 2.084, "peak_rpm": 20.0, "line": false, "reason": "returned 2/2 at line >= 3", "input_ok": true}
+{"time": 1794813750.0, "state": "BREATHING", "score": 1.652, "threshold": 2.084, "peak_rpm": 20.0, "line": false, "reason": "line 13.2, median 11.0", "input_ok": true}
+{"time": 1794813755.0, "state": "BREATHING", "score": 5.377, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.3, median 10.9", "input_ok": true}
+{"time": 1794813760.0, "state": "BREATHING", "score": 5.377, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.3, median 10.9", "input_ok": true}
+{"time": 1794813765.0, "state": "BREATHING", "score": 13.433, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.7, median 10.9", "input_ok": true}
+{"time": 1794813770.0, "state": "BREATHING", "score": 13.433, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.7, median 11.0", "input_ok": true}
+{"time": 1794813775.0, "state": "BREATHING", "score": 21.775, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.8, median 11.2", "input_ok": true}
+{"time": 1794813780.0, "state": "BREATHING", "score": 21.775, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.6, median 11.4", "input_ok": true}
+{"time": 1794813785.0, "state": "BREATHING", "score": 23.823, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 15.7, median 11.4", "input_ok": true}
+{"time": 1794813790.0, "state": "BREATHING", "score": 23.823, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.5, median 11.4", "input_ok": true}
+{"time": 1794813795.0, "state": "BREATHING", "score": 25.583, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 6.4, median 11.6", "input_ok": true}
+{"time": 1794813800.0, "state": "BREATHING", "score": 25.583, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 2.1, median 11.8", "input_ok": true}
+{"time": 1794813805.0, "state": "BREATHING", "score": 21.362, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.5, median 11.8", "input_ok": true}
+{"time": 1794813810.0, "state": "APNEA", "score": 21.362, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "2 of 2 steps below 2 after line median 11.8", "input_ok": true}
+{"time": 1794813815.0, "state": "APNEA", "score": 9.829, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794813820.0, "state": "APNEA", "score": 9.829, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794813825.0, "state": "APNEA", "score": 2.82, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794813830.0, "state": "APNEA", "score": 2.82, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794813835.0, "state": "APNEA", "score": 1.79, "threshold": 2.084, "peak_rpm": 10.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794813840.0, "state": "APNEA", "score": 1.79, "threshold": 2.084, "peak_rpm": 10.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794813845.0, "state": "APNEA", "score": 1.515, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794813850.0, "state": "APNEA", "score": 1.515, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794813855.0, "state": "APNEA", "score": 1.444, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 2.7, return 0/2", "input_ok": true}
+{"time": 1794813860.0, "state": "APNEA", "score": 1.444, "threshold": 2.084, "peak_rpm": 8.0, "line": false, "reason": "line 7.0, return 1/2", "input_ok": true}
+{"time": 1794813865.0, "state": "BREATHING", "score": 1.757, "threshold": 2.084, "peak_rpm": 20.0, "line": false, "reason": "returned 2/2 at line >= 3", "input_ok": true}
+{"time": 1794813870.0, "state": "BREATHING", "score": 1.757, "threshold": 2.084, "peak_rpm": 20.0, "line": false, "reason": "line 12.6, median 11.6", "input_ok": true}
+{"time": 1794813875.0, "state": "BREATHING", "score": 6.799, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.3, median 11.4", "input_ok": true}
+{"time": 1794813880.0, "state": "BREATHING", "score": 6.799, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.8, median 11.4", "input_ok": true}
+{"time": 1794813885.0, "state": "BREATHING", "score": 15.16, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.7, median 11.6", "input_ok": true}
+{"time": 1794813890.0, "state": "BREATHING", "score": 15.16, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.0, median 11.8", "input_ok": true}
+{"time": 1794813895.0, "state": "BREATHING", "score": 21.517, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.1, median 11.7", "input_ok": true}
+{"time": 1794813900.0, "state": "BREATHING", "score": 21.517, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 7.6, median 11.7", "input_ok": true}
+{"time": 1794813905.0, "state": "BREATHING", "score": 19.838, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.7, median 11.7", "input_ok": true}
+{"time": 1794813910.0, "state": "BREATHING", "score": 19.838, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.2, median 11.7", "input_ok": true}
+{"time": 1794813915.0, "state": "BREATHING", "score": 16.059, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 4.7, median 11.7", "input_ok": true}
+{"time": 1794813920.0, "state": "BREATHING", "score": 16.059, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 2.1, median 11.7", "input_ok": true}
+{"time": 1794813925.0, "state": "BREATHING", "score": 12.576, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.4, median 11.7", "input_ok": true}
+{"time": 1794813930.0, "state": "APNEA", "score": 12.576, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "2 of 2 steps below 2 after line median 11.7", "input_ok": true}
+{"time": 1794813935.0, "state": "APNEA", "score": 7.343, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794813940.0, "state": "APNEA", "score": 7.343, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794813945.0, "state": "APNEA", "score": 2.627, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794813950.0, "state": "APNEA", "score": 2.627, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794813955.0, "state": "APNEA", "score": 1.432, "threshold": 2.084, "peak_rpm": 15.0, "line": false, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794813960.0, "state": "APNEA", "score": 1.432, "threshold": 2.084, "peak_rpm": 15.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794813965.0, "state": "APNEA", "score": 1.473, "threshold": 2.084, "peak_rpm": 15.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794813970.0, "state": "APNEA", "score": 1.473, "threshold": 2.084, "peak_rpm": 15.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794813975.0, "state": "APNEA", "score": 1.558, "threshold": 2.084, "peak_rpm": 21.0, "line": false, "reason": "line 2.1, return 0/2", "input_ok": true}
+{"time": 1794813980.0, "state": "APNEA", "score": 1.558, "threshold": 2.084, "peak_rpm": 21.0, "line": false, "reason": "line 4.2, return 1/2", "input_ok": true}
+{"time": 1794813985.0, "state": "BREATHING", "score": 1.67, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "returned 2/2 at line >= 3", "input_ok": true}
+{"time": 1794813990.0, "state": "BREATHING", "score": 1.67, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 11.2, median 10.7", "input_ok": true}
+{"time": 1794813995.0, "state": "BREATHING", "score": 4.099, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.1, median 9.4", "input_ok": true}
+{"time": 1794814000.0, "state": "BREATHING", "score": 4.099, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.7, median 9.4", "input_ok": true}
+{"time": 1794814005.0, "state": "BREATHING", "score": 11.13, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.2, median 9.4", "input_ok": true}
+{"time": 1794814010.0, "state": "BREATHING", "score": 11.13, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.6, median 9.4", "input_ok": true}
+{"time": 1794814015.0, "state": "BREATHING", "score": 20.011, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.5, median 9.4", "input_ok": true}
+{"time": 1794814020.0, "state": "BREATHING", "score": 20.011, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.8, median 9.4", "input_ok": true}
+{"time": 1794814025.0, "state": "BREATHING", "score": 24.129, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.0, median 9.4", "input_ok": true}
+{"time": 1794814030.0, "state": "BREATHING", "score": 24.129, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 10.7, median 9.4", "input_ok": true}
+{"time": 1794814035.0, "state": "BREATHING", "score": 25.942, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 5.1, median 10.5", "input_ok": true}
+{"time": 1794814040.0, "state": "BREATHING", "score": 25.942, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 2.1, median 10.9", "input_ok": true}
+{"time": 1794814045.0, "state": "BREATHING", "score": 20.413, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.2, median 10.9", "input_ok": true}
+{"time": 1794814050.0, "state": "APNEA", "score": 20.413, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "2 of 2 steps below 2 after line median 10.9", "input_ok": true}
+{"time": 1794814055.0, "state": "APNEA", "score": 8.502, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794814060.0, "state": "APNEA", "score": 8.502, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794814065.0, "state": "APNEA", "score": 2.481, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794814070.0, "state": "APNEA", "score": 2.481, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794814075.0, "state": "APNEA", "score": 1.643, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794814080.0, "state": "APNEA", "score": 1.643, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794814085.0, "state": "APNEA", "score": 1.742, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794814090.0, "state": "APNEA", "score": 1.742, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794814095.0, "state": "APNEA", "score": 1.702, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 1.6, return 0/2", "input_ok": true}
+{"time": 1794814100.0, "state": "APNEA", "score": 1.702, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 4.0, return 1/2", "input_ok": true}
+{"time": 1794814105.0, "state": "BREATHING", "score": 1.525, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "returned 2/2 at line >= 3", "input_ok": true}
+{"time": 1794814110.0, "state": "BREATHING", "score": 1.525, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 10.0, median 10.2", "input_ok": true}
+{"time": 1794814115.0, "state": "BREATHING", "score": 4.156, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.3, median 9.4", "input_ok": true}
+{"time": 1794814120.0, "state": "BREATHING", "score": 4.156, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.7, median 9.4", "input_ok": true}
+{"time": 1794814125.0, "state": "BREATHING", "score": 10.045, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.2, median 9.3", "input_ok": true}
+{"time": 1794814130.0, "state": "BREATHING", "score": 10.045, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.9, median 9.5", "input_ok": true}
+{"time": 1794814135.0, "state": "BREATHING", "score": 17.385, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.1, median 9.7", "input_ok": true}
+{"time": 1794814140.0, "state": "BREATHING", "score": 17.385, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.8, median 9.8", "input_ok": true}
+{"time": 1794814145.0, "state": "BREATHING", "score": 21.766, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.4, median 10.3", "input_ok": true}
+{"time": 1794814150.0, "state": "BREATHING", "score": 21.766, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.9, median 10.3", "input_ok": true}
+{"time": 1794814155.0, "state": "BREATHING", "score": 19.777, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 6.2, median 10.3", "input_ok": true}
+{"time": 1794814160.0, "state": "BREATHING", "score": 19.777, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 3.1, median 10.3", "input_ok": true}
+{"time": 1794814165.0, "state": "BREATHING", "score": 14.248, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.6, median 10.3", "input_ok": true}
+{"time": 1794814170.0, "state": "APNEA", "score": 14.248, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "2 of 2 steps below 2 after line median 10.3", "input_ok": true}
+{"time": 1794814175.0, "state": "APNEA", "score": 7.668, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794814180.0, "state": "APNEA", "score": 7.668, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794814185.0, "state": "APNEA", "score": 3.271, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794814190.0, "state": "APNEA", "score": 3.271, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794814195.0, "state": "APNEA", "score": 1.379, "threshold": 2.084, "peak_rpm": 23.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794814200.0, "state": "APNEA", "score": 1.379, "threshold": 2.084, "peak_rpm": 23.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794814205.0, "state": "APNEA", "score": 1.451, "threshold": 2.084, "peak_rpm": 10.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794814210.0, "state": "APNEA", "score": 1.451, "threshold": 2.084, "peak_rpm": 10.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794814215.0, "state": "APNEA", "score": 1.26, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.7, return 0/2", "input_ok": true}
+{"time": 1794814220.0, "state": "APNEA", "score": 1.26, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 3.8, return 1/2", "input_ok": true}
+{"time": 1794814225.0, "state": "BREATHING", "score": 1.407, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "returned 2/2 at line >= 3", "input_ok": true}
+{"time": 1794814230.0, "state": "BREATHING", "score": 1.407, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 10.7, median 9.9", "input_ok": true}
+{"time": 1794814235.0, "state": "BREATHING", "score": 4.093, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.0, median 9.8", "input_ok": true}
+{"time": 1794814240.0, "state": "BREATHING", "score": 4.093, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.4, median 9.8", "input_ok": true}
+{"time": 1794814245.0, "state": "BREATHING", "score": 10.587, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.0, median 9.5", "input_ok": true}
+{"time": 1794814250.0, "state": "BREATHING", "score": 10.587, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 9.3, median 9.4", "input_ok": true}
+{"time": 1794814255.0, "state": "BREATHING", "score": 16.559, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.7, median 9.2", "input_ok": true}
+{"time": 1794814260.0, "state": "BREATHING", "score": 16.559, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.3, median 9.2", "input_ok": true}
+{"time": 1794814265.0, "state": "BREATHING", "score": 17.512, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.6, median 9.0", "input_ok": true}
+{"time": 1794814270.0, "state": "BREATHING", "score": 17.512, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.7, median 8.9", "input_ok": true}
+{"time": 1794814275.0, "state": "BREATHING", "score": 17.966, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 8.4, median 9.0", "input_ok": true}
+{"time": 1794814280.0, "state": "BREATHING", "score": 17.966, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 3.0, median 9.2", "input_ok": true}
+{"time": 1794814285.0, "state": "BREATHING", "score": 17.171, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.6, median 9.2", "input_ok": true}
+{"time": 1794814290.0, "state": "APNEA", "score": 17.171, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "2 of 2 steps below 2 after line median 9.2", "input_ok": true}
+{"time": 1794814295.0, "state": "APNEA", "score": 9.822, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.5, return 0/2", "input_ok": true}
+{"time": 1794814300.0, "state": "APNEA", "score": 9.822, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794814305.0, "state": "APNEA", "score": 3.206, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794814310.0, "state": "APNEA", "score": 3.206, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.4, return 0/2", "input_ok": true}
+{"time": 1794814315.0, "state": "APNEA", "score": 1.461, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794814320.0, "state": "APNEA", "score": 1.461, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.3, return 0/2", "input_ok": true}
+{"time": 1794814325.0, "state": "APNEA", "score": 1.366, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794814330.0, "state": "APNEA", "score": 1.366, "threshold": 2.084, "peak_rpm": 7.0, "line": false, "reason": "line 1.0, return 0/2", "input_ok": true}
+{"time": 1794814335.0, "state": "APNEA", "score": 1.3, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794814340.0, "state": "APNEA", "score": 1.3, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 2.5, return 0/2", "input_ok": true}
+{"time": 1794814345.0, "state": "APNEA", "score": 1.349, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "line 6.4, return 1/2", "input_ok": true}
+{"time": 1794814350.0, "state": "BREATHING", "score": 1.349, "threshold": 2.084, "peak_rpm": 6.0, "line": false, "reason": "returned 2/2 at line >= 3", "input_ok": true}
+{"time": 1794814355.0, "state": "BREATHING", "score": 2.733, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 12.5, median 9.0", "input_ok": true}
+{"time": 1794814360.0, "state": "BREATHING", "score": 2.733, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 13.1, median 8.9", "input_ok": true}
+{"time": 1794814365.0, "state": "BREATHING", "score": 8.715, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 14.6, median 8.9", "input_ok": true}
+{"time": 1794814370.0, "state": "BREATHING", "score": 8.715, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 17.2, median 8.9", "input_ok": true}
+{"time": 1794814375.0, "state": "BREATHING", "score": 18.853, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 15.6, median 8.9", "input_ok": true}
+{"time": 1794814380.0, "state": "BREATHING", "score": 18.853, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 13.6, median 8.9", "input_ok": true}
+{"time": 1794814385.0, "state": "BREATHING", "score": 26.963, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 12.8, median 8.9", "input_ok": true}
+{"time": 1794814390.0, "state": "BREATHING", "score": 26.963, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 11.5, median 8.9", "input_ok": true}
+{"time": 1794814395.0, "state": "BREATHING", "score": 28.099, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 5.6, median 9.0", "input_ok": true}
+{"time": 1794814400.0, "state": "BREATHING", "score": 28.099, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 2.4, median 9.2", "input_ok": true}
+{"time": 1794814405.0, "state": "BREATHING", "score": 20.278, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.3, median 9.2", "input_ok": true}
+{"time": 1794814410.0, "state": "APNEA", "score": 20.278, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "2 of 2 steps below 2 after line median 9.2", "input_ok": true}
+{"time": 1794814415.0, "state": "APNEA", "score": 8.955, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.1, return 0/2", "input_ok": true}
+{"time": 1794814420.0, "state": "APNEA", "score": 8.955, "threshold": 2.084, "peak_rpm": 20.0, "line": true, "reason": "line 1.2, return 0/2", "input_ok": true}
+{"time": 1794814425.0, "state": "APNEA", "score": 2.922, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 1.9, return 0/2", "input_ok": true}
+{"time": 1794814430.0, "state": "APNEA", "score": 2.922, "threshold": 2.084, "peak_rpm": 19.0, "line": true, "reason": "line 5.1, return 1/2", "input_ok": true}
+{"time": 1794814435.0, "state": "BREATHING", "score": 1.505, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "returned 2/2 at line >= 3", "input_ok": true}
+{"time": 1794814440.0, "state": "BREATHING", "score": 1.505, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "line 9.2, median 9.2", "input_ok": true}
+{"time": 1794814445.0, "state": "BREATHING", "score": 4.487, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.6, median 9.0", "input_ok": true}
+{"time": 1794814450.0, "state": "BREATHING", "score": 4.487, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.2, median 9.1", "input_ok": true}
+{"time": 1794814455.0, "state": "BREATHING", "score": 12.639, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.1, median 9.3", "input_ok": true}
+{"time": 1794814460.0, "state": "BREATHING", "score": 12.639, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.8, median 9.5", "input_ok": true}
+{"time": 1794814465.0, "state": "BREATHING", "score": 21.781, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.9, median 9.9", "input_ok": true}
+{"time": 1794814470.0, "state": "BREATHING", "score": 21.781, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.6, median 10.8", "input_ok": true}
+{"time": 1794814475.0, "state": "BREATHING", "score": 27.277, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 14.7, median 11.5", "input_ok": true}
+{"time": 1794814480.0, "state": "BREATHING", "score": 27.277, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.7, median 11.6", "input_ok": true}
+{"time": 1794814485.0, "state": "BREATHING", "score": 27.289, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.2, median 11.6", "input_ok": true}
+{"time": 1794814490.0, "state": "BREATHING", "score": 27.289, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.0, median 11.7", "input_ok": true}
+{"time": 1794814495.0, "state": "BREATHING", "score": 25.722, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.1, median 11.7", "input_ok": true}
+{"time": 1794814500.0, "state": "BREATHING", "score": 25.722, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.8, median 11.7", "input_ok": true}
+{"time": 1794814505.0, "state": "BREATHING", "score": 25.055, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.4, median 11.7", "input_ok": true}
+{"time": 1794814510.0, "state": "BREATHING", "score": 25.055, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.1, median 11.6", "input_ok": true}
+{"time": 1794814515.0, "state": "BREATHING", "score": 24.928, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.2, median 11.4", "input_ok": true}
+{"time": 1794814520.0, "state": "BREATHING", "score": 24.928, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 8.5, median 11.4", "input_ok": true}
+{"time": 1794814525.0, "state": "BREATHING", "score": 27.005, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 5.5, median 11.4", "input_ok": true}
+{"time": 1794814530.0, "state": "BREATHING", "score": 27.005, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 3.9, median 11.1", "input_ok": true}
+{"time": 1794814535.0, "state": "BREATHING", "score": 22.221, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 4.8, median 10.5", "input_ok": true}
+{"time": 1794814540.0, "state": "BREATHING", "score": 22.221, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 8.0, median 10.1", "input_ok": true}
+{"time": 1794814545.0, "state": "BREATHING", "score": 14.679, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.0, median 9.8", "input_ok": true}
+{"time": 1794814550.0, "state": "BREATHING", "score": 14.679, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.4, median 9.8", "input_ok": true}
+{"time": 1794814555.0, "state": "BREATHING", "score": 12.339, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.9, median 10.1", "input_ok": true}
+{"time": 1794814560.0, "state": "BREATHING", "score": 12.339, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.4, median 10.5", "input_ok": true}
+{"time": 1794814565.0, "state": "BREATHING", "score": 18.386, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.2, median 10.9", "input_ok": true}
+{"time": 1794814570.0, "state": "BREATHING", "score": 18.386, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 7.9, median 10.9", "input_ok": true}
+{"time": 1794814575.0, "state": "BREATHING", "score": 23.45, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.4, median 10.9", "input_ok": true}
+{"time": 1794814580.0, "state": "BREATHING", "score": 23.45, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.2, median 10.9", "input_ok": true}
+{"time": 1794814585.0, "state": "BREATHING", "score": 22.082, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.0, median 10.6", "input_ok": true}
+{"time": 1794814590.0, "state": "BREATHING", "score": 22.082, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.5, median 10.3", "input_ok": true}
+{"time": 1794814595.0, "state": "BREATHING", "score": 22.225, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.4, median 9.8", "input_ok": true}
+{"time": 1794814600.0, "state": "BREATHING", "score": 22.225, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.4, median 9.5", "input_ok": true}
+{"time": 1794814605.0, "state": "BREATHING", "score": 25.292, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.4, median 9.5", "input_ok": true}
+{"time": 1794814610.0, "state": "BREATHING", "score": 25.292, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.2, median 9.5", "input_ok": true}
+{"time": 1794814615.0, "state": "BREATHING", "score": 28.984, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.1, median 9.8", "input_ok": true}
+{"time": 1794814620.0, "state": "BREATHING", "score": 28.984, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.6, median 10.3", "input_ok": true}
+{"time": 1794814625.0, "state": "BREATHING", "score": 29.952, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.5, median 10.6", "input_ok": true}
+{"time": 1794814630.0, "state": "BREATHING", "score": 29.952, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.0, median 10.7", "input_ok": true}
+{"time": 1794814635.0, "state": "BREATHING", "score": 31.087, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.3, median 10.7", "input_ok": true}
+{"time": 1794814640.0, "state": "BREATHING", "score": 31.087, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.6, median 10.7", "input_ok": true}
+{"time": 1794814645.0, "state": "BREATHING", "score": 29.728, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.3, median 10.0", "input_ok": true}
+{"time": 1794814650.0, "state": "BREATHING", "score": 29.728, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.9, median 10.5", "input_ok": true}
+{"time": 1794814655.0, "state": "BREATHING", "score": 26.589, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.3, median 10.5", "input_ok": true}
+{"time": 1794814660.0, "state": "BREATHING", "score": 26.589, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.2, median 10.8", "input_ok": true}
+{"time": 1794814665.0, "state": "BREATHING", "score": 25.159, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.8, median 10.8", "input_ok": true}
+{"time": 1794814670.0, "state": "BREATHING", "score": 25.159, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.1, median 10.8", "input_ok": true}
+{"time": 1794814675.0, "state": "BREATHING", "score": 27.445, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.9, median 10.7", "input_ok": true}
+{"time": 1794814680.0, "state": "BREATHING", "score": 27.445, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.8, median 10.7", "input_ok": true}
+{"time": 1794814685.0, "state": "BREATHING", "score": 28.915, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.5, median 10.7", "input_ok": true}
+{"time": 1794814690.0, "state": "BREATHING", "score": 28.915, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.3, median 10.9", "input_ok": true}
+{"time": 1794814695.0, "state": "BREATHING", "score": 30.831, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.4, median 11.0", "input_ok": true}
+{"time": 1794814700.0, "state": "BREATHING", "score": 30.831, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.8, median 11.1", "input_ok": true}
+{"time": 1794814705.0, "state": "BREATHING", "score": 30.616, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 15.2, median 11.3", "input_ok": true}
+{"time": 1794814710.0, "state": "BREATHING", "score": 30.616, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.7, median 11.5", "input_ok": true}
+{"time": 1794814715.0, "state": "BREATHING", "score": 29.867, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 14.8, median 11.8", "input_ok": true}
+{"time": 1794814720.0, "state": "BREATHING", "score": 29.867, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.9, median 12.1", "input_ok": true}
+{"time": 1794814725.0, "state": "BREATHING", "score": 28.281, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.3, median 12.2", "input_ok": true}
+{"time": 1794814730.0, "state": "BREATHING", "score": 28.281, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 15.9, median 12.2", "input_ok": true}
+{"time": 1794814735.0, "state": "BREATHING", "score": 26.886, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 15.6, median 12.2", "input_ok": true}
+{"time": 1794814740.0, "state": "BREATHING", "score": 26.886, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.6, median 12.4", "input_ok": true}
+{"time": 1794814745.0, "state": "BREATHING", "score": 24.18, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.1, median 12.7", "input_ok": true}
+{"time": 1794814750.0, "state": "BREATHING", "score": 24.18, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.5, median 12.4", "input_ok": true}
+{"time": 1794814755.0, "state": "BREATHING", "score": 26.115, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.6, median 12.2", "input_ok": true}
+{"time": 1794814760.0, "state": "BREATHING", "score": 26.115, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.1, median 12.2", "input_ok": true}
+{"time": 1794814765.0, "state": "BREATHING", "score": 25.457, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.4, median 12.2", "input_ok": true}
+{"time": 1794814770.0, "state": "BREATHING", "score": 25.457, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.9, median 12.2", "input_ok": true}
+{"time": 1794814775.0, "state": "BREATHING", "score": 24.797, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.6, median 12.2", "input_ok": true}
+{"time": 1794814780.0, "state": "BREATHING", "score": 24.797, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.9, median 12.2", "input_ok": true}
+{"time": 1794814785.0, "state": "BREATHING", "score": 24.565, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.8, median 12.2", "input_ok": true}
+{"time": 1794814790.0, "state": "BREATHING", "score": 24.565, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 15.6, median 12.2", "input_ok": true}
+{"time": 1794814795.0, "state": "BREATHING", "score": 24.536, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 15.7, median 12.4", "input_ok": true}
+{"time": 1794814800.0, "state": "BREATHING", "score": 24.536, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 14.6, median 12.6", "input_ok": true}
+{"time": 1794814805.0, "state": "BREATHING", "score": 25.379, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.3, median 12.6", "input_ok": true}
+{"time": 1794814810.0, "state": "BREATHING", "score": 25.379, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.2, median 12.6", "input_ok": true}
+{"time": 1794814815.0, "state": "BREATHING", "score": 28.157, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 14.5, median 12.6", "input_ok": true}
+{"time": 1794814820.0, "state": "BREATHING", "score": 28.157, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 16.6, median 13.0", "input_ok": true}
+{"time": 1794814825.0, "state": "BREATHING", "score": 30.17, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 15.1, median 13.2", "input_ok": true}
+{"time": 1794814830.0, "state": "BREATHING", "score": 30.17, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.1, median 13.2", "input_ok": true}
+{"time": 1794814835.0, "state": "BREATHING", "score": 32.817, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.1, median 13.2", "input_ok": true}
+{"time": 1794814840.0, "state": "BREATHING", "score": 32.817, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.6, median 13.1", "input_ok": true}
+{"time": 1794814845.0, "state": "BREATHING", "score": 33.441, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.2, median 12.9", "input_ok": true}
+{"time": 1794814850.0, "state": "BREATHING", "score": 33.441, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.9, median 12.6", "input_ok": true}
+{"time": 1794814855.0, "state": "BREATHING", "score": 30.554, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 7.9, median 12.2", "input_ok": true}
+{"time": 1794814860.0, "state": "BREATHING", "score": 30.554, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.0, median 11.8", "input_ok": true}
+{"time": 1794814865.0, "state": "BREATHING", "score": 27.075, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.6, median 11.6", "input_ok": true}
+{"time": 1794814870.0, "state": "BREATHING", "score": 27.075, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.5, median 11.3", "input_ok": true}
+{"time": 1794814875.0, "state": "BREATHING", "score": 25.643, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.5, median 11.6", "input_ok": true}
+{"time": 1794814880.0, "state": "BREATHING", "score": 25.643, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.4, median 11.6", "input_ok": true}
+{"time": 1794814885.0, "state": "BREATHING", "score": 23.391, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.3, median 11.6", "input_ok": true}
+{"time": 1794814890.0, "state": "BREATHING", "score": 23.391, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.3, median 11.6", "input_ok": true}
+{"time": 1794814895.0, "state": "BREATHING", "score": 25.541, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.9, median 11.6", "input_ok": true}
+{"time": 1794814900.0, "state": "BREATHING", "score": 25.541, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 8.4, median 11.6", "input_ok": true}
+{"time": 1794814905.0, "state": "BREATHING", "score": 27.363, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.0, median 11.6", "input_ok": true}
+{"time": 1794814910.0, "state": "BREATHING", "score": 27.363, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.2, median 11.6", "input_ok": true}
+{"time": 1794814915.0, "state": "BREATHING", "score": 26.727, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.5, median 11.5", "input_ok": true}
+{"time": 1794814920.0, "state": "BREATHING", "score": 26.727, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.5, median 11.4", "input_ok": true}
+{"time": 1794814925.0, "state": "BREATHING", "score": 26.433, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.7, median 11.4", "input_ok": true}
+{"time": 1794814930.0, "state": "BREATHING", "score": 26.433, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.4, median 11.4", "input_ok": true}
+{"time": 1794814935.0, "state": "BREATHING", "score": 27.349, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.9, median 11.4", "input_ok": true}
+{"time": 1794814940.0, "state": "BREATHING", "score": 27.349, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.0, median 11.4", "input_ok": true}
+{"time": 1794814945.0, "state": "BREATHING", "score": 29.679, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.9, median 11.4", "input_ok": true}
+{"time": 1794814950.0, "state": "BREATHING", "score": 29.679, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.4, median 11.3", "input_ok": true}
+{"time": 1794814955.0, "state": "BREATHING", "score": 29.723, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.2, median 11.2", "input_ok": true}
+{"time": 1794814960.0, "state": "BREATHING", "score": 29.723, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 8.3, median 11.2", "input_ok": true}
+{"time": 1794814965.0, "state": "BREATHING", "score": 27.17, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.5, median 11.2", "input_ok": true}
+{"time": 1794814970.0, "state": "BREATHING", "score": 27.17, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.1, median 11.1", "input_ok": true}
+{"time": 1794814975.0, "state": "BREATHING", "score": 25.871, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.8, median 11.1", "input_ok": true}
+{"time": 1794814980.0, "state": "BREATHING", "score": 25.871, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.8, median 11.1", "input_ok": true}
+{"time": 1794814985.0, "state": "BREATHING", "score": 23.456, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.7, median 11.2", "input_ok": true}
+{"time": 1794814990.0, "state": "BREATHING", "score": 23.456, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.1, median 11.3", "input_ok": true}
+{"time": 1794814995.0, "state": "BREATHING", "score": 23.293, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.0, median 11.2", "input_ok": true}
+{"time": 1794815000.0, "state": "BREATHING", "score": 23.293, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.2, median 11.1", "input_ok": true}
+{"time": 1794815005.0, "state": "BREATHING", "score": 23.477, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.8, median 11.1", "input_ok": true}
+{"time": 1794815010.0, "state": "BREATHING", "score": 23.477, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.5, median 11.1", "input_ok": true}
+{"time": 1794815015.0, "state": "BREATHING", "score": 23.836, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.2, median 11.0", "input_ok": true}
+{"time": 1794815020.0, "state": "BREATHING", "score": 23.836, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 16.9, median 11.0", "input_ok": true}
+{"time": 1794815025.0, "state": "BREATHING", "score": 24.905, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 18.2, median 11.0", "input_ok": true}
+{"time": 1794815030.0, "state": "BREATHING", "score": 24.905, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 17.8, median 11.1", "input_ok": true}
+{"time": 1794815035.0, "state": "BREATHING", "score": 25.487, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 14.5, median 11.2", "input_ok": true}
+{"time": 1794815040.0, "state": "BREATHING", "score": 25.487, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.1, median 11.5", "input_ok": true}
+{"time": 1794815045.0, "state": "BREATHING", "score": 29.303, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 8.5, median 11.5", "input_ok": true}
+{"time": 1794815050.0, "state": "BREATHING", "score": 29.303, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 7.8, median 11.2", "input_ok": true}
+{"time": 1794815055.0, "state": "BREATHING", "score": 21.186, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 7.6, median 11.1", "input_ok": true}
+{"time": 1794815060.0, "state": "BREATHING", "score": 21.186, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 8.1, median 11.0", "input_ok": true}
+{"time": 1794815065.0, "state": "BREATHING", "score": 19.081, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.0, median 11.0", "input_ok": true}
+{"time": 1794815070.0, "state": "BREATHING", "score": 19.081, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.2, median 10.7", "input_ok": true}
+{"time": 1794815075.0, "state": "BREATHING", "score": 19.785, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.2, median 10.8", "input_ok": true}
+{"time": 1794815080.0, "state": "BREATHING", "score": 19.785, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.3, median 10.8", "input_ok": true}
+{"time": 1794815085.0, "state": "BREATHING", "score": 25.921, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.1, median 10.8", "input_ok": true}
+{"time": 1794815090.0, "state": "BREATHING", "score": 25.921, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.6, median 11.0", "input_ok": true}
+{"time": 1794815095.0, "state": "BREATHING", "score": 30.11, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.7, median 11.1", "input_ok": true}
+{"time": 1794815100.0, "state": "BREATHING", "score": 30.11, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.5, median 11.3", "input_ok": true}
+{"time": 1794815105.0, "state": "BREATHING", "score": 31.045, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.8, median 11.3", "input_ok": true}
+{"time": 1794815110.0, "state": "BREATHING", "score": 31.045, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.5, median 11.3", "input_ok": true}
+{"time": 1794815115.0, "state": "BREATHING", "score": 29.337, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.0, median 11.7", "input_ok": true}
+{"time": 1794815120.0, "state": "BREATHING", "score": 29.337, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.7, median 11.7", "input_ok": true}
+{"time": 1794815125.0, "state": "BREATHING", "score": 28.663, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.1, median 11.9", "input_ok": true}
+{"time": 1794815130.0, "state": "BREATHING", "score": 28.663, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.9, median 12.0", "input_ok": true}
+{"time": 1794815135.0, "state": "BREATHING", "score": 28.91, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.4, median 12.1", "input_ok": true}
+{"time": 1794815140.0, "state": "BREATHING", "score": 28.91, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 14.0, median 12.1", "input_ok": true}
+{"time": 1794815145.0, "state": "BREATHING", "score": 29.609, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 16.2, median 12.0", "input_ok": true}
+{"time": 1794815150.0, "state": "BREATHING", "score": 29.609, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 14.9, median 12.0", "input_ok": true}
+{"time": 1794815155.0, "state": "BREATHING", "score": 33.065, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.0, median 12.0", "input_ok": true}
+{"time": 1794815160.0, "state": "BREATHING", "score": 33.065, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.4, median 12.0", "input_ok": true}
+{"time": 1794815165.0, "state": "BREATHING", "score": 35.146, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.3, median 12.0", "input_ok": true}
+{"time": 1794815170.0, "state": "BREATHING", "score": 35.146, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.9, median 12.1", "input_ok": true}
+{"time": 1794815175.0, "state": "BREATHING", "score": 33.975, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.0, median 12.1", "input_ok": true}
+{"time": 1794815180.0, "state": "BREATHING", "score": 33.975, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.5, median 12.1", "input_ok": true}
+{"time": 1794815185.0, "state": "BREATHING", "score": 28.916, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.2, median 12.1", "input_ok": true}
+{"time": 1794815190.0, "state": "BREATHING", "score": 28.916, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 8.7, median 12.2", "input_ok": true}
+{"time": 1794815195.0, "state": "BREATHING", "score": 25.682, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.1, median 12.2", "input_ok": true}
+{"time": 1794815200.0, "state": "BREATHING", "score": 25.682, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.4, median 12.1", "input_ok": true}
+{"time": 1794815205.0, "state": "BREATHING", "score": 25.325, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.3, median 12.1", "input_ok": true}
+{"time": 1794815210.0, "state": "BREATHING", "score": 25.325, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.9, median 12.0", "input_ok": true}
+{"time": 1794815215.0, "state": "BREATHING", "score": 28.051, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.2, median 12.0", "input_ok": true}
+{"time": 1794815220.0, "state": "BREATHING", "score": 28.051, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.4, median 12.2", "input_ok": true}
+{"time": 1794815225.0, "state": "BREATHING", "score": 30.799, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.5, median 12.1", "input_ok": true}
+{"time": 1794815230.0, "state": "BREATHING", "score": 30.799, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.7, median 12.1", "input_ok": true}
+{"time": 1794815235.0, "state": "BREATHING", "score": 32.601, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.8, median 12.3", "input_ok": true}
+{"time": 1794815240.0, "state": "BREATHING", "score": 32.601, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.6, median 12.3", "input_ok": true}
+{"time": 1794815245.0, "state": "BREATHING", "score": 31.255, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 8.0, median 12.3", "input_ok": true}
+{"time": 1794815250.0, "state": "BREATHING", "score": 31.255, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 7.1, median 12.1", "input_ok": true}
+{"time": 1794815255.0, "state": "BREATHING", "score": 25.444, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.8, median 12.1", "input_ok": true}
+{"time": 1794815260.0, "state": "BREATHING", "score": 25.444, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.6, median 12.1", "input_ok": true}
+{"time": 1794815265.0, "state": "BREATHING", "score": 23.008, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 9.7, median 12.1", "input_ok": true}
+{"time": 1794815270.0, "state": "BREATHING", "score": 23.008, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.8, median 11.8", "input_ok": true}
+{"time": 1794815275.0, "state": "BREATHING", "score": 22.63, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.2, median 11.2", "input_ok": true}
+{"time": 1794815280.0, "state": "BREATHING", "score": 22.63, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.1, median 10.8", "input_ok": true}
+{"time": 1794815285.0, "state": "BREATHING", "score": 24.202, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.7, median 10.8", "input_ok": true}
+{"time": 1794815290.0, "state": "BREATHING", "score": 24.202, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.5, median 10.8", "input_ok": true}
+{"time": 1794815295.0, "state": "BREATHING", "score": 25.022, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 12.1, median 10.8", "input_ok": true}
+{"time": 1794815300.0, "state": "BREATHING", "score": 25.022, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.0, median 10.8", "input_ok": true}
+{"time": 1794815305.0, "state": "BREATHING", "score": 29.12, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 14.5, median 10.8", "input_ok": true}
+{"time": 1794815310.0, "state": "BREATHING", "score": 29.12, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 15.2, median 10.8", "input_ok": true}
+{"time": 1794815315.0, "state": "BREATHING", "score": 32.796, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 14.1, median 11.0", "input_ok": true}
+{"time": 1794815320.0, "state": "BREATHING", "score": 32.796, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.8, median 11.4", "input_ok": true}
+{"time": 1794815325.0, "state": "BREATHING", "score": 34.515, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 8.7, median 11.9", "input_ok": true}
+{"time": 1794815330.0, "state": "BREATHING", "score": 34.515, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 8.5, median 11.9", "input_ok": true}
+{"time": 1794815335.0, "state": "BREATHING", "score": 30.365, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 11.5, median 11.4", "input_ok": true}
+{"time": 1794815340.0, "state": "BREATHING", "score": 30.365, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 13.2, median 11.0", "input_ok": true}
+{"time": 1794815345.0, "state": "BREATHING", "score": 25.899, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 10.5, median 11.0", "input_ok": true}
+{"time": 1794815350.0, "state": "BREATHING", "score": 25.899, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "line 3.5, median 11.0", "input_ok": true}
+{"time": 1794815355.0, "state": "BREATHING", "score": 18.519, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "motion 4.36 > 2.57", "input_ok": true}
+{"time": 1794815360.0, "state": "BREATHING", "score": 18.519, "threshold": 2.084, "peak_rpm": 15.0, "line": true, "reason": "motion 8.02 > 2.57", "input_ok": true}
+{"time": 1794815365.0, "state": "BREATHING", "score": 2.574, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "motion 10.65 > 2.57", "input_ok": true}
+{"time": 1794815370.0, "state": "BREATHING", "score": 2.574, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "motion 10.33 > 2.57", "input_ok": true}
+{"time": 1794815375.0, "state": "BREATHING", "score": 2.927, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "motion 7.66 > 2.57", "input_ok": true}
+{"time": 1794815380.0, "state": "BREATHING", "score": 2.927, "threshold": 2.084, "peak_rpm": 5.0, "line": false, "reason": "motion 8.04 > 2.57", "input_ok": true}
+{"time": 1794815385.0, "state": "BREATHING", "score": 4.605, "threshold": 2.084, "peak_rpm": 16.0, "line": false, "reason": "motion 10.57 > 2.57", "input_ok": true}
+{"time": 1794815390.0, "state": "BREATHING", "score": 4.605, "threshold": 2.084, "peak_rpm": 16.0, "line": false, "reason": "motion 10.33 > 2.57", "input_ok": true}
+{"time": 1794815395.0, "state": "BREATHING", "score": 6.63, "threshold": 2.084, "peak_rpm": 16.0, "line": false, "reason": "motion 7.29 > 2.57", "input_ok": true}
