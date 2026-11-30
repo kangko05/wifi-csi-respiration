@@ -1,4 +1,4 @@
-"""사용자의 ARI2 녹화를 읽고 5초마다 링크별 호흡 상태와 결합 판정을 출력한다."""
+"""장비에서 ARI2 패킷을 직접 수신해 5초마다 링크별 호흡 상태와 결합 판정을 출력한다."""
 
 import argparse
 import datetime as dt
@@ -108,9 +108,24 @@ def windows(sources, *, follow=False):
 
 def run(sources, on_tick=None, *, follow=False, meeting_model=None):
     """공통 5초 경계에서 각 링크를 판정하고 합친다."""
+    return decide_windows(sources, windows(sources, follow=follow), on_tick, meeting_model)
+
+
+def device_windows(names, blocks):
+    links = {name: Link(name) for name in names}
+    pickers = {name: stream._Picker(name) for name in names}
+    for edge_ns, block in blocks:
+        for name, link in links.items():
+            if block:
+                for batch in pickers[name].batches(block):
+                    link.take(batch)
+        yield edge_ns / 1e9, {name: link.update(edge_ns) for name, link in links.items()}
+
+
+def decide_windows(sources, updates, on_tick, meeting_model):
     if meeting_model is not None:
         import meeting_judge
-        system = meeting_judge.System(meeting_judge.Model.load(meeting_model), sources.keys())
+        system = meeting_judge.System(meeting_judge.Model.load(meeting_model), sources)
     else:
         judges = {}
         for name in sources:
@@ -118,7 +133,7 @@ def run(sources, on_tick=None, *, follow=False, meeting_model=None):
             judges[name] = judge2.Judge(model, model.config(switch=False, update_s=UPDATE_S, window_s=WINDOW_S))
         fuser = judge2.Fuser(WINDOW_S)
 
-    for time_s, available in windows(sources, follow=follow):
+    for time_s, available in updates:
         began = time.perf_counter()
         if meeting_model is not None:
             inputs = {name: features.meeting(window) for name, window in available.items()}
@@ -137,7 +152,11 @@ def run(sources, on_tick=None, *, follow=False, meeting_model=None):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("session_dir")
+    p.add_argument("session_dir", nargs="?", help="기존 녹화를 재생할 때만 지정")
+    p.add_argument("--serial", metavar="PORT", help="ARI2 보드의 USB 포트")
+    p.add_argument("--baud", type=int, default=921600)
+    p.add_argument("--bind", default="0.0.0.0", help="UDP 수신 인터페이스 주소")
+    p.add_argument("--port", type=int, default=3334, help="UDP 수신 포트")
     p.add_argument("--streams", nargs="+", default=["r1n2", "r2n2"])
     p.add_argument("--speed", type=float, default=None, help="재생 배속. 없으면 쉬지 않고 읽는다")
     p.add_argument("--follow", action="store_true", help="녹화 중인 폴더를 따라간다")
@@ -147,6 +166,11 @@ def main(argv=None):
                         help="회의실 모델 JSON 경로 (기본값: 동봉 모델)")
     models.add_argument("--link-models", action="store_true", help="링크별 모델 사용 (r1n2, r2n2)")
     a = p.parse_args(argv)
+
+    if a.session_dir and a.serial:
+        p.error("USB 장비 입력과 녹화 재생은 동시에 지정할 수 없습니다")
+    if not a.session_dir and (a.follow or a.speed is not None):
+        p.error("--follow와 --speed는 녹화 재생 옵션입니다")
 
     out = open(a.out, "w", encoding="utf-8") if a.out else None
     head = ["time_s", "state", "why", "rate_per_min", "score", "link"] + [f"{n}_{c}" for n in a.streams for c in ("state", "why", "rate", "score")] + ["proc_ms"]
@@ -171,7 +195,17 @@ def main(argv=None):
         proc.append(proc_ms)
 
     try:
-        run({n: stream.read(a.session_dir, n, a.speed, a.follow) for n in a.streams}, on_tick, follow=a.follow, meeting_model=None if a.link_models else a.meeting_model)
+        model = None if a.link_models else a.meeting_model
+        if a.session_dir:
+            sources = {n: stream.read(a.session_dir, n, a.speed, a.follow) for n in a.streams}
+            run(sources, on_tick, follow=a.follow, meeting_model=model)
+        else:
+            import device
+            from contextlib import closing
+
+            with device.receiver(a.bind, a.port, a.serial, a.baud) as receive:
+                with closing(device.blocks(receive, UPDATE_S)) as blocks:
+                    decide_windows(a.streams, device_windows(a.streams, blocks), on_tick, model)
     except KeyboardInterrupt:
         print("중단", file=sys.stderr)
     finally:
