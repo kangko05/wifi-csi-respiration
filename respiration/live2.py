@@ -14,10 +14,12 @@ import judge2
 import live
 import pipeline
 import stream
+from display import ApneaWait
 from window import Window
 
 KST = dt.timezone(dt.timedelta(hours=9))
 UPDATE_S, WINDOW_S = 5.0, 60.0
+APNEA_WAIT_S = 10.0  # 표시 전 기다림. 11월 회의실 4개 녹화에서 고른 값
 STALE_S = 10.0  # 링크에 이만큼 새 패킷이 없으면 그 링크의 창은 쓰지 않는다
 
 
@@ -172,6 +174,8 @@ def main(argv=None):
                         help="회의실 모델 JSON 경로 (기본값: 동봉 모델)")
     models.add_argument("--link-models", action="store_true", help="링크별 모델 사용 (r1n2, r2n2)")
     p.add_argument("--fix", default=meeting_judge_fixes(), help="켤 판정 고침의 쉼표 목록. 빈 문자열이면 고치기 전 판정")
+    p.add_argument("--apnea-wait", type=float, default=APNEA_WAIT_S, metavar="SECONDS",
+                   help="판정기의 무호흡이 이만큼 이어진 뒤에 무호흡을 표시한다. 0이면 바로 표시한다")
     a = p.parse_args(argv)
 
     if a.session_dir and a.serial:
@@ -180,22 +184,25 @@ def main(argv=None):
         p.error("--follow와 --speed는 녹화 재생 옵션입니다")
 
     out = open(a.out, "w", encoding="utf-8") if a.out else None
-    head = ["time_s", "state", "why", "rate_per_min", "score", "link"] + [f"{n}_{c}" for n in a.streams for c in ("state", "why", "rate", "score")] + ["proc_ms"]
+    head = ["time_s", "state", "why", "rate_per_min", "score", "link"] + [f"{n}_{c}" for n in a.streams for c in ("state", "why", "rate", "score")] + ["proc_ms", "detector_state"]
     if out:
         out.write("\t".join(head) + "\n")
     proc = deque(maxlen=720)  # 최근 한 시간 처리 통계
     tick_count = 0
+    display = ApneaWait(a.apnea_wait)
 
     def on_tick(time_s, state, by, ticks, proc_ms):
         nonlocal tick_count
         tick_count += 1
         t = ticks[by]
-        row = [f"{time_s:.3f}", state, t.why, f"{t.rate_per_min:.3f}", f"{t.score:.3f}", by]
+        shown = display.update(time_s, state)
+        row = [f"{time_s:.3f}", shown, t.why, f"{t.rate_per_min:.3f}", f"{t.score:.3f}", by]
         for n in a.streams:
             row += [ticks[n].state, ticks[n].why, f"{ticks[n].rate_per_min:.1f}", f"{ticks[n].score:.2f}"]
-        row.append(f"{proc_ms:.1f}")
+        row += [f"{proc_ms:.1f}", state]
         clock = dt.datetime.fromtimestamp(time_s, KST).strftime("%H:%M:%S")
-        print(clock, state, f"({by}: {t.why})", " | ".join(f"{n} {ticks[n].state} {ticks[n].rate_per_min:.1f}" for n in a.streams), f"{proc_ms:.0f} ms", flush=True)
+        reason = f"{by}: {t.why}" if shown == state else f"무호흡 확인 중, {by}: {t.why}"
+        print(clock, shown, f"({reason})", " | ".join(f"{n} {ticks[n].state} {ticks[n].rate_per_min:.1f}" for n in a.streams), f"{proc_ms:.0f} ms", flush=True)
         if out:
             out.write("\t".join(row) + "\n")
             out.flush()
