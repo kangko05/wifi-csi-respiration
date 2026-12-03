@@ -1,6 +1,6 @@
 # WiFi CSI 호흡 판정기
 
-ARI2 보드의 UDP 또는 USB 시리얼 패킷을 메모리에서 바로 판정한다. 기본 모델은 함께 제공한다. 판정은 최근 60초를 사용하며 5초마다 갱신한다.
+판정은 최근 60초를 사용하며 5초마다 갱신.
 
 ## 설치
 
@@ -12,21 +12,13 @@ python3 -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-## 장비에서 바로 실행
-
-UDP 출력이 설정된 csi-main 보드의 네트워크에 컴퓨터를 연결한다. 보드의 송신 목적지는 이 컴퓨터가 패킷을 받을 수 있는 주소와 포트여야 한다. 다음 명령은 기본 UDP 포트 3334에서 수신하고 터미널에 상태를 표시한다.
-
-```sh
-python respiration/live2.py
-```
-
 USB로 연결한 esp32 보드는 해당 시리얼 포트를 직접 지정한다. Linux에서는 실제 장치 경로를, Windows에서는 COM 포트 이름을 사용한다. 기본 속도는 921600 baud다.
 
 ```sh
 python respiration/live2.py --serial /dev/ttyUSB0
 ```
 
-기본 원시 패킷은 디스크에 쓰지 않는다. 판정 결과를 저장할 때는 `--out result.tsv`를 지정한다. 종료는 Ctrl+C다.
+기본 원시 패킷은 디스크에 쓰지 않는다. 판정 결과를 저장할 때는 `--out result.tsv`를 지정한다. 종료는 Ctrl+C.
 
 ## 기존 녹화 재생 (선택)
 
@@ -48,7 +40,7 @@ python respiration/live2.py ./my-recording --streams r1n2 --out result.tsv
 
 터미널에 판정이 표시된다. `--out`을 주면 TSV의 `state`에 호흡·무호흡·움직임·판정불가·모름이 기록된다. 무호흡은 판정기의 무호흡이 10초 이어진 뒤에 표시하고, 그 전에는 직전 표시를 유지한다. `--apnea-wait 0`이면 바로 표시한다. 기다리기 전의 판정은 TSV의 `detector_state`에 남는다. `why`는 판정 사유, `link`는 선택한 링크, `rate_per_min`은 호흡 판정 시 추정한 분당 호흡수다. 첫 창이 채워지는 동안에는 확정 판정이 제한된다.
 
-기본 모델은 회의실 인형에서 평가한 실험용 모델이다. 사람의 무호흡을 진단하는 용도로 검증되지 않았다. 측정한 성능과 한계는 아래 '성능과 한계'에 있다. 입력 처리와 판정 테스트는 자체 생성한 값으로 실행할 수 있다.
+기본 모델은 회의실 인형에서 평가한 실험용 모델이다. 사람의 무호흡을 진단하는 용도로 검증되지 않았다.
 
 ```sh
 (cd respiration && python -m unittest discover -s tests)
