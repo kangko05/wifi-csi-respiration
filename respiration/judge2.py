@@ -11,7 +11,7 @@
      중간(mid_corr ≤ c_max < clear_corr): tail ≥ mid_tail이면 호흡. mid_lost_ticks번 연속 끊기면 무호흡.
          숨이 이어져도 tail이 우연히 낮게 나오는 일이 잦아서 선을 낮추고 더 오래 본다.
      흐림(c_max < mid_corr): 멈춤을 판정하지 않는다. 그 후보의 점수가 stay 이상이면 호흡을 유지하고, 아래로 내려가면 판정불가(약함).
-   tail = 창 끝 구간의 겹침 ÷ 같은 창 앞 구간들의 최대 겹침. 같은 창 안의 비율이라 그날 신호 세기와 무관하다.
+   tail = 후보 파형의 마지막 5초 크기 ÷ 같은 창 앞쪽 5초 조각들의 크기 중앙값. 같은 창 안의 비율이라 그날 신호 세기와 무관하다.
 5. 움직이는 창(move ≥ move_max 또는 disturb ≥ disturb_max)은 움직임으로 표시하고 다시 추적한다.
 6. 무호흡은 호흡이 다시 잡힐 때까지 이어지고, 기본 유지 시간이 지나면 모름으로 간다. 유효한 창에서 후보가 계속 진입선 아래일 때만 설정한 추가 시간까지 유지한다.
 """
@@ -71,11 +71,11 @@ class Config:
     enter: float = 0.0  # 끊겼을 때 다른 자리로 옮길지 볼 때 쓰는 한 갱신 점수의 선
     floor: float = -6.0  # 그 자리에 후보가 없던 갱신의 점수
     near_rpm: float = 1.5
-    tail_min: float = 0.25  # 창 끝 상관 ÷ 같은 창 앞 구간 최댓값. 이 아래면 끝에서 끊긴 것
+    tail_min: float = 0.2  # 창 끝 크기 비(features의 tail). 이 아래면 끝에서 끊긴 것
     lost_ticks: int = 2
     clear_corr: float = 0.45  # 잡은 숨의 c_max가 이 이상이면 또렷한 창. 그 아래에서는 멈춤을 판정하지 않는다
     mid_corr: float = 0.2  # c_max가 이 이상 clear_corr 미만이면 중간. 멈춤을 더 엄하게 판정한다
-    mid_tail: float = 0.15  # 중간 창에서 tail이 이 아래면 끊긴 것
+    mid_tail: float = 0.2  # 중간 창에서 tail이 이 아래면 끊긴 것 (tail_min과 같은 값)
     mid_lost_ticks: int = 3  # 중간 창에서 이만큼 연속으로 끊겨야 무호흡
     stay: float = 0.0  # 흐릴 때, 잡은 후보의 점수가 이 이상이면 호흡 유지
     entry_tail: bool = True  # 들어갈 때 창 끝까지 이어지는 후보만 받을지
@@ -97,6 +97,10 @@ class Config:
     # 확인한 무호흡 도중의 움직임·못 쓰는 창이 window_s 안에 끝나면, 그 뒤 resume_s 동안 호흡 후보가 서지 않을 때 무호흡으로 돌아간다
     resume_stop: bool = False
     resume_s: float = 30.0
+    # decide에 clear_line(그 흐름의 지난 창에서 낸 c_max의 선)을 줄 때만 쓴다. 호흡 중에 잡은 후보의 c_max가 그 선 아래이고,
+    # 같은 창의 다른 자리에 선 위이며 창 끝까지 이어지고 점수가 enter 이상인 후보가 있으면 그쪽으로 옮긴다.
+    # 점수가 더 높은 후보로 옮기는 꼴(들어갈 때의 점수 그대로)은 사람 녹화에서 더 나빴다(2026-12-07 기록)
+    move_clear: bool = False
 
 
 @dataclasses.dataclass
@@ -131,7 +135,7 @@ class Judge:
         """지금 잡고 있는 숨이 이번 갱신에 잡음 선 위였는가."""
         return self.state == "호흡" and bool(self.seen) and self.seen[-1]
 
-    def decide(self, quality, cands, time_s, skipped=False, *, candidate_scores=None, end_visible=None, seen_line=None):
+    def decide(self, quality, cands, time_s, skipped=False, *, candidate_scores=None, end_visible=None, seen_line=None, clear_line=None):
         c = self.config
         if self.since is None:
             self.since = time_s
@@ -209,6 +213,13 @@ class Judge:
             return self._out(time_s, self.state, "호흡 후보 없음", held[best])
 
         # 호흡 중: 잡은 호흡수 자리의 후보
+        if c.move_clear and clear_line is not None:
+            here = np.abs(rate - self.rate) <= c.near_rpm
+            sharp = cands[:, C_MAX] >= clear_line
+            if not (here & sharp).any():
+                other = np.flatnonzero(~here & sharp & (tail >= c.tail_min) & (s >= c.enter))
+                if len(other):
+                    self.rate, self.lost = float(rate[other[np.argmax(s[other])]]), 0
         near = np.flatnonzero(np.abs(rate - self.rate) <= c.near_rpm)
         tracked = int(near[np.argmax(s[near])]) if len(near) else None
         # 이 창에서 멈춤을 판정할 수 있는가: 잡은 숨이 창 앞부분에서 자기 자신과 겹치는 정도(c_max)로 세 단계

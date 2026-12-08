@@ -109,6 +109,8 @@ class Fixes:
     motion: bool = False  # 쓸 수 있는 링크 하나라도 움직임이면 '움직임'
     resume: bool = False  # 확인한 무호흡 도중의 짧은 움직임 뒤 호흡 후보가 서지 않으면 무호흡으로 돌아간다
     presence: bool = False  # 재실 가정: 따라가기 전이 아닌 '모름'은 판정불가(신호 나쁨)
+    own: bool = False  # 호흡 진입을 그 흐름 자신의 점수 선(ScoreLine)과 견준다. 모델 파일의 고정 진입선·배경값을 쓰지 않는다
+    move: bool = False  # 호흡 중에 잡은 후보의 c_max가 그 흐름 자신의 c_max 선 아래이면 같은 창의 선 위 후보로 옮긴다
 
     @classmethod
     def parse(cls, text):
@@ -126,7 +128,7 @@ class Fixes:
         return ",".join(f.name for f in dataclasses.fields(self) if getattr(self, f.name))
 
 
-ADOPTED = "seen,fuse,exit,hold,resume,presence"
+ADOPTED = "fuse,exit,hold,resume,presence,own,move"
 """Fix bundle the runner turns on by default. Measured on recordings with the recorded day left out of training."""
 
 NOISE_SPAN_S = 600.0
@@ -176,6 +178,51 @@ class NoiseLine:
         self.pool.append((time_s, rate[keep], so[keep]))
 
 
+OWN_Q = 0.90
+"""점수 선의 분위수. 진입은 점수를 여러 갱신에 걸쳐 평균해 견주므로 한 번 튀는 값은 평균에서 걸러진다. 사람 녹화 9묶음에서
+0.99는 숨 후보와 같은 높이에 걸렸고(숨 창 호흡 표시 62%), 0.90에서 82%였다(docs/respiration/2026-12-07-human-hold-recordings.md)."""
+
+
+class ScoreLine:
+    """링크 하나의 점수 선. 그 흐름의 지난 창(NOISE_SPAN_S)에서 호흡 자리가 아닌 후보의 점수 여유(점수 - 같은 창 중앙값)를
+    모아 OWN_Q 분위수를 낸다. 방과 날마다 점수 높이가 달라서, 다른 녹화에서 굳힌 선 대신 이 선에 견준다.
+
+    NoiseLine과 같은 틀이다: 후보마다 제 호흡수 둘레(NOISE_NEAR배 안)의 지난 값에 견주고, 그 둘레 값이 NOISE_MIN개 아래면
+    모든 자리의 값을 쓰고, 그것도 모자라면 선이 없다(무한). 따라가는 자리와 그 배음·절반 자리, 창마다 가장 높은 값은 모으지 않는다.
+    """
+
+    def __init__(self):
+        self.pool = collections.deque()
+
+    def line(self, time_s, rate):
+        while self.pool and time_s - self.pool[0][0] > NOISE_SPAN_S:
+            self.pool.popleft()
+        out = np.full(len(rate), np.inf)
+        if not self.pool or not len(rate):
+            return out
+        past_rate = np.concatenate([r for _, r, _ in self.pool])
+        past = np.concatenate([v for _, _, v in self.pool])
+        everywhere = np.quantile(past, OWN_Q) if len(past) >= NOISE_MIN else np.inf
+        for i, r in enumerate(rate):
+            near = past[(past_rate >= r / NOISE_NEAR) & (past_rate <= r * NOISE_NEAR)]
+            out[i] = np.quantile(near, OWN_Q) if len(near) >= NOISE_MIN else everywhere
+        return out
+
+    def add(self, time_s, rate, margin, tracked):
+        if not len(rate):
+            return
+        keep = np.isfinite(margin)
+        keep[np.argmax(np.where(keep, margin, -np.inf))] = False
+        for t in tracked:
+            for k in (0.5, 1.0, 2.0, 3.0):
+                keep &= np.abs(rate - k * t) > max(1.5, 0.15 * k * t)
+        self.pool.append((time_s, rate[keep], margin[keep]))
+
+
+OWN_CLIP = 20.0
+"""선이 아직 없을 때(무한)의 점수 여유를 평균에 넣을 수 있게 자르는 폭."""
+
+
 class Tracking:
     def __init__(self, model, names, recent_entry_line=None, fixes=Fixes()):
         self.model = model
@@ -183,16 +230,39 @@ class Tracking:
         self.config = judge2.Config(routes=((2, model.line), (6, model.line)), enter=model.line, switch=False,
                                     recent_entry_line=recent_entry_line, stop_extension_s=300.0,
                                     seen_share=0.9 if fixes.seen else None, clear_exit=fixes.exit, clear_enter=fixes.enter, back_stop=fixes.back, hold_stop=fixes.hold,
-                                    resume_stop=fixes.resume)
+                                    resume_stop=fixes.resume, move_clear=fixes.move)
+        if fixes.own:
+            self.config = dataclasses.replace(self.config, routes=tuple((hold, 0.0) for hold, _ in self.config.routes), enter=0.0,
+                                              recent_entry_line=None if recent_entry_line is None else 0.0)
+        self.own = {name: ScoreLine() for name in names} if fixes.own else None
+        self.sharp = {name: ScoreLine() for name in names} if fixes.move else None  # 같은 틀로 c_max의 선을 낸다
+        self.margins = {}
         self.judges = {name: judge2.Judge(model.candidate, self.config) for name in names}
         self.fuser = judge2.Fuser(self.config.window_s)
+
+    def _own_scores(self, name, cands, time_s):
+        """점수 여유에서 그 흐름의 점수 선을 뺀 값. 0 이상이면 제 선 위다."""
+        raw = self.model.candidate.score(cands) if len(cands) else np.empty(0)
+        margin = raw - np.median(raw) if len(raw) >= 2 else raw
+        self.margins[name] = margin
+        if not len(cands):
+            return margin
+        line = self.own[name].line(time_s, cands[:, 0])
+        if len(margin) >= 2 and not np.isfinite(line).any():
+            # 시작 직후: 지난 값이 NOISE_MIN개 모이기 전에는 지금까지의 값과 이 창의 1등 아래 후보로 선을 낸다.
+            # 선 없이 두면 첫 3~5번 갱신의 점수가 전부 -OWN_CLIP이라 호흡 진입이 20~30초 늦는다
+            rest = np.delete(margin, np.argmax(margin))
+            known = np.concatenate([*(v for _, _, v in self.own[name].pool), rest[np.isfinite(rest)]])
+            if len(known):
+                line = np.quantile(known, OWN_Q)
+        return np.clip(margin - line, -OWN_CLIP, OWN_CLIP)
 
     def decide(self, observations, time_s, lines=None):
         if observations.keys() != self.judges.keys():
             raise ValueError("모든 링크의 입력 또는 skipped 상태가 필요함")
         scores, usable, invalid = {}, {}, {}
         for name, (quality, cands, skipped) in observations.items():
-            scores[name] = self.model.window_scores(cands)
+            scores[name] = self._own_scores(name, cands, time_s) if self.own is not None else self.model.window_scores(cands)
             invalid[name] = skipped or quality is None or not np.isfinite(quality[[judge2.MOVE, judge2.DISTURB]]).all()
             usable[name] = (not invalid[name] and len(cands) > 0
                             and quality[judge2.MOVE] < self.config.move_max
@@ -209,12 +279,23 @@ class Tracking:
                     if other != name and usable[other]:
                         near = np.abs(cands[:, 0, None] - peers[None, :, 0]) <= self.config.near_rpm
                         support = np.maximum(support, np.where(near, scores[other], -np.inf).max(axis=1))
-                end_score = self.model.end.score(cands)
-                strength = np.where(strength > 0, strength + support + end_score, strength)
-                visible = (end_score >= 0) | (strength >= self.model.line)
+                if self.own is not None:
+                    strength = np.where(strength > 0, strength + support, strength)
+                else:
+                    end_score = self.model.end.score(cands)
+                    strength = np.where(strength > 0, strength + support + end_score, strength)
+                    visible = (end_score >= 0) | (strength >= self.model.line)
+            sharp = self.sharp[name] if self.sharp is not None and len(cands) else None
             ticks[name] = self.judges[name].decide(quality, cands, time_s, skipped=invalid[name],
                                                     candidate_scores=strength, end_visible=visible,
-                                                    seen_line=lines[name] if lines is not None else None)
+                                                    seen_line=lines[name] if lines is not None else None,
+                                                    clear_line=sharp.line(time_s, cands[:, 0]) if sharp is not None else None)
+            if sharp is not None and not skipped:
+                rate = self.judges[name].rate
+                sharp.add(time_s, cands[:, 0], cands[:, judge2.C_MAX], [] if rate is None else [rate])
+            if self.own is not None and not skipped and len(cands):
+                rate = self.judges[name].rate
+                self.own[name].add(time_s, cands[:, 0], self.margins[name], [] if rate is None else [rate])
         clear = {k: j.clear for k, j in self.judges.items()} if lines is not None and self.fixes.fuse else None
         state, source = self.fuser.feed(time_s, {k: (v.state, v.why) for k, v in ticks.items()}, clear)
         return state, source, ticks

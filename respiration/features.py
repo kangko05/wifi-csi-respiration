@@ -13,7 +13,8 @@
     so        솟음: 진폭 스펙트럼에서 f의 세기 ÷ 주변 주파수 세기의 중앙값 (세기끼리의 비)
     c_end     창 끝 10초가 1~3주기 앞 구간들의 평균과 겹치는 정도(상관, -1~1)
     c_max     같은 값을 5초씩 앞으로 옮겨 가며 잰 것 중 최댓값
-    tail      c_end ÷ c_max (고치기 전 판정기가 쓰던 값)
+    tail      창 끝 크기 비: 후보 파형의 마지막 5초 RMS ÷ 같은 창 앞쪽 5초 조각들의 RMS 중앙값. 숨이 멈추면 5~10초 안에
+              떨어진다(겹침 비 c_end ÷ c_max는 15~20초 걸렸다)
     duty      창 안에서 주기가 이어지는 비율: 위 구간들 가운데 c_max의 절반 이상인 구간의 비율
     run_s     주기가 창 끝에서부터 끊기지 않고 이어진 길이(초): 끝에서 거슬러 가며 c_max의 절반 이상인 동안
     cv        숨 간격의 표준편차 ÷ 평균
@@ -164,6 +165,18 @@ def breaths(wave, fs, period_s):
             float(abs(rises.mean() - 0.5)), float(rises.std()))
 
 
+END_S = 5.0
+
+
+def end_ratio(wave, fs):
+    """파형의 마지막 END_S초 RMS ÷ 그 앞 END_S초 조각들의 RMS 중앙값. 다른 녹화의 수준을 쓰지 않는다."""
+    n = int(round(END_S * fs))
+    k = len(wave) // n
+    rms = np.sqrt((wave[len(wave) - k * n:].reshape(k, n) ** 2).mean(axis=1))
+    base = np.median(rms[:-1])
+    return float(rms[-1] / base) if base > 0 else np.nan
+
+
 def extract(window, result, config=pipeline.PipelineConfig()):
     if result.skipped:
         return Features(np.full(len(QUALITY), np.nan), np.empty((0, len(CAND))))
@@ -208,7 +221,7 @@ def extract(window, result, config=pipeline.PipelineConfig()):
         else:
             ph_c_end, _, ph_duty, _ = periodicity(pipeline.band_limit(ph_x, fs, k.period_s), fs, k.period_s)
             ph_so, ph_coh = float(ph.so[j]) if np.isfinite(ph.so[j]) else 0.0, ph.coh(j)
-        tail = c_end / c_max if c_max and c_max > 0 else np.nan
+        tail = end_ratio(pipeline.band_limit(wave, fs, k.period_s), fs)
         rows.append([60.0 * f, k.stand_out, c_end, c_max, tail, duty, run_s, cv, count, amp_cv, rise, rise_sd,
                      amp.coh(i), amp.share(i), h2, sub, depth, ph_so, ph_coh, ph_c_end, ph_duty])
     return Features(quality, np.array(rows, dtype=np.float64).reshape(-1, len(CAND)))
