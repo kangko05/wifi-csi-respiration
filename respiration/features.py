@@ -78,7 +78,7 @@ def phase_signal(window, bins, config, span_s):
     c = config
     t_s = (window.t_us - window.t_us[0]) / 1e6
     _, x = pipeline.to_grid(t_s, phi, c.grid_hz, span_s)
-    x, _ = pipeline.hampel(x, int(c.hampel_s * c.grid_hz) // 2 * 2 + 1, c.hampel_k)
+    x = pipeline.smooth(x, int(c.sg_s * c.grid_hz) // 2 * 2 + 1, c.sg_order)
     x, fs = pipeline.lowpass(x, c.grid_hz, c.lowpass_hz, c.lowpass_order, c.out_hz)
     return pipeline.detrend(x, fs, c.trend_hz)
 

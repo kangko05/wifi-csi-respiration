@@ -26,6 +26,8 @@ class PipelineConfig:
     max_gap_s: float = 1.0  # 이보다 긴 끊김은 채우지 않는다 → 그 창은 처리 안 함
     hampel_s: float = 1.0  # Hampel 창 길이(전체)
     hampel_k: float = 3.0  # 중앙값에서 k × (1.4826·MAD) 넘으면 튀는 값
+    sg_s: float = 1.0  # Savitzky-Golay 창 길이(전체)
+    sg_order: int = 3  # Savitzky-Golay 다항식 차수
     lowpass_hz: float = 2.0  # 저역 차단
     lowpass_order: int = 4
     out_hz: float = 10.0  # 저역 뒤 줄인 속도
@@ -52,7 +54,7 @@ class PipelineResult:
     state: WindowState  # window.check() 결과
     skipped: list  # 처리 안 한 이유들(비어 있으면 처리함)
     gain_step_db: tuple  # (agc 1단계, fft_gain 1단계)에 진폭이 변하는 dB 추정값
-    hampel_fraction: float  # 튀는 값으로 바뀐 표본 비율
+    hampel_fraction: float  # Hampel을 쓰지 않으므로 항상 0 (모델 입력 자리만 유지)
     t_s: np.ndarray  # (T,) out_hz 격자, 창 시작 기준 초
     bins: np.ndarray  # 쓴 칸 번호
     filtered: np.ndarray  # (T, 칸) 저역·흐름 제거 뒤 진폭
@@ -103,6 +105,11 @@ def hampel(x, n, k):
     mad = median(np.abs(x - med))
     mask = np.abs(x - med) > k * 1.4826 * mad
     return np.where(mask, med, x), mask
+
+
+def smooth(x, n, order):
+    """시간 축 Savitzky-Golay. n은 홀수 표본 수. 창마다 order차 다항식을 맞춘 값으로 바꾼다."""
+    return signal.savgol_filter(x, n, order, axis=0, mode="nearest")
 
 
 def lowpass(x, fs, cutoff_hz, order, out_hz):
@@ -196,7 +203,7 @@ def run(window, config=PipelineConfig()):
     amp, step_db = gain_correct(amp, window.agc, window.fft_gain)
     t_s = (window.t_us - window.t_us[0]) / 1e6
     _, x = to_grid(t_s, amp, c.grid_hz, state.span_s)
-    x, replaced = hampel(x, int(c.hampel_s * c.grid_hz) // 2 * 2 + 1, c.hampel_k)
+    x = smooth(x, int(c.sg_s * c.grid_hz) // 2 * 2 + 1, c.sg_order)
     x, fs = lowpass(x, c.grid_hz, c.lowpass_hz, c.lowpass_order, c.out_hz)
     x = detrend(x, fs, c.trend_hz)
     comps, explained = pca(x, c.n_components)
@@ -206,7 +213,7 @@ def run(window, config=PipelineConfig()):
         state=state,
         skipped=[],
         gain_step_db=step_db,
-        hampel_fraction=float(replaced.mean()),
+        hampel_fraction=0.0,
         t_s=np.arange(len(x)) / fs,
         bins=bins,
         filtered=x,
