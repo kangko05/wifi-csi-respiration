@@ -1,0 +1,6 @@
+menu "Room identity"
+    config ROOM_ID
+        int "Room ID (same value for the paired TX and RX)"
+        range 1 250
+        default 1
+endmenu

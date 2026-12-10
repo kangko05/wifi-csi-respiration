@@ -1,0 +1,35 @@
+breathd core: breathing judge on ARI2 packets. Packets in, verdicts out.
+
+Needs: the Python version in the file name (compiled modules are tied to it), numpy.
+       scipy only if the caller does not pass `moved` (the judge then measures movement itself).
+
+Use (the zip is imported as it is, no unpacking):
+
+    import sys
+    sys.path.insert(0, "/path/to/breathd-core-py311.zip")
+    from breathd import Judge, Presence
+
+    judge = Judge()                                 # one Judge per room
+    for verdict in judge.feed(batch):               # batch = [(host_ns, packet), ...]
+        ...
+    for verdict in judge.heartbeat(time.time()):    # when no packet came; lets a due update come out
+        ...
+
+    host_ns  int, time the packet was received, Unix nanoseconds
+    packet   bytes, one ARI2 packet exactly as received (40-byte header + I/Q)
+
+Every (room, node) found in the packets is used as a link of the room, so hand one Judge the packets of one room only.
+One link or several both work. The first verdict comes after 60 s of packets, then one every 5 s of packet time.
+
+verdict (dict):
+    time       end of the judged window, Unix seconds
+    state      BREATHING / APNEA / NO_SIGNAL / ABSENT
+    peak_rpm   breaths per minute, None unless breathing was found in this update
+    reason     "" / "warming" / "motion" / "confirming apnea" / "no usable window" / "absent"
+    input_ok   False when no link had a usable window
+    links      [{link, label, rpm, score}] per link
+    ms         time the update took
+
+Optional answers from the caller, each called with the update time:
+    Judge(presence=f)   f(t) -> Presence.PRESENT or Presence.ABSENT. ABSENT gives state ABSENT.
+    Judge(moved=f)      f(t) -> bool. True gives BREATHING with no rate and starts the apnea count over.

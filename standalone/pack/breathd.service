@@ -1,0 +1,17 @@
+[Unit]
+Description=breathd: breathing judge on ARI2 UDP packets
+After=network-online.target time-sync.target
+Wants=network-online.target time-sync.target
+
+[Service]
+DynamicUser=yes
+# for --sniff: reading packets beside the program that owns the port
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+StateDirectory=breathd
+ExecStart=/opt/breathd/breathd @/etc/breathd.args
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
