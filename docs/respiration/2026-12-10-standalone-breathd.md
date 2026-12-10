@@ -43,13 +43,6 @@
 4. `sudo systemctl restart breathd`
 5. `journalctl -u breathd -f`. 1분 뒤부터 5초마다 방별 판정이 나온다. 화면은 `http://그기계:8780/`.
 
-### 회사 저장소 로컬 브랜치 `hub/breath-v3` (커밋·푸시 안 함)
-
-- `hub/breathd/`에 판정 파일을 복사하고 `hub_room.py`로 저쪽 호흡 자리에 이었다. 여기 `classify.py`는 아직 npz를 읽는다(모델 임베딩과 방별 판정은 반영하지 않음).
-- `respiration_runtime.py`: `ARIMO_BREATH_ENGINE`(기본 `v3`, `v1`이면 옛 판정기). 재실 absent면 ABSENT, 저쪽 움직임 트리거가 켜지면 호흡수 없는 호흡.
-- `central_monitor.py`: 방마다 0.5초에 한 번 움직임을 넘김. 표시 문구에 ABSENT 추가.
-- `.gitignore`에 `!hub/breathd/model_cir_w60.npz` 예외를 넣었다.
-- **이 브랜치는 판정 소스가 들어 있어 원격에 올리면 안 된다.**
 
 ## 확인한 것
 
@@ -87,13 +80,6 @@
 - `--record`를 쓸 때 `index.tsv`는 `--keep-gb` 계산에 안 들어간다.
 - 부반송파 수가 흐름 도중에 바뀌면 그 링크가 70초 빠진 뒤에야 돌아온다.
 - 케이스 링크 하나만 쓰면 무호흡 오표시가 많다는 앞선 결과(방 403개 중 73, 거실 274개 중 64)는 그대로다.
-
-## 그 밖
-
-- ARM64 에뮬레이션을 ksrv에 등록했다(`tonistiigi/binfmt`). 재부팅하면 사라진다.
-- 집 측정(데스크톱 중계, ksrv 녹화 `/tank/wifi-csi/recordings/20261209_220623_home_live_v2human`, `live_v3.py` 둘, `relay_ui.py`)은 밤새 켜 두었다. 끄지 말라는 지시가 있었다.
-
-## 12-10 오전에 더한 것
 
 ### 정해진 것
 
