@@ -18,24 +18,6 @@
 - 윈도우 노트북이면: 그 PC가 패킷 목적지이고 저쪽 프로그램이 3333을 잡고 있지 않을 때만 `breathd.exe --port 3333`이 된다. 아니면 사본을 다른 포트로 보내 달라고 해야 한다.
 - 회사 쪽 낙상 서버의 "가만히 있음" 상태(`static`, `sit_still`, `lie_still`)를 호흡에 잇는 일. 저쪽 코드를 더 봐야 해서 미뤘다.
 
-## 회사 쪽 구조 (읽어서 확인한 것)
-
-저장소는 `/home/kang/.workspace/arimo-fall-ui`다. 서비스는 `hub/systemd/`에 있다.
-
-| 서비스 | 파일 | 포트 | 하는 일 |
-| --- | --- | --- | --- |
-| `arimo-solo-forward` | `solo_forward.py` | UDP 3333 (192.168.4.1) | 받은 패킷을 3336과 3335로 복사 |
-| `arimo-solo-receiver` | `central_monitor.py` | UDP 3336, HTTP 8080 | 녹화, 재실, 호흡 |
-| `arimo-solo-fall` | `realtime_fall_server.py` | UDP 3335, HTTP 8091 | 낙상. 8080의 `/api/state`를 읽음 |
-| | `fw_server.py` | TCP 3334 | 펌웨어. 우리 UDP 3334와 겹치지 않음 |
-
-- 패킷은 ARI2다. 40바이트 헤더 뒤에 int8 IQ가 온다. 4번 바이트가 방, 5번 바이트가 노드다. 링크 이름은 `r<방>n<노드>`다.
-- 수신기는 호흡에 프로세스 안에서 넘긴다. `respiration.push(frame, now, payload)`로 쌓고 5초마다 `breath.feed(batch)`를 부른다. batch는 `[(수신 시각 ns, 패킷 바이트)]`이고 방 하나, 고른 노드 하나(`nodes.json`, 기본 노드 1)다.
-- 재실은 120초 창을 20초마다 본다. 움직임은 `default_trigger`(2.5초 동안 `motion_snr` −8 dB 이상)다.
-- 저쪽 모델 파일은 저장소에 없다(`.gitignore`가 `*.onnx *.npz *.pt`를 막고, 릴리스 tar.gz로 따로 냄).
-
-## 만든 것
-
 ### 독립 실행파일 (`standalone/`, 내 저장소, 추적 안 됨)
 
 - `breathd/`: `judge.py`(판정), `classify.py`, `model.py`(모델 값), `candidates.py`, `motion.py`, `presence.py`, `source.py`(UDP·엿듣기·녹화 재생), `run.py`(실행), `page.py`(화면).
